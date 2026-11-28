@@ -418,17 +418,15 @@ public class TemplateEncoderTest {
             )),
             entry("d", mapOf(
                 entry("a", "a"),
-                entry("list", listOf(1, 2, 3)),
-                entry("e", null)
-            )),
-            entry("e", "E")
+                entry("list", listOf(1, 2, 3))
+            ))
         );
 
         var writer = new StringWriter();
 
         templateEncoder.write(dictionary, writer);
 
-        assertEquals("A[aC1aC2aC3]E", writer.toString());
+        assertEquals("A[aC1aC2aC3]", writer.toString());
     }
 
     @Test

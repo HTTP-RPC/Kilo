@@ -43,7 +43,6 @@ import java.util.ResourceBundle;
 import java.util.TimeZone;
 
 import static org.httprpc.kilo.util.Collections.*;
-import static org.httprpc.kilo.util.Optionals.*;
 
 /**
  * Applies a template document.
@@ -193,9 +192,9 @@ public class TemplateEncoder extends Encoder<Object> {
         entry("format", new FormatModifier())
     );
 
-    private Deque<Map<?, ?>> dictionaries = new LinkedList<>();
+    private Deque<Object> dictionaries = new LinkedList<>();
 
-    private Deque<String> sectionNames = new LinkedList<>();
+    private Deque<String> sectionMarkers = new LinkedList<>();
 
     private static final int EOF = -1;
 
@@ -327,7 +326,7 @@ public class TemplateEncoder extends Encoder<Object> {
     }
 
     @Override
-    public void write(Object root, Writer writer) throws IOException {
+    public void write(Object value, Writer writer) throws IOException {
         if (writer == null) {
             throw new IllegalArgumentException();
         }
@@ -338,17 +337,15 @@ public class TemplateEncoder extends Encoder<Object> {
             var bufferedWriter = new BufferedWriter(writer);
 
             try {
-                encode(BeanAdapter.adapt(root), bufferedWriter, reader);
+                encode(BeanAdapter.adapt(value), bufferedWriter, reader);
             } finally {
                 bufferedWriter.flush();
             }
         }
     }
 
-    private void encode(Object root, Writer writer, Reader reader) throws IOException {
-        dictionaries.push(coalesce(cast(root, Map.class), () -> mapOf(
-            entry(SELF_REFERENCE, root)
-        )));
+    private void encode(Object dictionary, Writer writer, Reader reader) throws IOException {
+        dictionaries.push(dictionary);
 
         var c = reader.read();
 
@@ -493,7 +490,7 @@ public class TemplateEncoder extends Encoder<Object> {
                             }
                         }
                         case REPEATING_SECTION_START -> {
-                            sectionNames.push(marker);
+                            sectionMarkers.push(marker);
 
                             var value = getMarkerValue(marker);
 
@@ -521,10 +518,10 @@ public class TemplateEncoder extends Encoder<Object> {
                                 encode(null, Writer.nullWriter(), reader);
                             }
 
-                            sectionNames.pop();
+                            sectionMarkers.pop();
                         }
                         case CONDITIONAL_SECTION_START -> {
-                            sectionNames.push(marker);
+                            sectionMarkers.push(marker);
 
                             var value = getMarkerValue(marker);
 
@@ -534,10 +531,10 @@ public class TemplateEncoder extends Encoder<Object> {
                                 encode(null, Writer.nullWriter(), reader);
                             }
 
-                            sectionNames.pop();
+                            sectionMarkers.pop();
                         }
                         case INVERTED_SECTION_START -> {
-                            sectionNames.push(marker);
+                            sectionMarkers.push(marker);
 
                             var value = getMarkerValue(marker);
 
@@ -547,10 +544,10 @@ public class TemplateEncoder extends Encoder<Object> {
                                 encode(null, Writer.nullWriter(), reader);
                             }
 
-                            sectionNames.pop();
+                            sectionMarkers.pop();
                         }
                         case SECTION_END -> {
-                            if (!sectionNames.peek().equals(marker)) {
+                            if (!sectionMarkers.peek().equals(marker)) {
                                 throw new IOException("Invalid closing section marker.");
                             }
 
@@ -572,12 +569,12 @@ public class TemplateEncoder extends Encoder<Object> {
                             writer.append(value.toString());
                         }
                         case INCLUDE -> {
-                            if (root == null) {
+                            if (dictionary == null) {
                                 break;
                             }
 
                             try (var inputStream = type.getResourceAsStream(marker)) {
-                                encode(dictionaries.peek(), writer, new PagedReader(new InputStreamReader(inputStream)));
+                                encode(dictionary, writer, new PagedReader(new InputStreamReader(inputStream)));
                             }
                         }
                         case COMMENT -> {
@@ -605,24 +602,34 @@ public class TemplateEncoder extends Encoder<Object> {
 
         var key = path[i++];
 
+        if (key.equals(SELF_REFERENCE)) {
+            return dictionaries.peek();
+        }
+
         for (var dictionary : dictionaries) {
-            if (dictionary.containsKey(key)) {
-                var value = dictionary.get(key);
+            if (!(dictionary instanceof Map<?, ?> map) || !map.containsKey(key)) {
+                continue;
+            }
 
-                while (i < path.length) {
-                    key = path[i++];
+            var value = map.get(key);
 
-                    if (value != null) {
-                        if (value instanceof Map<?, ?> map) {
-                            value = map.get(key);
-                        } else {
-                            throw new IllegalArgumentException("Value is not a map.");
-                        }
-                    }
+            if (value == null) {
+                break;
+            }
+
+            while (i < path.length) {
+                if (!(value instanceof Map<?, ?>)) {
+                    throw new IllegalArgumentException("Value is not a map.");
                 }
 
-                return value;
+                value = ((Map<?, ?>)value).get(path[i++]);
+
+                if (value == null) {
+                    break;
+                }
             }
+
+            return value;
         }
 
         return null;
