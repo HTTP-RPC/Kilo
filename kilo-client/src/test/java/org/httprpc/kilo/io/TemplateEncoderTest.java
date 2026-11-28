@@ -92,6 +92,17 @@ public class TemplateEncoderTest {
     }
 
     @Test
+    public void testInvalidPath() {
+        var templateEncoder = new TemplateEncoder(getClass(), "invalid-path.txt");
+
+        var map = mapOf(
+            entry("a", "xyz")
+        );
+
+        assertThrows(IllegalArgumentException.class, () -> templateEncoder.write(map, new StringWriter()));
+    }
+
+    @Test
     public void testEmptyRepeatingSection() throws IOException {
         var templateEncoder = new TemplateEncoder(getClass(), "repeating1.txt");
 
@@ -418,15 +429,17 @@ public class TemplateEncoderTest {
             )),
             entry("d", mapOf(
                 entry("a", "a"),
-                entry("list", listOf(1, 2, 3))
-            ))
+                entry("list", listOf(1, 2, 3)),
+                entry("e", null)
+            )),
+            entry("e", "E")
         );
 
         var writer = new StringWriter();
 
         templateEncoder.write(dictionary, writer);
 
-        assertEquals("A[aC1aC2aC3]", writer.toString());
+        assertEquals("A[aC1aC2aC3]E", writer.toString());
     }
 
     @Test
@@ -506,56 +519,6 @@ public class TemplateEncoderTest {
         templateEncoder.write(mapOf(), writer);
 
         assertEquals("><", writer.toString());
-    }
-
-    @Test
-    public void testEmbeddedXML() throws IOException {
-        var xml = "<abc>123</abc>";
-
-        var documentBuilder = ElementAdapter.newDocumentBuilder();
-
-        Document document;
-        try {
-            document = documentBuilder.parse(new InputSource(new StringReader(xml)));
-        } catch (SAXException | IOException exception) {
-            throw new RuntimeException(exception);
-        }
-
-        var templateEncoder = new TemplateEncoder(getClass(), "embedded-xml.txt");
-
-        var writer = new StringWriter();
-
-        templateEncoder.write(mapOf(
-            entry("xml", document)
-        ), writer);
-
-        assertEquals(xml, writer.toString());
-    }
-
-    @Test
-    public void testInvalidPath1() {
-        var templateEncoder = new TemplateEncoder(getClass(), "invalid-path.txt");
-
-        var root = mapOf(
-            entry("a", "xyz")
-        );
-
-        assertThrows(IllegalArgumentException.class, () -> templateEncoder.write(root, new StringWriter()));
-    }
-
-    @Test
-    public void testInvalidPath2() throws IOException {
-        var templateEncoder = new TemplateEncoder(getClass(), "invalid-path.txt");
-
-        var root = mapOf(
-            entry("a", null)
-        );
-
-        var writer = new StringWriter();
-
-        templateEncoder.write(root, writer);
-
-        assertEquals("", writer.toString());
     }
 
     @Test
@@ -641,11 +604,11 @@ public class TemplateEncoderTest {
     public void testInvalidModifier() {
         var templateEncoder = new TemplateEncoder(getClass(), "invalid-modifier.txt");
 
-        var root = mapOf(
+        var map = mapOf(
             entry("a", "xyz")
         );
 
-        assertThrows(IOException.class, () -> templateEncoder.write(root, new StringWriter()));
+        assertThrows(IOException.class, () -> templateEncoder.write(map, new StringWriter()));
     }
 
     @Test
@@ -661,5 +624,29 @@ public class TemplateEncoderTest {
         ), writer);
 
         assertEquals("<?xml version=\"1.0\"?><a b=\"a&lt;b&gt;c&amp;d&quot;e\">f&lt;g&gt;h&amp;i&quot;j</a>", writer.toString());
+    }
+
+    @Test
+    public void testEmbeddedXML() throws IOException {
+        var xml = "<abc>123</abc>";
+
+        var documentBuilder = ElementAdapter.newDocumentBuilder();
+
+        Document document;
+        try {
+            document = documentBuilder.parse(new InputSource(new StringReader(xml)));
+        } catch (SAXException | IOException exception) {
+            throw new RuntimeException(exception);
+        }
+
+        var templateEncoder = new TemplateEncoder(getClass(), "embedded-xml.txt");
+
+        var writer = new StringWriter();
+
+        templateEncoder.write(mapOf(
+            entry("xml", document)
+        ), writer);
+
+        assertEquals(xml, writer.toString());
     }
 }

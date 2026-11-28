@@ -20,5 +20,5 @@ import org.httprpc.kilo.web.service.Description;
 public enum Size {
     @Description("A small size.") SMALL,
     @Description("A medium size.") MEDIUM,
-    @Description("A large size.") LARGE;
+    @Description("A large size.") LARGE
 }

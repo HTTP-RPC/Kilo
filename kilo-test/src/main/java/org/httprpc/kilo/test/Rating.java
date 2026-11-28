@@ -23,5 +23,5 @@ public enum Rating {
     @Description("A \"PG\" rating.") PG,
     @Description("A \"PG-13\" rating.") @Name("PG-13") PG_13,
     @Description("An \"R\" rating.") R,
-    @Description("An \"NC-17\" rating.") @Name("NC-17") NC_17;
+    @Description("An \"NC-17\" rating.") @Name("NC-17") NC_17
 }
