@@ -42,7 +42,7 @@ Nested values can be referred to by path:
 <p>{{b/c}}</p>
 ```
 
-Within a repeating or conditional section, the "." character can be used to refer to the current element:
+The "." character can be used to refer to the current element:
 
 ```html
 <!-- 1, 2, 3 -->

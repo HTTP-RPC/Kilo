@@ -198,8 +198,6 @@ public class TemplateEncoder extends Encoder<Object> {
 
     private static final int EOF = -1;
 
-    private static final String SELF_REFERENCE = ".";
-
     /**
      * Constructs a new template encoder.
      *
@@ -602,7 +600,7 @@ public class TemplateEncoder extends Encoder<Object> {
 
         var key = path[i++];
 
-        if (key.equals(SELF_REFERENCE)) {
+        if (key.equals(".")) {
             return dictionaries.peek();
         }
 
