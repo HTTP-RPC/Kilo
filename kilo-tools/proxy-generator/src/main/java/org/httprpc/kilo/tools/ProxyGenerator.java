@@ -45,7 +45,11 @@ import java.time.Period;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.SequencedMap;
+import java.util.SequencedSet;
 import java.util.Set;
+import java.util.SortedMap;
+import java.util.SortedSet;
 import java.util.TreeMap;
 import java.util.UUID;
 
@@ -164,10 +168,12 @@ public class ProxyGenerator {
             if (isIntrinsic()) {
                 var type = intrinsicTypes.get(name);
 
-                if (type == List.class || type == Set.class) {
+                if (type == List.class) {
                     return codeModel.ref(type).narrow(getElementType().describe(codeModel));
-                } else if (type == Map.class) {
+                } else if (Map.class.isAssignableFrom(type)) {
                     return codeModel.ref(type).narrow(getKeyType().describe(codeModel), getValueType().describe(codeModel));
+                } else if (Set.class.isAssignableFrom(type)) {
+                    return codeModel.ref(type).narrow(getElementType().describe(codeModel));
                 } else {
                     return codeModel.ref(type);
                 }
@@ -188,6 +194,7 @@ public class ProxyGenerator {
         Double.class,
         Boolean.class,
         Character.class,
+        Void.class,
         CharSequence.class,
         String.class,
         Instant.class,
@@ -199,10 +206,13 @@ public class ProxyGenerator {
         UUID.class,
         Path.class,
         Document.class,
-        Void.class,
         List.class,
+        Map.class,
+        SequencedMap.class,
+        SortedMap.class,
         Set.class,
-        Map.class
+        SequencedSet.class,
+        SortedSet.class
     ), type -> entry(type.getSimpleName(), type)));
 
     private static String packageName = null;
