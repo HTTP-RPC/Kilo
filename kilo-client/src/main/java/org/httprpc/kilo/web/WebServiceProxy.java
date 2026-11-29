@@ -201,7 +201,7 @@ public class WebServiceProxy {
          * The content type, or {@code null} if the content type is not known.
          *
          * @return
-         * The decoded body content.
+         * The decoded response.
          *
          * @throws IOException
          * If an exception occurs.
