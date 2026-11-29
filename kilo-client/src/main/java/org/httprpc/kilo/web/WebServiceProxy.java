@@ -33,10 +33,6 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.io.OutputStreamWriter;
 import java.io.UncheckedIOException;
-import java.lang.annotation.ElementType;
-import java.lang.annotation.Retention;
-import java.lang.annotation.RetentionPolicy;
-import java.lang.annotation.Target;
 import java.lang.reflect.Array;
 import java.lang.reflect.InvocationHandler;
 import java.lang.reflect.InvocationTargetException;
@@ -72,21 +68,21 @@ public class WebServiceProxy {
      */
     public interface RequestHandler {
         /**
-         * Returns the handler's content type.
+         * Returns the content type produced by the handler.
          *
          * @return
-         * The content type produced by the handler.
+         * The handler's content type.
          */
         String getContentType();
 
         /**
-         * Encodes a request to an output stream.
+         * Encodes a request.
          *
          * @param body
-         * A value representing the body content.
+         * The request body.
          *
          * @param outputStream
-         * The output stream to write to.
+         * The output stream.
          *
          * @throws IOException
          * If an exception occurs.
@@ -217,10 +213,10 @@ public class WebServiceProxy {
      */
     public interface ResponseHandler {
         /**
-         * Decodes a response from an input stream.
+         * Decodes a successful response.
          *
          * @param inputStream
-         * The input stream to read from.
+         * The input stream.
          *
          * @param contentType
          * The content type, or {@code null} if the content type is not known.
@@ -271,38 +267,6 @@ public class WebServiceProxy {
          * handling the error.
          */
         void handleResponse(InputStream errorStream, String contentType, int statusCode) throws IOException;
-    }
-
-    /**
-     * Specifies proxy configuration.
-     */
-    @Retention(RetentionPolicy.RUNTIME)
-    @Target(ElementType.METHOD)
-    public @interface Configuration {
-        /**
-         * The request handler.
-         */
-        Class<? extends RequestHandler> requestHandler() default RequestHandler.class;
-
-        /**
-         * The response handler.
-         */
-        Class<? extends ResponseHandler> responseHandler() default ResponseHandler.class;
-
-        /**
-         * The error handler.
-         */
-        Class<? extends ErrorHandler> errorHandler() default ErrorHandler.class;
-
-        /**
-         * The connect timeout.
-         */
-        int connectTimeout() default -1;
-
-        /**
-         * The read timeout.
-         */
-        int readTimeout() default -1;
     }
 
     private static class TypedInvocationHandler implements InvocationHandler {
@@ -441,12 +405,6 @@ public class WebServiceProxy {
                     }
                 });
 
-                var configuration = method.getAnnotation(Configuration.class);
-
-                if (configuration != null) {
-                    configure(webServiceProxy, configuration);
-                }
-
                 try {
                     return webServiceProxy.invoke();
                 } catch (IOException exception) {
@@ -458,46 +416,6 @@ public class WebServiceProxy {
 
                     throw new UncheckedIOException(exception);
                 }
-            }
-        }
-
-        static void configure(WebServiceProxy webServiceProxy, Configuration configuration) {
-            var requestHandler = configuration.requestHandler();
-
-            if (requestHandler != RequestHandler.class) {
-                webServiceProxy.setRequestHandler(instantiate(requestHandler));
-            }
-
-            var responseHandler = configuration.responseHandler();
-
-            if (responseHandler != ResponseHandler.class) {
-                webServiceProxy.setResponseHandler(instantiate(responseHandler));
-            }
-
-            var errorHandler = configuration.errorHandler();
-
-            if (errorHandler != ErrorHandler.class) {
-                webServiceProxy.setErrorHandler(instantiate(errorHandler));
-            }
-
-            var connectTimeout = configuration.connectTimeout();
-
-            if (connectTimeout >= 0) {
-                webServiceProxy.setConnectTimeout(connectTimeout);
-            }
-
-            var readTimeout = configuration.readTimeout();
-
-            if (readTimeout >= 0) {
-                webServiceProxy.setReadTimeout(readTimeout);
-            }
-        }
-
-        static <T> T instantiate(Class<T> type) {
-            try {
-                return type.getDeclaredConstructor().newInstance();
-            } catch (NoSuchMethodException | InstantiationException | IllegalAccessException  | InvocationTargetException exception) {
-                throw new UnsupportedOperationException(exception);
             }
         }
     }

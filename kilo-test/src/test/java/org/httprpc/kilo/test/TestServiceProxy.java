@@ -15,18 +15,13 @@
 package org.httprpc.kilo.test;
 
 import org.httprpc.kilo.Required;
-import org.httprpc.kilo.io.TextDecoder;
 import org.httprpc.kilo.web.RequestMethod;
 import org.httprpc.kilo.web.ResourcePath;
 import org.httprpc.kilo.web.ServicePath;
-import org.httprpc.kilo.web.WebServiceProxy;
 import org.w3c.dom.Document;
 
-import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
-import java.io.InputStream;
-import java.io.OutputStream;
 import java.net.URL;
 import java.util.List;
 import java.util.Map;
@@ -36,41 +31,6 @@ import static org.httprpc.kilo.util.Iterables.*;
 
 @ServicePath("test")
 public interface TestServiceProxy {
-    class CustomRequestHandler implements WebServiceProxy.RequestHandler {
-        private static final int EOF = -1;
-
-        @Override
-        public String getContentType() {
-            return null;
-        }
-
-        @Override
-        public void encodeRequest(Object body, OutputStream outputStream) throws IOException {
-            try (var inputStream = ((URL)body).openStream()) {
-                int b;
-                while ((b = inputStream.read()) != EOF) {
-                    outputStream.write(b);
-                }
-            }
-        }
-    }
-
-    class CustomResponseHandler implements WebServiceProxy.ResponseHandler {
-        @Override
-        public Object decodeResponse(InputStream inputStream, String contentType) throws IOException {
-            return ImageIO.read(inputStream);
-        }
-    }
-
-    class CustomErrorHandler implements WebServiceProxy.ErrorHandler {
-        @Override
-        public void handleResponse(InputStream errorStream, String contentType, int statusCode) throws IOException {
-            var textDecoder = new TextDecoder();
-
-            throw new WebServiceProxyTest.CustomException(textDecoder.read(errorStream));
-        }
-    }
-
     @RequestMethod("GET")
     TestService.Response testGet(@Required String string, List<String> strings,
         int number, SequencedSet<Integer> numbers,
@@ -90,31 +50,19 @@ public interface TestServiceProxy {
 
     @RequestMethod("POST")
     @ResourcePath("form-data")
-    @WebServiceProxy.Configuration(requestHandler = WebServiceProxy.FormDataRequestHandler.class)
     Map<String, Object> testFormDataPost(TestService.FormContents formContents) throws IOException;
 
     @RequestMethod("POST")
     @ResourcePath("xml")
-    @WebServiceProxy.Configuration(requestHandler = WebServiceProxy.XMLRequestHandler.class, responseHandler = WebServiceProxy.XMLResponseHandler.class)
     Document testXMLPost(int a, int b, Document document) throws IOException;
 
     @RequestMethod("POST")
     @ResourcePath("image")
-    @WebServiceProxy.Configuration(requestHandler = CustomRequestHandler.class, responseHandler = CustomResponseHandler.class)
     BufferedImage testImagePost(URL body) throws IOException;
 
     @RequestMethod("PUT")
     @ResourcePath("?")
     int testEmptyPut(int id, CharSequence value, Void body) throws IOException;
-
-    @RequestMethod("GET")
-    @WebServiceProxy.Configuration(connectTimeout = 500, readTimeout = 4000)
-    int testTimeout(int value, int delay) throws IOException;
-
-    @RequestMethod("GET")
-    @ResourcePath("error")
-    @WebServiceProxy.Configuration(errorHandler = CustomErrorHandler.class)
-    void testCustomErrorHandler() throws IOException;
 
     @RequestMethod("GET")
     @ResourcePath("headers")

@@ -656,13 +656,6 @@ public class WebServiceProxyTest {
     }
 
     @Test
-    public void testCustomErrorHandlerProxy() {
-        var testServiceProxy = WebServiceProxy.of(TestServiceProxy.class, baseURI);
-
-        assertThrows(CustomException.class, testServiceProxy::testCustomErrorHandler);
-    }
-
-    @Test
     public void testErrorCommitted() throws IOException {
         var webServiceProxy = new WebServiceProxy("GET", baseURI.resolve("test/error"));
 
@@ -701,13 +694,6 @@ public class WebServiceProxyTest {
         webServiceProxy.setReadTimeout(4000);
 
         assertThrows(SocketTimeoutException.class, webServiceProxy::invoke);
-    }
-
-    @Test
-    public void testTimeoutProxy() {
-        var testServiceProxy = WebServiceProxy.of(TestServiceProxy.class, baseURI);
-
-        assertThrows(SocketTimeoutException.class, () -> testServiceProxy.testTimeout(123, 6000));
     }
 
     @Test
