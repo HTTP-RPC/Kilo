@@ -32,6 +32,7 @@ import org.httprpc.kilo.web.ServicePath;
 import org.httprpc.kilo.web.WebServiceProxy;
 import org.w3c.dom.Document;
 
+import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
 import java.net.URI;
@@ -204,6 +205,7 @@ public class ProxyGenerator {
         UUID.class,
         Path.class,
         Document.class,
+        BufferedImage.class,
         Iterable.class,
         List.class,
         Map.class,

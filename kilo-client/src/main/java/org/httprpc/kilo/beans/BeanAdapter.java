@@ -558,9 +558,9 @@ public class BeanAdapter extends AbstractMap<String, Object> {
      * <li>{@link Duration}</li>
      * <li>{@link Period}</li>
      * <li>{@link UUID}</li>
-     * <li>{@link BufferedImage}</li>
-     * <li>{@link Document}</li>
      * <li>{@link Path}</li>
+     * <li>{@link Document}</li>
+     * <li>{@link BufferedImage}</li>
      * </ul>
      * <p>
      * If the value is an {@link Enum} constant, it is converted to a
@@ -601,9 +601,9 @@ public class BeanAdapter extends AbstractMap<String, Object> {
             || value instanceof Duration
             || value instanceof Period
             || value instanceof UUID
-            || value instanceof BufferedImage
+            || value instanceof Path
             || value instanceof Document
-            || value instanceof Path) {
+            || value instanceof BufferedImage) {
             return value;
         } else if (value instanceof Enum<?> constant) {
             try {
