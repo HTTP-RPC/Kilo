@@ -646,10 +646,9 @@ public class BeanAdapter extends AbstractMap<String, Object> {
      * <li>{@link UUID}</li>
      * </ul>
      * <p>
-     * If the target type is an array, the provided value must be an array or
-     * {@link Collection}. The return value is an array of the same length as
-     * the provided value whose elements have been coerced to the array's
-     * component type.
+     * If the target type is an array, the return value is an array of the same
+     * length as the provided value whose elements have been coerced to the
+     * array's component type.
      * <p>
      * If the target type is an {@link Enum}, the resulting value is the
      * constant whose name matches the value's string representation.
@@ -691,7 +690,18 @@ public class BeanAdapter extends AbstractMap<String, Object> {
     }
 
     /**
-     * Coerces a value to a generic type.
+     * Coerces a value to a generic type. The following parameterized types are
+     * supported:
+     * <p>
+     * <ul>
+     * <li>{@link List}</li>
+     * <li>{@link Map}</li>
+     * <li>{@link SequencedMap}</li>
+     * <li>{@link SortedMap}</li>
+     * <li>{@link Set}</li>
+     * <li>{@link SequencedSet}</li>
+     * <li>{@link SortedSet}</li>
+     * </ul>
      *
      * @param value
      * The value to coerce.
