@@ -143,12 +143,8 @@ public class ProxyGenerator {
 
         boolean isIntrinsic();
 
-        boolean isIterable();
         TypeDescriptor getElementType();
 
-        boolean isUnique();
-
-        boolean isMap();
         TypeDescriptor getKeyType();
         TypeDescriptor getValueType();
 
@@ -163,18 +159,20 @@ public class ProxyGenerator {
         }
 
         default AbstractJClass describe(JCodeModel codeModel) {
-            if (isIterable()) {
-                return codeModel.ref(isUnique() ? Set.class : List.class).narrow(getElementType().describe(codeModel));
-            } else if (isMap()) {
-                return codeModel.ref(Map.class).narrow(getKeyType().describe(codeModel), getValueType().describe(codeModel));
-            } else {
-                var name = getName();
+            var name = getName();
 
-                if (isIntrinsic()) {
-                    return codeModel.ref(intrinsicTypes.get(name));
+            if (isIntrinsic()) {
+                var type = intrinsicTypes.get(name);
+
+                if (type == List.class || type == Set.class) {
+                    return codeModel.ref(type).narrow(getElementType().describe(codeModel));
+                } else if (type == Map.class) {
+                    return codeModel.ref(type).narrow(getKeyType().describe(codeModel), getValueType().describe(codeModel));
                 } else {
-                    return codeModel.directClass(String.format("%s.%s", packageName, name));
+                    return codeModel.ref(type);
                 }
+            } else {
+                return codeModel.directClass(String.format("%s.%s", packageName, name));
             }
         }
     }
@@ -201,7 +199,10 @@ public class ProxyGenerator {
         UUID.class,
         Path.class,
         Document.class,
-        Void.class
+        Void.class,
+        List.class,
+        Set.class,
+        Map.class
     ), type -> entry(type.getSimpleName(), type)));
 
     private static String packageName = null;
