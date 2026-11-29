@@ -42,6 +42,7 @@ import java.util.AbstractSet;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
@@ -732,7 +733,9 @@ public class BeanAdapter extends AbstractMap<String, Object> {
                         var valueType = actualTypeArguments[1];
 
                         Map<Object, Object> genericMap;
-                        if (rawType == Map.class || rawType == SequencedMap.class) {
+                        if (rawType == Map.class) {
+                            genericMap = new HashMap<>(map.size());
+                        } else if (rawType == SequencedMap.class) {
                             genericMap = new LinkedHashMap<>(map.size());
                         } else if (rawType == SortedMap.class) {
                             genericMap = new TreeMap<>();
@@ -755,7 +758,9 @@ public class BeanAdapter extends AbstractMap<String, Object> {
                         var elementType = actualTypeArguments[0];
 
                         Set<Object> genericSet;
-                        if (rawType == Set.class || rawType == SequencedSet.class) {
+                        if (rawType == Set.class) {
+                            genericSet = new HashSet<>(collection.size());
+                        } else if (rawType == SequencedSet.class) {
                             genericSet = new LinkedHashSet<>(collection.size());
                         } else if (rawType == SortedSet.class) {
                             genericSet = new TreeSet<>();
