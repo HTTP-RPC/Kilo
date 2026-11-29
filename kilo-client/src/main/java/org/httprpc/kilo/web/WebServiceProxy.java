@@ -184,31 +184,6 @@ public class WebServiceProxy {
     }
 
     /**
-     * XML request handler.
-     */
-    public static class XMLRequestHandler implements RequestHandler {
-        @Override
-        public String getContentType() {
-            return "text/xml";
-        }
-
-        @Override
-        public void encodeRequest(Object body, OutputStream outputStream) throws IOException {
-            if (!(body instanceof Document document)) {
-                throw new IllegalArgumentException("Invalid body type.");
-            }
-
-            var transformer = ElementAdapter.newTransformer();
-
-            try {
-                transformer.transform(new DOMSource(document), new StreamResult(outputStream));
-            } catch (TransformerException exception) {
-                throw new IOException(exception);
-            }
-        }
-    }
-
-    /**
      * Represents a response handler.
      */
     public interface ResponseHandler {
@@ -228,22 +203,6 @@ public class WebServiceProxy {
          * If an exception occurs.
          */
         Object decodeResponse(InputStream inputStream, String contentType) throws IOException;
-    }
-
-    /**
-     * XML response handler.
-     */
-    public static class XMLResponseHandler implements ResponseHandler {
-        @Override
-        public Object decodeResponse(InputStream inputStream, String contentType) throws IOException {
-            var documentBuilder = ElementAdapter.newDocumentBuilder();
-
-            try {
-                return documentBuilder.parse(inputStream);
-            } catch (SAXException exception) {
-                throw new IOException(exception);
-            }
-        }
     }
 
     /**
@@ -387,6 +346,26 @@ public class WebServiceProxy {
 
                         webServiceProxy.setBody(body);
 
+                        if (type == Document.class) {
+                            webServiceProxy.setRequestHandler(new RequestHandler() {
+                                @Override
+                                public String getContentType() {
+                                    return "text/xml";
+                                }
+
+                                @Override
+                                public void encodeRequest(Object body, OutputStream outputStream) throws IOException {
+                                    var transformer = ElementAdapter.newTransformer();
+
+                                    try {
+                                        transformer.transform(new DOMSource((Document)body), new StreamResult(outputStream));
+                                    } catch (TransformerException exception) {
+                                        throw new IOException(exception);
+                                    }
+                                }
+                            });
+                        }
+
                         if (type == Iterable.class) {
                             webServiceProxy.setChunkSize(4096);
                         }
@@ -394,14 +373,24 @@ public class WebServiceProxy {
                 }
 
                 webServiceProxy.setResponseHandler((inputStream, contentType) -> {
-                    var jsonDecoder = new JSONDecoder();
-
                     var type = method.getGenericReturnType();
 
-                    if (type instanceof ParameterizedType parameterizedType && parameterizedType.getRawType() == Iterable.class) {
-                        return BeanAdapter.coerceGeneric(jsonDecoder.iterate(inputStream), type);
+                    if (type == Document.class) {
+                        var documentBuilder = ElementAdapter.newDocumentBuilder();
+
+                        try {
+                            return documentBuilder.parse(inputStream);
+                        } catch (SAXException exception) {
+                            throw new IOException(exception);
+                        }
                     } else {
-                        return BeanAdapter.coerceGeneric(jsonDecoder.read(inputStream), type);
+                        var jsonDecoder = new JSONDecoder();
+
+                        if (type instanceof ParameterizedType parameterizedType && parameterizedType.getRawType() == Iterable.class) {
+                            return BeanAdapter.coerceGeneric(jsonDecoder.iterate(inputStream), type);
+                        } else {
+                            return BeanAdapter.coerceGeneric(jsonDecoder.read(inputStream), type);
+                        }
                     }
                 });
 

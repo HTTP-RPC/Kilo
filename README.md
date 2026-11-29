@@ -178,7 +178,7 @@ public void updateItem(
 ) throws SQLException { ... }
 ```
 
-Like path parameters, body parameters are implicitly required. By default, content is assumed to be JSON and is automatically converted to the appropriate type. However, a body parameter of type `org.w3c.dom.Document` indicates that the method expects XML content, and a body parameter of type `java.awt.image.BufferedImage` indicates that the method expects image content.
+Like path parameters, body parameters are implicitly required. By default, content is assumed to be JSON and is automatically converted to the appropriate type. However, a body parameter of type `org.w3c.dom.Document` indicates that the method expects XML content.
 
 Requests may also be submitted as [form data](https://www.w3.org/TR/html401/interact/forms.html#h-17.13.4). `WebService` collects parameter values into a single body argument that is passed to the handler method. For [multi-part](https://jakarta.ee/specifications/servlet/6.1/jakarta-servlet-spec-6.1#_MultipartConfig) requests, `jakarta.servlet.http.Part` values are translated to instances of `java.nio.file.Path`.
 
@@ -195,7 +195,7 @@ Return values are converted to JSON as follows:
 
 `Character` or `char` values are converted to a number. Instances of `java.time.Instant` are converted to a number representing epoch time in milliseconds. Instances of other types are converted to their string representations.
 
-Alternatively, a method may return an instance of `org.w3c.dom.Document` to produce an XML response, or an instance of `java.awt.image.BufferedImage` to produce an image response.
+Alternatively, a method may return an instance of `org.w3c.dom.Document` to produce an XML response.
 
 By default, HTTP 200 (OK) is returned when a service method completes successfully. However, if the method is annotated with `Creates`, HTTP 201 (created) will be returned instead. If the method is annotated with `Accepts`, HTTP 202 (accepted) will be returned. If the handler's return type is `void`, HTTP 204 (no content) will be returned.
 

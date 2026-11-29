@@ -16,8 +16,6 @@ module org.httprpc.kilo.client {
     requires transitive java.sql;
     requires transitive java.xml;
 
-    requires java.desktop;
-
     exports org.httprpc.kilo;
     exports org.httprpc.kilo.beans;
     exports org.httprpc.kilo.io;

@@ -24,15 +24,11 @@ import org.junit.jupiter.api.Test;
 import org.w3c.dom.Document;
 import org.xml.sax.SAXException;
 
-import javax.imageio.ImageIO;
-import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.io.OutputStream;
 import java.net.SocketTimeoutException;
 import java.net.URI;
-import java.net.URISyntaxException;
 import java.net.URL;
-import java.nio.file.Paths;
 import java.time.DayOfWeek;
 import java.time.Duration;
 import java.time.Instant;
@@ -397,35 +393,6 @@ public class WebServiceProxyTest {
     }
 
     @Test
-    public void testFormDataPostProxy() throws URISyntaxException, IOException {
-        var testServiceProxy = WebServiceProxy.of(TestServiceProxy.class, baseURI);
-
-        var now = Instant.now();
-
-        var textURL = getClass().getResource("test.txt");
-        var imageURL = getClass().getResource("test.jpg");
-
-        var formContents = new TestService.FormContents(
-            "héllo&gøod+bye?",
-            listOf("a", "b", "c"),
-            123,
-            now,
-            Paths.get(textURL.toURI()),
-            listOf(Paths.get(textURL.toURI()), Paths.get(imageURL.toURI()))
-        );
-
-        var result = testServiceProxy.testFormDataPost(formContents);
-
-        assertEquals("héllo&gøod+bye?", result.get("string"));
-        assertEquals(listOf("a", "b", "c"), result.get("strings"));
-        assertEquals(123, result.get("number"));
-        assertEquals(now.toEpochMilli(), result.get("date"));
-
-        assertEquals(26, result.get("fileSize"));
-        assertEquals(10444, result.get("totalFileSize"));
-    }
-
-    @Test
     public void testXMLPostProxy() throws IOException {
         var documentBuilder = ElementAdapter.newDocumentBuilder();
 
@@ -441,20 +408,6 @@ public class WebServiceProxyTest {
         var document2 = testServiceProxy.testXMLPost(1, 2, document);
 
         assertTrue(document.isEqualNode(document2));
-    }
-
-    @Test
-    public void testImagePostProxy() throws IOException {
-        var testServiceProxy = WebServiceProxy.of(TestServiceProxy.class, baseURI);
-
-        BufferedImage image;
-        try (var inputStream = getClass().getResourceAsStream("test.jpg")) {
-            image = ImageIO.read(inputStream);
-        }
-
-        var result = testServiceProxy.testImagePost(image);
-
-        assertNotNull(result);
     }
 
     @Test

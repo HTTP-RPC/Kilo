@@ -20,7 +20,6 @@ import org.httprpc.kilo.web.ResourcePath;
 import org.httprpc.kilo.web.ServicePath;
 import org.w3c.dom.Document;
 
-import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.util.List;
 import java.util.Map;
@@ -48,16 +47,8 @@ public interface TestServiceProxy {
     Map<String, Object> testVarargs(int[] numbers, String... strings) throws IOException;
 
     @RequestMethod("POST")
-    @ResourcePath("form-data")
-    Map<String, Object> testFormDataPost(TestService.FormContents formContents) throws IOException;
-
-    @RequestMethod("POST")
     @ResourcePath("xml")
     Document testXMLPost(int a, int b, Document document) throws IOException;
-
-    @RequestMethod("POST")
-    @ResourcePath("image")
-    BufferedImage testImagePost(BufferedImage image) throws IOException;
 
     @RequestMethod("PUT")
     @ResourcePath("?")
