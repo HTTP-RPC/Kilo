@@ -428,7 +428,7 @@ var sum1 = mathServiceProxy.getSum(4.0, 2.0); // 6.0
 var sum2 = mathServiceProxy.getSum(listOf(1.0, 2.0, 3.0)); // 6.0
 ```
 
-The [`Required`](#required-parameters) and [`Name`](#custom-parameter-names) annotations may also be applied to proxy method parameters.
+The [`Required`](#required-parameters) and [`Name`](#custom-parameter-names) annotations may also be applied to proxy method parameters. The `WebServiceProxy.Configuration` annotation can be used to further customize request processing.
 
 Path variables and body content are handled as described for [`WebService`](#webservice). Body parameters are required for `POST` and `PUT` methods. A body parameter of type `Void` may be used to indicate that a method does not accept a body.
 

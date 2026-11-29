@@ -33,6 +33,10 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.io.OutputStreamWriter;
 import java.io.UncheckedIOException;
+import java.lang.annotation.ElementType;
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+import java.lang.annotation.Target;
 import java.lang.reflect.Array;
 import java.lang.reflect.InvocationHandler;
 import java.lang.reflect.InvocationTargetException;
@@ -228,6 +232,28 @@ public class WebServiceProxy {
         void handleResponse(InputStream errorStream, String contentType, int statusCode) throws IOException;
     }
 
+    /**
+     * Specifies proxy configuration.
+     */
+    @Retention(RetentionPolicy.RUNTIME)
+    @Target(ElementType.METHOD)
+    public @interface Configuration {
+        /**
+         * The connect timeout.
+         */
+        int connectTimeout() default -1;
+
+        /**
+         * The read timeout.
+         */
+        int readTimeout() default -1;
+
+        /**
+         * The chunk size.
+         */
+        int chunkSize() default -1;
+    }
+
     private static class TypedInvocationHandler implements InvocationHandler {
         URI baseURI;
         Map<String, Object> headers;
@@ -366,8 +392,26 @@ public class WebServiceProxy {
                             });
                         }
 
-                        if (type == Iterable.class) {
-                            webServiceProxy.setChunkSize(4096);
+                        var configuration = method.getAnnotation(Configuration.class);
+
+                        if (configuration != null) {
+                            var connectTimeout = configuration.connectTimeout();
+
+                            if (connectTimeout >= 0) {
+                                webServiceProxy.setConnectTimeout(connectTimeout);
+                            }
+
+                            var readTimeout = configuration.readTimeout();
+
+                            if (readTimeout >= 0) {
+                                webServiceProxy.setReadTimeout(readTimeout);
+                            }
+
+                            var chunkSize = configuration.chunkSize();
+
+                            if (chunkSize >= 0) {
+                                webServiceProxy.setChunkSize(chunkSize);
+                            }
                         }
                     }
                 }
