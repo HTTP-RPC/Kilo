@@ -28,7 +28,6 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.URL;
-import java.text.ParseException;
 import java.util.List;
 import java.util.Map;
 import java.util.SequencedSet;
@@ -120,12 +119,6 @@ public interface TestServiceProxy {
     @RequestMethod("GET")
     @ResourcePath("headers")
     Map<String, String> testHeaders() throws IOException;
-
-    @RequestMethod("GET")
-    Map<String, String> testMissingException();
-
-    @RequestMethod("GET")
-    Map<String, String> testInvalidException() throws ParseException;
 
     @RequestMethod("GET")
     @ResourcePath("fibonacci")

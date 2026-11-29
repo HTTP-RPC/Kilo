@@ -32,6 +32,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.io.OutputStreamWriter;
+import java.io.UncheckedIOException;
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
@@ -59,6 +60,7 @@ import java.util.Map;
 import java.util.UUID;
 
 import static org.httprpc.kilo.util.Collections.*;
+import static org.httprpc.kilo.util.Iterables.*;
 import static org.httprpc.kilo.util.Optionals.*;
 
 /**
@@ -329,12 +331,6 @@ public class WebServiceProxy {
                     throw new UnsupportedOperationException("Request method is not defined.");
                 }
 
-                var exceptionTypes = method.getExceptionTypes();
-
-                if (exceptionTypes.length != 1 || exceptionTypes[0] != IOException.class) {
-                    throw new UnsupportedOperationException("Missing or invalid exception declaration.");
-                }
-
                 var argumentList = coalesce(map(arguments, Arrays::asList), Collections::listOf);
 
                 var scheme = baseURI.getScheme();
@@ -451,7 +447,17 @@ public class WebServiceProxy {
                     configure(webServiceProxy, configuration);
                 }
 
-                return webServiceProxy.invoke();
+                try {
+                    return webServiceProxy.invoke();
+                } catch (IOException exception) {
+                    for (var exceptionType : iterableOf(method.getExceptionTypes())) {
+                        if (exceptionType.isInstance(exception)) {
+                            throw exception;
+                        }
+                    }
+
+                    throw new UncheckedIOException(exception);
+                }
             }
         }
 

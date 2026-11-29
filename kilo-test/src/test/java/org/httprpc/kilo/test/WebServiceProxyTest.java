@@ -621,20 +621,6 @@ public class WebServiceProxyTest {
     }
 
     @Test
-    public void testMissingProxyException() {
-        var testServiceProxy = WebServiceProxy.of(TestServiceProxy.class, baseURI);
-
-        assertThrows(UnsupportedOperationException.class, testServiceProxy::testMissingException);
-    }
-
-    @Test
-    public void testInvalidProxyException() {
-        var testServiceProxy = WebServiceProxy.of(TestServiceProxy.class, baseURI);
-
-        assertThrows(UnsupportedOperationException.class, testServiceProxy::testInvalidException);
-    }
-
-    @Test
     public void testMissingRequiredProperty() {
         var webServiceProxy = new WebServiceProxy("POST", baseURI.resolve("test/body"));
 
