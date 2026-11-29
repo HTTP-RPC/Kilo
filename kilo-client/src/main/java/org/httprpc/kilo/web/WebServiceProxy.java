@@ -40,6 +40,7 @@ import java.lang.reflect.Array;
 import java.lang.reflect.InvocationHandler;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
+import java.lang.reflect.ParameterizedType;
 import java.lang.reflect.Proxy;
 import java.net.HttpURLConnection;
 import java.net.URI;
@@ -432,7 +433,13 @@ public class WebServiceProxy {
                 webServiceProxy.setResponseHandler((inputStream, contentType) -> {
                     var jsonDecoder = new JSONDecoder();
 
-                    return BeanAdapter.coerceGeneric(jsonDecoder.read(inputStream), method.getGenericReturnType());
+                    var type = method.getGenericReturnType();
+
+                    if (type instanceof ParameterizedType parameterizedType && parameterizedType.getRawType() == Iterable.class) {
+                        return BeanAdapter.coerceGeneric(jsonDecoder.iterate(inputStream), type);
+                    } else {
+                        return BeanAdapter.coerceGeneric(jsonDecoder.read(inputStream), type);
+                    }
                 });
 
                 var configuration = method.getAnnotation(Configuration.class);

@@ -27,6 +27,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.Period;
+import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -292,6 +293,20 @@ public class BeanAdapterTest {
         assertInstanceOf(Map.class, map.get("nestedBean"));
 
         assertFalse(testInterface.getNestedBean().getFlag());
+    }
+
+    @Test
+    public void testIterableCoercion() {
+        assertInstanceOf(Iterable.class, BeanAdapter.coerce(listOf(), Iterable.class));
+
+        var iterable = BeanAdapter.coerceGeneric(listOf(1, 2, 3), BeanAdapter.genericTypeOf(Iterable.class, Object.class));
+
+        assertInstanceOf(Iterable.class, iterable);
+        assertFalse(iterable instanceof Collection<?>);
+
+        assertEquals(listOf(1, 2, 3), listOf((Iterable<?>)iterable));
+
+        assertThrows(IllegalArgumentException.class, () -> BeanAdapter.coerce(0, Iterable.class));
     }
 
     @Test

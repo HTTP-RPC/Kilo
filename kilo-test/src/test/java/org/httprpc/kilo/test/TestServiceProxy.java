@@ -129,7 +129,7 @@ public interface TestServiceProxy {
 
     @RequestMethod("GET")
     @ResourcePath("fibonacci")
-    List<Number> getFibonacciSequence(int count) throws IOException;
+    Iterable<Number> getFibonacciSequence(int count) throws IOException;
 
     default int getFibonacciSum(int count) throws IOException {
         return sumOf(getFibonacciSequence(count), Number::intValue);

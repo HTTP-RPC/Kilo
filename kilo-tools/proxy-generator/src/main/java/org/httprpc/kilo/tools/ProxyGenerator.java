@@ -168,12 +168,10 @@ public class ProxyGenerator {
             if (isIntrinsic()) {
                 var type = intrinsicTypes.get(name);
 
-                if (type == List.class) {
+                if (Iterable.class.isAssignableFrom(type)) {
                     return codeModel.ref(type).narrow(getElementType().describe(codeModel));
                 } else if (Map.class.isAssignableFrom(type)) {
                     return codeModel.ref(type).narrow(getKeyType().describe(codeModel), getValueType().describe(codeModel));
-                } else if (Set.class.isAssignableFrom(type)) {
-                    return codeModel.ref(type).narrow(getElementType().describe(codeModel));
                 } else {
                     return codeModel.ref(type);
                 }
@@ -206,6 +204,7 @@ public class ProxyGenerator {
         UUID.class,
         Path.class,
         Document.class,
+        Iterable.class,
         List.class,
         Map.class,
         SequencedMap.class,

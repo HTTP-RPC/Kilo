@@ -669,8 +669,10 @@ public class BeanAdapter extends AbstractMap<String, Object> {
      * <p>
      * For reference types, {@code null} values are returned as is. For
      * numeric, boolean, or character primitives, they are converted to 0,
-     * {@code false}, or the null character. If the target type is either
-     * {@link Void} or {@code void}, {@code null} is returned.
+     * {@code false}, or the null character.
+     * <p>
+     * If the target type is {@link Void} or {@code void}, {@code null} is
+     * returned.
      *
      * @param <T>
      * The target type.
@@ -694,6 +696,7 @@ public class BeanAdapter extends AbstractMap<String, Object> {
      * supported:
      * <p>
      * <ul>
+     * <li>{@link Iterable}</li>
      * <li>{@link List}</li>
      * <li>{@link Map}</li>
      * <li>{@link SequencedMap}</li>
@@ -716,13 +719,23 @@ public class BeanAdapter extends AbstractMap<String, Object> {
         return switch (type) {
             case Class<?> rawType -> toRawType(value, rawType);
             case ParameterizedType parameterizedType -> {
+                if (value == null) {
+                    yield null;
+                }
+
                 var rawType = (Class<?>)parameterizedType.getRawType();
                 var actualTypeArguments = parameterizedType.getActualTypeArguments();
 
-                if (rawType == List.class) {
-                    if (value == null) {
-                        yield null;
-                    } else if (value instanceof Collection<?> collection) {
+                if (rawType == Iterable.class) {
+                    if (value instanceof Iterable<?> iterable) {
+                        var elementType = actualTypeArguments[0];
+
+                        yield mapAll(iterable, element -> coerceGeneric(element, elementType));
+                    } else {
+                        throw new IllegalArgumentException("Value is not an iterable.");
+                    }
+                } else if (rawType == List.class) {
+                    if (value instanceof Collection<?> collection) {
                         var elementType = actualTypeArguments[0];
 
                         var genericList = new ArrayList<>(collection.size());
@@ -736,9 +749,7 @@ public class BeanAdapter extends AbstractMap<String, Object> {
                         throw new IllegalArgumentException("Value is not a collection.");
                     }
                 } else if (Map.class.isAssignableFrom(rawType)) {
-                    if (value == null) {
-                        yield null;
-                    } else if (value instanceof Map<?, ?> map) {
+                    if (value instanceof Map<?, ?> map) {
                         var keyType = actualTypeArguments[0];
                         var valueType = actualTypeArguments[1];
 
@@ -762,9 +773,7 @@ public class BeanAdapter extends AbstractMap<String, Object> {
                         throw new IllegalArgumentException("Value is not a map.");
                     }
                 } else if (Set.class.isAssignableFrom(rawType)) {
-                    if (value == null) {
-                        yield null;
-                    } else if (value instanceof Collection<?> collection) {
+                    if (value instanceof Collection<?> collection) {
                         var elementType = actualTypeArguments[0];
 
                         Set<Object> genericSet;

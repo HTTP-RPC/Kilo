@@ -101,6 +101,7 @@ Method parameters may be any of the following types:
 
 Additionally, these types are supported for multi-value parameters:
 
+* `Iterable`
 * `java.util.List`
 * `java.util.Set`/`SequencedSet`/`SortedSet`
 * array/varargs
