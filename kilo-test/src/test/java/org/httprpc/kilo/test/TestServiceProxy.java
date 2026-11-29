@@ -101,7 +101,7 @@ public interface TestServiceProxy {
 
     @RequestMethod("POST")
     @ResourcePath("image")
-    @WebServiceProxy.Configuration(requestHandler = CustomRequestHandler.class, responseHandler = CustomResponseHandler.class, chunkSize = 4096)
+    @WebServiceProxy.Configuration(requestHandler = CustomRequestHandler.class, responseHandler = CustomResponseHandler.class)
     BufferedImage testImagePost(URL body) throws IOException;
 
     @RequestMethod("PUT")
