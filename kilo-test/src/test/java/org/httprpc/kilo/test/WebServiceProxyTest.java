@@ -24,6 +24,8 @@ import org.junit.jupiter.api.Test;
 import org.w3c.dom.Document;
 import org.xml.sax.SAXException;
 
+import javax.imageio.ImageIO;
+import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.io.OutputStream;
 import java.net.SocketTimeoutException;
@@ -427,25 +429,30 @@ public class WebServiceProxyTest {
     public void testXMLPostProxy() throws IOException {
         var documentBuilder = ElementAdapter.newDocumentBuilder();
 
-        Document document1;
+        Document document;
         try (var inputStream = getClass().getResourceAsStream("test.xml")) {
-            document1 = documentBuilder.parse(inputStream);
+            document = documentBuilder.parse(inputStream);
         } catch (SAXException exception) {
             throw new IOException(exception);
         }
 
         var testServiceProxy = WebServiceProxy.of(TestServiceProxy.class, baseURI);
 
-        var document2 = testServiceProxy.testXMLPost(1, 2, document1);
+        var document2 = testServiceProxy.testXMLPost(1, 2, document);
 
-        assertTrue(document1.isEqualNode(document2));
+        assertTrue(document.isEqualNode(document2));
     }
 
     @Test
     public void testImagePostProxy() throws IOException {
         var testServiceProxy = WebServiceProxy.of(TestServiceProxy.class, baseURI);
 
-        var result = testServiceProxy.testImagePost(getClass().getResource("test.jpg"));
+        BufferedImage image;
+        try (var inputStream = getClass().getResourceAsStream("test.jpg")) {
+            image = ImageIO.read(inputStream);
+        }
+
+        var result = testServiceProxy.testImagePost(image);
 
         assertNotNull(result);
     }

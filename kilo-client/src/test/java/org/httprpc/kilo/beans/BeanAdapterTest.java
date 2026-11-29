@@ -19,7 +19,6 @@ import org.junit.jupiter.api.Test;
 
 import java.lang.reflect.ParameterizedType;
 import java.math.BigInteger;
-import java.nio.file.Paths;
 import java.time.DayOfWeek;
 import java.time.Duration;
 import java.time.Instant;
@@ -86,7 +85,6 @@ public class BeanAdapterTest {
             entry("duration", Duration.ofHours(2).plusMinutes(30)),
             entry("period", Period.ofYears(3).plusMonths(2)),
             entry("UUID", UUID.randomUUID()),
-            entry("path", Paths.get(System.getProperty("user.home"))),
             entry("nestedBean", mapOf(
                 entry("flag", true),
                 entry("character", 'y')

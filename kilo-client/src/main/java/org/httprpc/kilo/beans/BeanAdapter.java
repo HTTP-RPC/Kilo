@@ -18,6 +18,7 @@ import org.httprpc.kilo.Name;
 import org.httprpc.kilo.Required;
 import org.w3c.dom.Document;
 
+import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.lang.classfile.ClassFile;
 import java.lang.reflect.Array;
@@ -557,8 +558,9 @@ public class BeanAdapter extends AbstractMap<String, Object> {
      * <li>{@link Duration}</li>
      * <li>{@link Period}</li>
      * <li>{@link UUID}</li>
-     * <li>{@link Path}</li>
+     * <li>{@link BufferedImage}</li>
      * <li>{@link Document}</li>
+     * <li>{@link Path}</li>
      * </ul>
      * <p>
      * If the value is an {@link Enum} constant, it is converted to a
@@ -599,8 +601,9 @@ public class BeanAdapter extends AbstractMap<String, Object> {
             || value instanceof Duration
             || value instanceof Period
             || value instanceof UUID
-            || value instanceof Path
-            || value instanceof Document) {
+            || value instanceof BufferedImage
+            || value instanceof Document
+            || value instanceof Path) {
             return value;
         } else if (value instanceof Enum<?> constant) {
             try {

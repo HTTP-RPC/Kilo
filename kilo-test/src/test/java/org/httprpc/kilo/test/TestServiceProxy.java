@@ -22,7 +22,6 @@ import org.w3c.dom.Document;
 
 import java.awt.image.BufferedImage;
 import java.io.IOException;
-import java.net.URL;
 import java.util.List;
 import java.util.Map;
 import java.util.SequencedSet;
@@ -58,7 +57,7 @@ public interface TestServiceProxy {
 
     @RequestMethod("POST")
     @ResourcePath("image")
-    BufferedImage testImagePost(URL body) throws IOException;
+    BufferedImage testImagePost(BufferedImage image) throws IOException;
 
     @RequestMethod("PUT")
     @ResourcePath("?")
