@@ -301,11 +301,6 @@ public class WebServiceProxy {
          * The read timeout.
          */
         int readTimeout() default -1;
-
-        /**
-         * The chunk size.
-         */
-        int chunkSize() default -1;
     }
 
     private static class TypedInvocationHandler implements InvocationHandler {
@@ -421,13 +416,21 @@ public class WebServiceProxy {
                 webServiceProxy.setHeaders(headers);
 
                 if (n < parameters.length) {
-                    var body = argumentList.get(n);
+                    var type = parameters[n].getType();
 
-                    if (body == null && parameters[n].getType() != Void.class) {
-                        throw new IllegalArgumentException("Body is required.");
+                    if (type != Void.class) {
+                        var body = argumentList.get(n);
+
+                        if (body == null) {
+                            throw new IllegalArgumentException("Body is required.");
+                        }
+
+                        webServiceProxy.setBody(body);
+
+                        if (type == Iterable.class) {
+                            webServiceProxy.setChunkSize(4096);
+                        }
                     }
-
-                    webServiceProxy.setBody(body);
                 }
 
                 webServiceProxy.setResponseHandler((inputStream, contentType) -> {
@@ -452,7 +455,7 @@ public class WebServiceProxy {
             }
         }
 
-        private static void configure(WebServiceProxy webServiceProxy, Configuration configuration) {
+        static void configure(WebServiceProxy webServiceProxy, Configuration configuration) {
             var requestHandler = configuration.requestHandler();
 
             if (requestHandler != RequestHandler.class) {
@@ -482,15 +485,9 @@ public class WebServiceProxy {
             if (readTimeout >= 0) {
                 webServiceProxy.setReadTimeout(readTimeout);
             }
-
-            var chunkSize = configuration.chunkSize();
-
-            if (chunkSize >= 0) {
-                webServiceProxy.setChunkSize(chunkSize);
-            }
         }
 
-        private static <T> T instantiate(Class<T> type) {
+        static <T> T instantiate(Class<T> type) {
             try {
                 return type.getDeclaredConstructor().newInstance();
             } catch (NoSuchMethodException | InstantiationException | IllegalAccessException  | InvocationTargetException exception) {
