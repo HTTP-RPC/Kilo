@@ -1491,13 +1491,17 @@ public abstract class WebService extends HttpServlet {
 
                 var genericType = new TypeDescriptor(rawType, true);
 
-                if (rawType == Iterable.class || rawType == List.class) {
+                if (rawType == Iterable.class
+                    || rawType == List.class
+                    || rawType == Set.class
+                    || rawType == SequencedSet.class
+                    || rawType == SortedSet.class) {
                     genericType.elementType = describeGenericType(actualTypeArguments[0]);
-                } else if (rawType == Map.class || rawType == SequencedMap.class || rawType == SortedMap.class) {
+                } else if (rawType == Map.class
+                    || rawType == SequencedMap.class
+                    || rawType == SortedMap.class) {
                     genericType.keyType = describeGenericType(actualTypeArguments[0]);
                     genericType.valueType = describeGenericType(actualTypeArguments[1]);
-                } else if (rawType == Set.class || rawType == SequencedSet.class || rawType == SortedSet.class) {
-                    genericType.elementType = describeGenericType(actualTypeArguments[0]);
                 } else {
                     throw new IllegalStateException("Unsupported parameterized type.");
                 }
