@@ -67,7 +67,7 @@ public class EmployeeService extends AbstractDatabaseService {
 
     @RequestMethod("GET")
     @ResourcePath("?")
-    public EmployeeDetails getEmployee(Integer employeeNumber) throws SQLException {
+    public EmployeeDetails getEmployeeDetails(Integer employeeNumber) throws SQLException {
         var queryBuilder = QueryBuilder.select(EmployeeDetails.class).filterByPrimaryKey("employeeNumber");
 
         try (var statement = queryBuilder.prepare(getConnection());

@@ -16,7 +16,6 @@ package org.httprpc.kilo.test;
 
 import org.httprpc.kilo.beans.BeanAdapter;
 import org.httprpc.kilo.io.CSVEncoder;
-import org.httprpc.kilo.io.JSONEncoder;
 import org.httprpc.kilo.web.WebServiceProxy;
 import org.junit.jupiter.api.Test;
 
@@ -61,33 +60,13 @@ public class BulkUploadServiceTest {
 
     private static final int ROW_COUNT = 32500;
 
-    private static final int CHUNK_SIZE = 4096;
-
     private static final URI baseURI = URI.create("http://localhost:8080/kilo-test/");
 
     @Test
     public void testBulkUploadJSON() throws IOException {
-        var webServiceProxy = new WebServiceProxy("POST", baseURI.resolve("bulk-upload/json"));
+        var bulkUploadServiceProxy = WebServiceProxy.of(BulkUploadServiceProxy.class, baseURI);
 
-        webServiceProxy.setBody(new Rows());
-
-        webServiceProxy.setRequestHandler(new WebServiceProxy.RequestHandler() {
-            @Override
-            public String getContentType() {
-                return "application/json";
-            }
-
-            @Override
-            public void encodeRequest(Object body, OutputStream outputStream) throws IOException {
-                var jsonEncoder = new JSONEncoder(true);
-
-                jsonEncoder.write(body, new OutputStreamWriter(outputStream));
-            }
-        });
-
-        webServiceProxy.setChunkSize(CHUNK_SIZE);
-
-        assertEquals(ROW_COUNT, webServiceProxy.invoke());
+        assertEquals(ROW_COUNT, bulkUploadServiceProxy.uploadJSON(new Rows()));
     }
 
     @Test
@@ -110,7 +89,7 @@ public class BulkUploadServiceTest {
             }
         });
 
-        webServiceProxy.setChunkSize(CHUNK_SIZE);
+        webServiceProxy.setChunkSize(4096);
 
         assertEquals(ROW_COUNT, webServiceProxy.invoke());
     }
