@@ -168,9 +168,15 @@ public class ProxyGenerator {
             if (isIntrinsic()) {
                 var type = intrinsicTypes.get(name);
 
-                if (Iterable.class.isAssignableFrom(type)) {
+                if (type == Iterable.class
+                    || type == List.class
+                    || type == Set.class
+                    || type == SequencedSet.class
+                    || type == SortedSet.class) {
                     return codeModel.ref(type).narrow(getElementType().describe(codeModel));
-                } else if (Map.class.isAssignableFrom(type)) {
+                } else if (type == Map.class
+                    || type == SequencedMap.class
+                    || type == SortedMap.class) {
                     return codeModel.ref(type).narrow(getKeyType().describe(codeModel), getValueType().describe(codeModel));
                 } else {
                     return codeModel.ref(type);
