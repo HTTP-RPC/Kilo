@@ -14,6 +14,8 @@
 
 package org.httprpc.kilo.test;
 
+import org.httprpc.kilo.beans.BeanAdapter;
+import org.httprpc.kilo.io.JSONDecoder;
 import org.httprpc.kilo.web.WebServiceProxy;
 import org.junit.jupiter.api.Test;
 
@@ -21,6 +23,7 @@ import java.io.IOException;
 import java.net.URI;
 import java.time.LocalDate;
 
+import static org.httprpc.kilo.util.Collections.*;
 import static org.httprpc.kilo.util.Iterables.*;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -38,23 +41,33 @@ public class EmployeeServiceTest {
     }
 
     private void loadEmployees(boolean stream) throws IOException {
-        var employeeServiceProxy = WebServiceProxy.of(EmployeeServiceProxy.class, baseURI);
+        var webServiceProxy = new WebServiceProxy("GET", baseURI.resolve("employees"));
 
-        assertEquals(300024, countOf(employeeServiceProxy.getEmployees(stream)));
+        webServiceProxy.setArguments(mapOf(
+            entry("stream", stream)
+        ));
+
+        webServiceProxy.setResponseHandler((inputStream, contentType) -> {
+            var jsonDecoder = new JSONDecoder();
+
+            return countOf(jsonDecoder.iterate(inputStream));
+        });
+
+        assertEquals(300024, webServiceProxy.invoke());
     }
 
     @Test
     public void testEmployeeDetails() throws IOException {
-        var employeeServiceProxy = WebServiceProxy.of(EmployeeServiceProxy.class, baseURI);
+        var webServiceProxy = new WebServiceProxy("GET", baseURI.resolve(String.format("employees/%d", 10001)));
 
-        var employeeDetails = employeeServiceProxy.getEmployeeDetails(10001);
+        var employee = BeanAdapter.coerce(webServiceProxy.invoke(), EmployeeDetails.class);
 
-        assertEquals(10001, employeeDetails.getEmployeeNumber());
+        assertEquals(10001, employee.getEmployeeNumber());
 
-        assertEquals("Georgi", employeeDetails.getFirstName());
-        assertEquals("Facello", employeeDetails.getLastName());
+        assertEquals("Georgi", employee.getFirstName());
+        assertEquals("Facello", employee.getLastName());
 
-        var salaries = employeeDetails.getSalaries();
+        var salaries = employee.getSalaries();
 
         assertEquals(17, salaries.size());
 

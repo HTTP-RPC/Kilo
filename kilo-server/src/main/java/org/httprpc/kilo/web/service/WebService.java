@@ -1333,11 +1333,7 @@ public abstract class WebService extends HttpServlet {
         } else {
             var jsonDecoder = new JSONDecoder();
 
-            if (type instanceof ParameterizedType parameterizedType && parameterizedType.getRawType() == Iterable.class) {
-                return BeanAdapter.coerceGeneric(jsonDecoder.iterate(request.getInputStream()), type);
-            } else {
-                return BeanAdapter.coerceGeneric(jsonDecoder.read(request.getInputStream()), type);
-            }
+            return BeanAdapter.coerceGeneric(jsonDecoder.read(request.getInputStream()), type);
         }
     }
 

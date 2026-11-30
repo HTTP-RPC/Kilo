@@ -41,7 +41,6 @@ import java.lang.reflect.Array;
 import java.lang.reflect.InvocationHandler;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
-import java.lang.reflect.ParameterizedType;
 import java.lang.reflect.Proxy;
 import java.net.HttpURLConnection;
 import java.net.URI;
@@ -408,11 +407,7 @@ public class WebServiceProxy {
                     } else {
                         var jsonDecoder = new JSONDecoder();
 
-                        if (type instanceof ParameterizedType parameterizedType && parameterizedType.getRawType() == Iterable.class) {
-                            return BeanAdapter.coerceGeneric(jsonDecoder.iterate(inputStream), type);
-                        } else {
-                            return BeanAdapter.coerceGeneric(jsonDecoder.read(inputStream), type);
-                        }
+                        return BeanAdapter.coerceGeneric(jsonDecoder.read(inputStream), type);
                     }
                 });
 
