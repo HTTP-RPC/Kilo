@@ -14,10 +14,7 @@
           "produces": {
             "name": "Integer",
             "intrinsic": true,
-            "iterable": false,
-            "unique": false,
             "elementType": null,
-            "map": false,
             "keyType": null,
             "valueType": null
           },
@@ -34,10 +31,7 @@
             "type": {
               "name": "Void",
               "intrinsic": true,
-              "iterable": false,
-              "unique": false,
               "elementType": null,
-              "map": false,
               "keyType": null,
               "valueType": null
             }
@@ -56,10 +50,7 @@
           "produces": {
             "name": "Integer",
             "intrinsic": true,
-            "iterable": false,
-            "unique": false,
             "elementType": null,
-            "map": false,
             "keyType": null,
             "valueType": null
           },
@@ -69,17 +60,20 @@
           "queryParameters": [
           ],
           "bodyParameter": {
-            "name": "body",
-            "identifier": "body",
+            "name": "rows",
+            "identifier": "rows",
             "description": null,
-            "required": false,
+            "required": true,
             "type": {
-              "name": "Void",
+              "name": "Iterable",
               "intrinsic": true,
-              "iterable": false,
-              "unique": false,
-              "elementType": null,
-              "map": false,
+              "elementType": {
+                "name": "Row",
+                "intrinsic": false,
+                "elementType": null,
+                "keyType": null,
+                "valueType": null
+              },
               "keyType": null,
               "valueType": null
             }
@@ -91,5 +85,84 @@
   "enumerations": [
   ],
   "structures": [
+    {
+      "name": "Row",
+      "description": null,
+      "concrete": false,
+      "supertypes": [
+      ],
+      "properties": [
+        {
+          "name": "text1",
+          "identifier": "text1",
+          "description": null,
+          "required": false,
+          "deprecated": false,
+          "type": {
+            "name": "String",
+            "intrinsic": true,
+            "elementType": null,
+            "keyType": null,
+            "valueType": null
+          }
+        },
+        {
+          "name": "text2",
+          "identifier": "text2",
+          "description": null,
+          "required": false,
+          "deprecated": false,
+          "type": {
+            "name": "String",
+            "intrinsic": true,
+            "elementType": null,
+            "keyType": null,
+            "valueType": null
+          }
+        },
+        {
+          "name": "number1",
+          "identifier": "number1",
+          "description": null,
+          "required": false,
+          "deprecated": false,
+          "type": {
+            "name": "Double",
+            "intrinsic": true,
+            "elementType": null,
+            "keyType": null,
+            "valueType": null
+          }
+        },
+        {
+          "name": "number2",
+          "identifier": "number2",
+          "description": null,
+          "required": false,
+          "deprecated": false,
+          "type": {
+            "name": "Double",
+            "intrinsic": true,
+            "elementType": null,
+            "keyType": null,
+            "valueType": null
+          }
+        },
+        {
+          "name": "number3",
+          "identifier": "number3",
+          "description": null,
+          "required": false,
+          "deprecated": false,
+          "type": {
+            "name": "Double",
+            "intrinsic": true,
+            "elementType": null,
+            "keyType": null,
+            "valueType": null
+          }
+        }
+      ]
+    }
   ]
 }

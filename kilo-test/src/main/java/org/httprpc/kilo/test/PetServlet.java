@@ -37,7 +37,7 @@ import java.util.ResourceBundle;
 import static org.httprpc.kilo.util.Collections.*;
 import static org.httprpc.kilo.util.Iterables.*;
 
-@WebServlet(urlPatterns = {"pets.html", "pets.csv"})
+@WebServlet(urlPatterns = {"/pets/example.html", "/pets/example.csv"})
 public class PetServlet extends PageServlet {
     private interface Parameters {
         @Required
@@ -87,9 +87,9 @@ public class PetServlet extends PageServlet {
     protected void encodeResult(HttpServletRequest request, HttpServletResponse response, Object result) throws IOException {
         var name = request.getServletPath().substring(1);
 
-        if (name.equals("pets.html")) {
+        if (name.endsWith(".html")) {
             super.encodeResult(request, response, result);
-        } else if (name.equals("pets.csv")) {
+        } else if (name.endsWith(".csv")) {
             response.setContentType(WebService.TEXT_CSV);
 
             var csvEncoder = new CSVEncoder(listOf("name", "species", "sex", "birth", "death"));

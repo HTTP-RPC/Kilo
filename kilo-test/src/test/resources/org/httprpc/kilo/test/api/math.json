@@ -14,10 +14,7 @@
           "produces": {
             "name": "Double",
             "intrinsic": true,
-            "iterable": false,
-            "unique": false,
             "elementType": null,
-            "map": false,
             "keyType": null,
             "valueType": null
           },
@@ -33,10 +30,7 @@
               "type": {
                 "name": "Double",
                 "intrinsic": true,
-                "iterable": false,
-                "unique": false,
                 "elementType": null,
-                "map": false,
                 "keyType": null,
                 "valueType": null
               }
@@ -49,10 +43,7 @@
               "type": {
                 "name": "Double",
                 "intrinsic": true,
-                "iterable": false,
-                "unique": false,
                 "elementType": null,
-                "map": false,
                 "keyType": null,
                 "valueType": null
               }
@@ -68,10 +59,7 @@
           "produces": {
             "name": "Double",
             "intrinsic": true,
-            "iterable": false,
-            "unique": false,
             "elementType": null,
-            "map": false,
             "keyType": null,
             "valueType": null
           },
@@ -85,21 +73,15 @@
               "description": "The numbers to add.",
               "required": false,
               "type": {
-                "name": "Iterable",
+                "name": "List",
                 "intrinsic": true,
-                "iterable": true,
-                "unique": false,
                 "elementType": {
                   "name": "Double",
                   "intrinsic": true,
-                  "iterable": false,
-                  "unique": false,
                   "elementType": null,
-                  "map": false,
                   "keyType": null,
                   "valueType": null
                 },
-                "map": false,
                 "keyType": null,
                 "valueType": null
               }

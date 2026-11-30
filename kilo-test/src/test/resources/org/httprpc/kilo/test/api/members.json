@@ -12,21 +12,15 @@
           "description": null,
           "deprecated": false,
           "produces": {
-            "name": "Iterable",
+            "name": "List",
             "intrinsic": true,
-            "iterable": true,
-            "unique": false,
             "elementType": {
               "name": "Person",
               "intrinsic": false,
-              "iterable": false,
-              "unique": false,
               "elementType": null,
-              "map": false,
               "keyType": null,
               "valueType": null
             },
-            "map": false,
             "keyType": null,
             "valueType": null
           },
@@ -42,10 +36,7 @@
               "type": {
                 "name": "String",
                 "intrinsic": true,
-                "iterable": false,
-                "unique": false,
                 "elementType": null,
-                "map": false,
                 "keyType": null,
                 "valueType": null
               }
@@ -58,10 +49,7 @@
               "type": {
                 "name": "String",
                 "intrinsic": true,
-                "iterable": false,
-                "unique": false,
                 "elementType": null,
-                "map": false,
                 "keyType": null,
                 "valueType": null
               }
@@ -91,10 +79,7 @@
           "type": {
             "name": "String",
             "intrinsic": true,
-            "iterable": false,
-            "unique": false,
             "elementType": null,
-            "map": false,
             "keyType": null,
             "valueType": null
           }
@@ -108,10 +93,7 @@
           "type": {
             "name": "String",
             "intrinsic": true,
-            "iterable": false,
-            "unique": false,
             "elementType": null,
-            "map": false,
             "keyType": null,
             "valueType": null
           }

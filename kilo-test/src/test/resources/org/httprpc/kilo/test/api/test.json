@@ -14,10 +14,7 @@
           "produces": {
             "name": "Response",
             "intrinsic": false,
-            "iterable": false,
-            "unique": false,
             "elementType": null,
-            "map": false,
             "keyType": null,
             "valueType": null
           },
@@ -33,10 +30,7 @@
               "type": {
                 "name": "String",
                 "intrinsic": true,
-                "iterable": false,
-                "unique": false,
                 "elementType": null,
-                "map": false,
                 "keyType": null,
                 "valueType": null
               }
@@ -47,21 +41,15 @@
               "description": null,
               "required": false,
               "type": {
-                "name": "Iterable",
+                "name": "List",
                 "intrinsic": true,
-                "iterable": true,
-                "unique": false,
                 "elementType": {
                   "name": "String",
                   "intrinsic": true,
-                  "iterable": false,
-                  "unique": false,
                   "elementType": null,
-                  "map": false,
                   "keyType": null,
                   "valueType": null
                 },
-                "map": false,
                 "keyType": null,
                 "valueType": null
               }
@@ -74,10 +62,7 @@
               "type": {
                 "name": "Integer",
                 "intrinsic": true,
-                "iterable": false,
-                "unique": false,
                 "elementType": null,
-                "map": false,
                 "keyType": null,
                 "valueType": null
               }
@@ -88,21 +73,15 @@
               "description": null,
               "required": false,
               "type": {
-                "name": "Iterable",
+                "name": "SequencedSet",
                 "intrinsic": true,
-                "iterable": true,
-                "unique": true,
                 "elementType": {
                   "name": "Integer",
                   "intrinsic": true,
-                  "iterable": false,
-                  "unique": false,
                   "elementType": null,
-                  "map": false,
                   "keyType": null,
                   "valueType": null
                 },
-                "map": false,
                 "keyType": null,
                 "valueType": null
               }
@@ -115,10 +94,7 @@
               "type": {
                 "name": "Boolean",
                 "intrinsic": true,
-                "iterable": false,
-                "unique": false,
                 "elementType": null,
-                "map": false,
                 "keyType": null,
                 "valueType": null
               }
@@ -131,10 +107,7 @@
               "type": {
                 "name": "DayOfWeek",
                 "intrinsic": false,
-                "iterable": false,
-                "unique": false,
                 "elementType": null,
-                "map": false,
                 "keyType": null,
                 "valueType": null
               }
@@ -147,10 +120,7 @@
               "type": {
                 "name": "Instant",
                 "intrinsic": true,
-                "iterable": false,
-                "unique": false,
                 "elementType": null,
-                "map": false,
                 "keyType": null,
                 "valueType": null
               }
@@ -161,21 +131,15 @@
               "description": null,
               "required": false,
               "type": {
-                "name": "Iterable",
+                "name": "List",
                 "intrinsic": true,
-                "iterable": true,
-                "unique": false,
                 "elementType": {
                   "name": "Instant",
                   "intrinsic": true,
-                  "iterable": false,
-                  "unique": false,
                   "elementType": null,
-                  "map": false,
                   "keyType": null,
                   "valueType": null
                 },
-                "map": false,
                 "keyType": null,
                 "valueType": null
               }
@@ -188,10 +152,7 @@
               "type": {
                 "name": "LocalDate",
                 "intrinsic": true,
-                "iterable": false,
-                "unique": false,
                 "elementType": null,
-                "map": false,
                 "keyType": null,
                 "valueType": null
               }
@@ -204,10 +165,7 @@
               "type": {
                 "name": "LocalTime",
                 "intrinsic": true,
-                "iterable": false,
-                "unique": false,
                 "elementType": null,
-                "map": false,
                 "keyType": null,
                 "valueType": null
               }
@@ -220,10 +178,7 @@
               "type": {
                 "name": "LocalDateTime",
                 "intrinsic": true,
-                "iterable": false,
-                "unique": false,
                 "elementType": null,
-                "map": false,
                 "keyType": null,
                 "valueType": null
               }
@@ -236,10 +191,7 @@
               "type": {
                 "name": "Duration",
                 "intrinsic": true,
-                "iterable": false,
-                "unique": false,
                 "elementType": null,
-                "map": false,
                 "keyType": null,
                 "valueType": null
               }
@@ -252,10 +204,7 @@
               "type": {
                 "name": "Period",
                 "intrinsic": true,
-                "iterable": false,
-                "unique": false,
                 "elementType": null,
-                "map": false,
                 "keyType": null,
                 "valueType": null
               }
@@ -268,10 +217,7 @@
               "type": {
                 "name": "UUID",
                 "intrinsic": true,
-                "iterable": false,
-                "unique": false,
                 "elementType": null,
-                "map": false,
                 "keyType": null,
                 "valueType": null
               }
@@ -287,10 +233,7 @@
           "produces": {
             "name": "Integer",
             "intrinsic": true,
-            "iterable": false,
-            "unique": false,
             "elementType": null,
-            "map": false,
             "keyType": null,
             "valueType": null
           },
@@ -306,10 +249,7 @@
               "type": {
                 "name": "Integer",
                 "intrinsic": true,
-                "iterable": false,
-                "unique": false,
                 "elementType": null,
-                "map": false,
                 "keyType": null,
                 "valueType": null
               }
@@ -322,10 +262,7 @@
               "type": {
                 "name": "Integer",
                 "intrinsic": true,
-                "iterable": false,
-                "unique": false,
                 "elementType": null,
-                "map": false,
                 "keyType": null,
                 "valueType": null
               }
@@ -341,10 +278,7 @@
           "produces": {
             "name": "void",
             "intrinsic": true,
-            "iterable": false,
-            "unique": false,
             "elementType": null,
-            "map": false,
             "keyType": null,
             "valueType": null
           },
@@ -360,10 +294,7 @@
               "type": {
                 "name": "Integer",
                 "intrinsic": true,
-                "iterable": false,
-                "unique": false,
                 "elementType": null,
-                "map": false,
                 "keyType": null,
                 "valueType": null
               }
@@ -375,21 +306,15 @@
             "description": null,
             "required": true,
             "type": {
-              "name": "Iterable",
+              "name": "List",
               "intrinsic": true,
-              "iterable": true,
-              "unique": false,
               "elementType": {
                 "name": "String",
                 "intrinsic": true,
-                "iterable": false,
-                "unique": false,
                 "elementType": null,
-                "map": false,
                 "keyType": null,
                 "valueType": null
               },
-              "map": false,
               "keyType": null,
               "valueType": null
             }
@@ -403,10 +328,7 @@
           "produces": {
             "name": "void",
             "intrinsic": true,
-            "iterable": false,
-            "unique": false,
             "elementType": null,
-            "map": false,
             "keyType": null,
             "valueType": null
           },
@@ -423,10 +345,7 @@
             "type": {
               "name": "Void",
               "intrinsic": true,
-              "iterable": false,
-              "unique": false,
               "elementType": null,
-              "map": false,
               "keyType": null,
               "valueType": null
             }
@@ -445,10 +364,7 @@
           "produces": {
             "name": "Integer",
             "intrinsic": true,
-            "iterable": false,
-            "unique": false,
             "elementType": null,
-            "map": false,
             "keyType": null,
             "valueType": null
           },
@@ -462,10 +378,7 @@
               "type": {
                 "name": "Integer",
                 "intrinsic": true,
-                "iterable": false,
-                "unique": false,
                 "elementType": null,
-                "map": false,
                 "keyType": null,
                 "valueType": null
               }
@@ -480,10 +393,7 @@
               "type": {
                 "name": "CharSequence",
                 "intrinsic": true,
-                "iterable": false,
-                "unique": false,
                 "elementType": null,
-                "map": false,
                 "keyType": null,
                 "valueType": null
               }
@@ -497,10 +407,7 @@
             "type": {
               "name": "Void",
               "intrinsic": true,
-              "iterable": false,
-              "unique": false,
               "elementType": null,
-              "map": false,
               "keyType": null,
               "valueType": null
             }
@@ -514,10 +421,7 @@
           "produces": {
             "name": "Integer",
             "intrinsic": true,
-            "iterable": false,
-            "unique": false,
             "elementType": null,
-            "map": false,
             "keyType": null,
             "valueType": null
           },
@@ -531,10 +435,7 @@
               "type": {
                 "name": "Integer",
                 "intrinsic": true,
-                "iterable": false,
-                "unique": false,
                 "elementType": null,
-                "map": false,
                 "keyType": null,
                 "valueType": null
               }
@@ -557,27 +458,18 @@
           "produces": {
             "name": "Map",
             "intrinsic": true,
-            "iterable": false,
-            "unique": false,
             "elementType": null,
-            "map": true,
             "keyType": {
               "name": "String",
               "intrinsic": true,
-              "iterable": false,
-              "unique": false,
               "elementType": null,
-              "map": false,
               "keyType": null,
               "valueType": null
             },
             "valueType": {
               "name": "Object",
               "intrinsic": true,
-              "iterable": false,
-              "unique": false,
               "elementType": null,
-              "map": false,
               "keyType": null,
               "valueType": null
             }
@@ -592,10 +484,7 @@
               "type": {
                 "name": "Integer",
                 "intrinsic": true,
-                "iterable": false,
-                "unique": false,
                 "elementType": null,
-                "map": false,
                 "keyType": null,
                 "valueType": null
               }
@@ -608,10 +497,7 @@
               "type": {
                 "name": "String",
                 "intrinsic": true,
-                "iterable": false,
-                "unique": false,
                 "elementType": null,
-                "map": false,
                 "keyType": null,
                 "valueType": null
               }
@@ -624,10 +510,7 @@
               "type": {
                 "name": "Integer",
                 "intrinsic": true,
-                "iterable": false,
-                "unique": false,
                 "elementType": null,
-                "map": false,
                 "keyType": null,
                 "valueType": null
               }
@@ -640,10 +523,7 @@
               "type": {
                 "name": "String",
                 "intrinsic": true,
-                "iterable": false,
-                "unique": false,
                 "elementType": null,
-                "map": false,
                 "keyType": null,
                 "valueType": null
               }
@@ -666,10 +546,7 @@
           "produces": {
             "name": "Body",
             "intrinsic": false,
-            "iterable": false,
-            "unique": false,
             "elementType": null,
-            "map": false,
             "keyType": null,
             "valueType": null
           },
@@ -686,10 +563,7 @@
             "type": {
               "name": "Body",
               "intrinsic": false,
-              "iterable": false,
-              "unique": false,
               "elementType": null,
-              "map": false,
               "keyType": null,
               "valueType": null
             }
@@ -708,10 +582,7 @@
           "produces": {
             "name": "C",
             "intrinsic": false,
-            "iterable": false,
-            "unique": false,
             "elementType": null,
-            "map": false,
             "keyType": null,
             "valueType": null
           },
@@ -735,10 +606,7 @@
           "produces": {
             "name": "Coordinates",
             "intrinsic": false,
-            "iterable": false,
-            "unique": false,
             "elementType": null,
-            "map": false,
             "keyType": null,
             "valueType": null
           },
@@ -755,10 +623,7 @@
             "type": {
               "name": "Coordinates",
               "intrinsic": false,
-              "iterable": false,
-              "unique": false,
               "elementType": null,
-              "map": false,
               "keyType": null,
               "valueType": null
             }
@@ -777,10 +642,7 @@
           "produces": {
             "name": "Integer",
             "intrinsic": true,
-            "iterable": false,
-            "unique": false,
             "elementType": null,
-            "map": false,
             "keyType": null,
             "valueType": null
           },
@@ -797,10 +659,7 @@
             "type": {
               "name": "Void",
               "intrinsic": true,
-              "iterable": false,
-              "unique": false,
               "elementType": null,
-              "map": false,
               "keyType": null,
               "valueType": null
             }
@@ -819,10 +678,7 @@
           "produces": {
             "name": "TestRecord",
             "intrinsic": false,
-            "iterable": false,
-            "unique": false,
             "elementType": null,
-            "map": false,
             "keyType": null,
             "valueType": null
           },
@@ -846,10 +702,7 @@
           "produces": {
             "name": "E",
             "intrinsic": false,
-            "iterable": false,
-            "unique": false,
             "elementType": null,
-            "map": false,
             "keyType": null,
             "valueType": null
           },
@@ -873,10 +726,7 @@
           "produces": {
             "name": "void",
             "intrinsic": true,
-            "iterable": false,
-            "unique": false,
             "elementType": null,
-            "map": false,
             "keyType": null,
             "valueType": null
           },
@@ -892,10 +742,7 @@
               "type": {
                 "name": "Boolean",
                 "intrinsic": true,
-                "iterable": false,
-                "unique": false,
                 "elementType": null,
-                "map": false,
                 "keyType": null,
                 "valueType": null
               }
@@ -916,19 +763,13 @@
           "produces": {
             "name": "Iterable",
             "intrinsic": true,
-            "iterable": true,
-            "unique": false,
             "elementType": {
               "name": "Number",
               "intrinsic": true,
-              "iterable": false,
-              "unique": false,
               "elementType": null,
-              "map": false,
               "keyType": null,
               "valueType": null
             },
-            "map": false,
             "keyType": null,
             "valueType": null
           },
@@ -944,10 +785,7 @@
               "type": {
                 "name": "Integer",
                 "intrinsic": true,
-                "iterable": false,
-                "unique": false,
                 "elementType": null,
-                "map": false,
                 "keyType": null,
                 "valueType": null
               }
@@ -968,27 +806,18 @@
           "produces": {
             "name": "Map",
             "intrinsic": true,
-            "iterable": false,
-            "unique": false,
             "elementType": null,
-            "map": true,
             "keyType": {
               "name": "String",
               "intrinsic": true,
-              "iterable": false,
-              "unique": false,
               "elementType": null,
-              "map": false,
               "keyType": null,
               "valueType": null
             },
             "valueType": {
               "name": "Object",
               "intrinsic": true,
-              "iterable": false,
-              "unique": false,
               "elementType": null,
-              "map": false,
               "keyType": null,
               "valueType": null
             }
@@ -1003,10 +832,7 @@
               "type": {
                 "name": "Integer",
                 "intrinsic": true,
-                "iterable": false,
-                "unique": false,
                 "elementType": null,
-                "map": false,
                 "keyType": null,
                 "valueType": null
               }
@@ -1019,10 +845,7 @@
               "type": {
                 "name": "Integer",
                 "intrinsic": true,
-                "iterable": false,
-                "unique": false,
                 "elementType": null,
-                "map": false,
                 "keyType": null,
                 "valueType": null
               }
@@ -1037,10 +860,7 @@
               "type": {
                 "name": "Integer",
                 "intrinsic": true,
-                "iterable": false,
-                "unique": false,
                 "elementType": null,
-                "map": false,
                 "keyType": null,
                 "valueType": null
               }
@@ -1053,10 +873,7 @@
               "type": {
                 "name": "Integer",
                 "intrinsic": true,
-                "iterable": false,
-                "unique": false,
                 "elementType": null,
-                "map": false,
                 "keyType": null,
                 "valueType": null
               }
@@ -1068,21 +885,15 @@
             "description": null,
             "required": true,
             "type": {
-              "name": "Iterable",
+              "name": "List",
               "intrinsic": true,
-              "iterable": true,
-              "unique": false,
               "elementType": {
                 "name": "Double",
                 "intrinsic": true,
-                "iterable": false,
-                "unique": false,
                 "elementType": null,
-                "map": false,
                 "keyType": null,
                 "valueType": null
               },
-              "map": false,
               "keyType": null,
               "valueType": null
             }
@@ -1101,27 +912,18 @@
           "produces": {
             "name": "Map",
             "intrinsic": true,
-            "iterable": false,
-            "unique": false,
             "elementType": null,
-            "map": true,
             "keyType": {
               "name": "String",
               "intrinsic": true,
-              "iterable": false,
-              "unique": false,
               "elementType": null,
-              "map": false,
               "keyType": null,
               "valueType": null
             },
             "valueType": {
               "name": "Object",
               "intrinsic": true,
-              "iterable": false,
-              "unique": false,
               "elementType": null,
-              "map": false,
               "keyType": null,
               "valueType": null
             }
@@ -1139,10 +941,7 @@
             "type": {
               "name": "FormContents",
               "intrinsic": false,
-              "iterable": false,
-              "unique": false,
               "elementType": null,
-              "map": false,
               "keyType": null,
               "valueType": null
             }
@@ -1161,27 +960,18 @@
           "produces": {
             "name": "Map",
             "intrinsic": true,
-            "iterable": false,
-            "unique": false,
             "elementType": null,
-            "map": true,
             "keyType": {
               "name": "String",
               "intrinsic": true,
-              "iterable": false,
-              "unique": false,
               "elementType": null,
-              "map": false,
               "keyType": null,
               "valueType": null
             },
             "valueType": {
               "name": "String",
               "intrinsic": true,
-              "iterable": false,
-              "unique": false,
               "elementType": null,
-              "map": false,
               "keyType": null,
               "valueType": null
             }
@@ -1206,10 +996,7 @@
           "produces": {
             "name": "void",
             "intrinsic": true,
-            "iterable": false,
-            "unique": false,
             "elementType": null,
-            "map": false,
             "keyType": null,
             "valueType": null
           },
@@ -1226,10 +1013,7 @@
             "type": {
               "name": "Void",
               "intrinsic": true,
-              "iterable": false,
-              "unique": false,
               "elementType": null,
-              "map": false,
               "keyType": null,
               "valueType": null
             }
@@ -1246,21 +1030,15 @@
           "description": null,
           "deprecated": false,
           "produces": {
-            "name": "Iterable",
+            "name": "List",
             "intrinsic": true,
-            "iterable": true,
-            "unique": false,
             "elementType": {
               "name": "Double",
               "intrinsic": true,
-              "iterable": false,
-              "unique": false,
               "elementType": null,
-              "map": false,
               "keyType": null,
               "valueType": null
             },
-            "map": false,
             "keyType": null,
             "valueType": null
           },
@@ -1282,21 +1060,15 @@
           "description": null,
           "deprecated": false,
           "produces": {
-            "name": "Iterable",
+            "name": "List",
             "intrinsic": true,
-            "iterable": true,
-            "unique": false,
             "elementType": {
               "name": "String",
               "intrinsic": true,
-              "iterable": false,
-              "unique": false,
               "elementType": null,
-              "map": false,
               "keyType": null,
               "valueType": null
             },
-            "map": false,
             "keyType": null,
             "valueType": null
           },
@@ -1311,21 +1083,15 @@
             "description": null,
             "required": true,
             "type": {
-              "name": "Iterable",
+              "name": "List",
               "intrinsic": true,
-              "iterable": true,
-              "unique": false,
               "elementType": {
                 "name": "String",
                 "intrinsic": true,
-                "iterable": false,
-                "unique": false,
                 "elementType": null,
-                "map": false,
                 "keyType": null,
                 "valueType": null
               },
-              "map": false,
               "keyType": null,
               "valueType": null
             }
@@ -1342,29 +1108,20 @@
           "description": null,
           "deprecated": false,
           "produces": {
-            "name": "Map",
+            "name": "SequencedMap",
             "intrinsic": true,
-            "iterable": false,
-            "unique": false,
             "elementType": null,
-            "map": true,
             "keyType": {
               "name": "String",
               "intrinsic": true,
-              "iterable": false,
-              "unique": false,
               "elementType": null,
-              "map": false,
               "keyType": null,
               "valueType": null
             },
             "valueType": {
               "name": "Double",
               "intrinsic": true,
-              "iterable": false,
-              "unique": false,
               "elementType": null,
-              "map": false,
               "keyType": null,
               "valueType": null
             }
@@ -1380,29 +1137,20 @@
             "description": null,
             "required": true,
             "type": {
-              "name": "Map",
+              "name": "SequencedMap",
               "intrinsic": true,
-              "iterable": false,
-              "unique": false,
               "elementType": null,
-              "map": true,
               "keyType": {
                 "name": "String",
                 "intrinsic": true,
-                "iterable": false,
-                "unique": false,
                 "elementType": null,
-                "map": false,
                 "keyType": null,
                 "valueType": null
               },
               "valueType": {
                 "name": "Double",
                 "intrinsic": true,
-                "iterable": false,
-                "unique": false,
                 "elementType": null,
-                "map": false,
                 "keyType": null,
                 "valueType": null
               }
@@ -1422,10 +1170,7 @@
           "produces": {
             "name": "Double",
             "intrinsic": true,
-            "iterable": false,
-            "unique": false,
             "elementType": null,
-            "map": false,
             "keyType": null,
             "valueType": null
           },
@@ -1441,10 +1186,7 @@
               "type": {
                 "name": "Double",
                 "intrinsic": true,
-                "iterable": false,
-                "unique": false,
                 "elementType": null,
-                "map": false,
                 "keyType": null,
                 "valueType": null
               }
@@ -1457,10 +1199,7 @@
               "type": {
                 "name": "Double",
                 "intrinsic": true,
-                "iterable": false,
-                "unique": false,
                 "elementType": null,
-                "map": false,
                 "keyType": null,
                 "valueType": null
               }
@@ -1476,10 +1215,7 @@
           "produces": {
             "name": "Double",
             "intrinsic": true,
-            "iterable": false,
-            "unique": false,
             "elementType": null,
-            "map": false,
             "keyType": null,
             "valueType": null
           },
@@ -1493,21 +1229,15 @@
               "description": null,
               "required": false,
               "type": {
-                "name": "Iterable",
+                "name": "List",
                 "intrinsic": true,
-                "iterable": true,
-                "unique": false,
                 "elementType": {
                   "name": "Double",
                   "intrinsic": true,
-                  "iterable": false,
-                  "unique": false,
                   "elementType": null,
-                  "map": false,
                   "keyType": null,
                   "valueType": null
                 },
-                "map": false,
                 "keyType": null,
                 "valueType": null
               }
@@ -1528,27 +1258,18 @@
           "produces": {
             "name": "Map",
             "intrinsic": true,
-            "iterable": false,
-            "unique": false,
             "elementType": null,
-            "map": true,
             "keyType": {
               "name": "String",
               "intrinsic": true,
-              "iterable": false,
-              "unique": false,
               "elementType": null,
-              "map": false,
               "keyType": null,
               "valueType": null
             },
             "valueType": {
               "name": "Object",
               "intrinsic": true,
-              "iterable": false,
-              "unique": false,
               "elementType": null,
-              "map": false,
               "keyType": null,
               "valueType": null
             }
@@ -1563,21 +1284,15 @@
               "description": null,
               "required": false,
               "type": {
-                "name": "Iterable",
+                "name": "List",
                 "intrinsic": true,
-                "iterable": true,
-                "unique": false,
                 "elementType": {
                   "name": "Integer",
                   "intrinsic": true,
-                  "iterable": false,
-                  "unique": false,
                   "elementType": null,
-                  "map": false,
                   "keyType": null,
                   "valueType": null
                 },
-                "map": false,
                 "keyType": null,
                 "valueType": null
               }
@@ -1589,21 +1304,15 @@
             "description": null,
             "required": true,
             "type": {
-              "name": "Iterable",
+              "name": "List",
               "intrinsic": true,
-              "iterable": true,
-              "unique": false,
               "elementType": {
                 "name": "String",
                 "intrinsic": true,
-                "iterable": false,
-                "unique": false,
                 "elementType": null,
-                "map": false,
                 "keyType": null,
                 "valueType": null
               },
-              "map": false,
               "keyType": null,
               "valueType": null
             }
@@ -1622,10 +1331,7 @@
           "produces": {
             "name": "Document",
             "intrinsic": true,
-            "iterable": false,
-            "unique": false,
             "elementType": null,
-            "map": false,
             "keyType": null,
             "valueType": null
           },
@@ -1641,10 +1347,7 @@
               "type": {
                 "name": "Integer",
                 "intrinsic": true,
-                "iterable": false,
-                "unique": false,
                 "elementType": null,
-                "map": false,
                 "keyType": null,
                 "valueType": null
               }
@@ -1657,10 +1360,7 @@
               "type": {
                 "name": "Integer",
                 "intrinsic": true,
-                "iterable": false,
-                "unique": false,
                 "elementType": null,
-                "map": false,
                 "keyType": null,
                 "valueType": null
               }
@@ -1674,10 +1374,7 @@
             "type": {
               "name": "Document",
               "intrinsic": true,
-              "iterable": false,
-              "unique": false,
               "elementType": null,
-              "map": false,
               "keyType": null,
               "valueType": null
             }
@@ -1777,10 +1474,7 @@
           "type": {
             "name": "Integer",
             "intrinsic": true,
-            "iterable": false,
-            "unique": false,
             "elementType": null,
-            "map": false,
             "keyType": null,
             "valueType": null
           }
@@ -1803,10 +1497,7 @@
           "type": {
             "name": "Double",
             "intrinsic": true,
-            "iterable": false,
-            "unique": false,
             "elementType": null,
-            "map": false,
             "keyType": null,
             "valueType": null
           }
@@ -1829,10 +1520,7 @@
           "type": {
             "name": "String",
             "intrinsic": true,
-            "iterable": false,
-            "unique": false,
             "elementType": null,
-            "map": false,
             "keyType": null,
             "valueType": null
           }
@@ -1844,21 +1532,15 @@
           "required": false,
           "deprecated": false,
           "type": {
-            "name": "Iterable",
+            "name": "List",
             "intrinsic": true,
-            "iterable": true,
-            "unique": false,
             "elementType": {
               "name": "String",
               "intrinsic": true,
-              "iterable": false,
-              "unique": false,
               "elementType": null,
-              "map": false,
               "keyType": null,
               "valueType": null
             },
-            "map": false,
             "keyType": null,
             "valueType": null
           }
@@ -1872,10 +1554,7 @@
           "type": {
             "name": "Integer",
             "intrinsic": true,
-            "iterable": false,
-            "unique": false,
             "elementType": null,
-            "map": false,
             "keyType": null,
             "valueType": null
           }
@@ -1887,21 +1566,15 @@
           "required": false,
           "deprecated": false,
           "type": {
-            "name": "Iterable",
+            "name": "Set",
             "intrinsic": true,
-            "iterable": true,
-            "unique": true,
             "elementType": {
               "name": "Integer",
               "intrinsic": true,
-              "iterable": false,
-              "unique": false,
               "elementType": null,
-              "map": false,
               "keyType": null,
               "valueType": null
             },
-            "map": false,
             "keyType": null,
             "valueType": null
           }
@@ -1915,10 +1588,7 @@
           "type": {
             "name": "Boolean",
             "intrinsic": true,
-            "iterable": false,
-            "unique": false,
             "elementType": null,
-            "map": false,
             "keyType": null,
             "valueType": null
           }
@@ -1933,20 +1603,14 @@
         {
           "name": "A",
           "intrinsic": false,
-          "iterable": false,
-          "unique": false,
           "elementType": null,
-          "map": false,
           "keyType": null,
           "valueType": null
         },
         {
           "name": "B",
           "intrinsic": false,
-          "iterable": false,
-          "unique": false,
           "elementType": null,
-          "map": false,
           "keyType": null,
           "valueType": null
         }
@@ -1959,21 +1623,15 @@
           "required": false,
           "deprecated": false,
           "type": {
-            "name": "Iterable",
+            "name": "List",
             "intrinsic": true,
-            "iterable": true,
-            "unique": false,
             "elementType": {
               "name": "String",
               "intrinsic": true,
-              "iterable": false,
-              "unique": false,
               "elementType": null,
-              "map": false,
               "keyType": null,
               "valueType": null
             },
-            "map": false,
             "keyType": null,
             "valueType": null
           }
@@ -1996,10 +1654,7 @@
           "type": {
             "name": "Integer",
             "intrinsic": true,
-            "iterable": false,
-            "unique": false,
             "elementType": null,
-            "map": false,
             "keyType": null,
             "valueType": null
           }
@@ -2013,10 +1668,7 @@
           "type": {
             "name": "Integer",
             "intrinsic": true,
-            "iterable": false,
-            "unique": false,
             "elementType": null,
-            "map": false,
             "keyType": null,
             "valueType": null
           }
@@ -2039,10 +1691,7 @@
           "type": {
             "name": "Integer",
             "intrinsic": true,
-            "iterable": false,
-            "unique": false,
             "elementType": null,
-            "map": false,
             "keyType": null,
             "valueType": null
           }
@@ -2057,10 +1706,7 @@
         {
           "name": "D",
           "intrinsic": false,
-          "iterable": false,
-          "unique": false,
           "elementType": null,
-          "map": false,
           "keyType": null,
           "valueType": null
         }
@@ -2075,10 +1721,7 @@
           "type": {
             "name": "Double",
             "intrinsic": true,
-            "iterable": false,
-            "unique": false,
             "elementType": null,
-            "map": false,
             "keyType": null,
             "valueType": null
           }
@@ -2101,10 +1744,7 @@
           "type": {
             "name": "String",
             "intrinsic": true,
-            "iterable": false,
-            "unique": false,
             "elementType": null,
-            "map": false,
             "keyType": null,
             "valueType": null
           }
@@ -2116,21 +1756,15 @@
           "required": false,
           "deprecated": false,
           "type": {
-            "name": "Iterable",
+            "name": "List",
             "intrinsic": true,
-            "iterable": true,
-            "unique": false,
             "elementType": {
               "name": "String",
               "intrinsic": true,
-              "iterable": false,
-              "unique": false,
               "elementType": null,
-              "map": false,
               "keyType": null,
               "valueType": null
             },
-            "map": false,
             "keyType": null,
             "valueType": null
           }
@@ -2144,10 +1778,7 @@
           "type": {
             "name": "Integer",
             "intrinsic": true,
-            "iterable": false,
-            "unique": false,
             "elementType": null,
-            "map": false,
             "keyType": null,
             "valueType": null
           }
@@ -2161,10 +1792,7 @@
           "type": {
             "name": "Instant",
             "intrinsic": true,
-            "iterable": false,
-            "unique": false,
             "elementType": null,
-            "map": false,
             "keyType": null,
             "valueType": null
           }
@@ -2178,10 +1806,7 @@
           "type": {
             "name": "Path",
             "intrinsic": true,
-            "iterable": false,
-            "unique": false,
             "elementType": null,
-            "map": false,
             "keyType": null,
             "valueType": null
           }
@@ -2193,21 +1818,15 @@
           "required": false,
           "deprecated": false,
           "type": {
-            "name": "Iterable",
+            "name": "List",
             "intrinsic": true,
-            "iterable": true,
-            "unique": false,
             "elementType": {
               "name": "Path",
               "intrinsic": true,
-              "iterable": false,
-              "unique": false,
               "elementType": null,
-              "map": false,
               "keyType": null,
               "valueType": null
             },
-            "map": false,
             "keyType": null,
             "valueType": null
           }
@@ -2230,10 +1849,7 @@
           "type": {
             "name": "String",
             "intrinsic": true,
-            "iterable": false,
-            "unique": false,
             "elementType": null,
-            "map": false,
             "keyType": null,
             "valueType": null
           }
@@ -2245,21 +1861,15 @@
           "required": false,
           "deprecated": false,
           "type": {
-            "name": "Iterable",
+            "name": "List",
             "intrinsic": true,
-            "iterable": true,
-            "unique": false,
             "elementType": {
               "name": "String",
               "intrinsic": true,
-              "iterable": false,
-              "unique": false,
               "elementType": null,
-              "map": false,
               "keyType": null,
               "valueType": null
             },
-            "map": false,
             "keyType": null,
             "valueType": null
           }
@@ -2273,10 +1883,7 @@
           "type": {
             "name": "Integer",
             "intrinsic": true,
-            "iterable": false,
-            "unique": false,
             "elementType": null,
-            "map": false,
             "keyType": null,
             "valueType": null
           }
@@ -2288,21 +1895,15 @@
           "required": false,
           "deprecated": false,
           "type": {
-            "name": "Iterable",
+            "name": "Set",
             "intrinsic": true,
-            "iterable": true,
-            "unique": true,
             "elementType": {
               "name": "Integer",
               "intrinsic": true,
-              "iterable": false,
-              "unique": false,
               "elementType": null,
-              "map": false,
               "keyType": null,
               "valueType": null
             },
-            "map": false,
             "keyType": null,
             "valueType": null
           }
@@ -2316,10 +1917,7 @@
           "type": {
             "name": "Boolean",
             "intrinsic": true,
-            "iterable": false,
-            "unique": false,
             "elementType": null,
-            "map": false,
             "keyType": null,
             "valueType": null
           }
@@ -2333,10 +1931,7 @@
           "type": {
             "name": "DayOfWeek",
             "intrinsic": false,
-            "iterable": false,
-            "unique": false,
             "elementType": null,
-            "map": false,
             "keyType": null,
             "valueType": null
           }
@@ -2350,10 +1945,7 @@
           "type": {
             "name": "Instant",
             "intrinsic": true,
-            "iterable": false,
-            "unique": false,
             "elementType": null,
-            "map": false,
             "keyType": null,
             "valueType": null
           }
@@ -2365,21 +1957,15 @@
           "required": false,
           "deprecated": false,
           "type": {
-            "name": "Iterable",
+            "name": "List",
             "intrinsic": true,
-            "iterable": true,
-            "unique": false,
             "elementType": {
               "name": "Instant",
               "intrinsic": true,
-              "iterable": false,
-              "unique": false,
               "elementType": null,
-              "map": false,
               "keyType": null,
               "valueType": null
             },
-            "map": false,
             "keyType": null,
             "valueType": null
           }
@@ -2393,10 +1979,7 @@
           "type": {
             "name": "LocalDate",
             "intrinsic": true,
-            "iterable": false,
-            "unique": false,
             "elementType": null,
-            "map": false,
             "keyType": null,
             "valueType": null
           }
@@ -2410,10 +1993,7 @@
           "type": {
             "name": "LocalTime",
             "intrinsic": true,
-            "iterable": false,
-            "unique": false,
             "elementType": null,
-            "map": false,
             "keyType": null,
             "valueType": null
           }
@@ -2427,10 +2007,7 @@
           "type": {
             "name": "LocalDateTime",
             "intrinsic": true,
-            "iterable": false,
-            "unique": false,
             "elementType": null,
-            "map": false,
             "keyType": null,
             "valueType": null
           }
@@ -2444,10 +2021,7 @@
           "type": {
             "name": "Duration",
             "intrinsic": true,
-            "iterable": false,
-            "unique": false,
             "elementType": null,
-            "map": false,
             "keyType": null,
             "valueType": null
           }
@@ -2461,10 +2035,7 @@
           "type": {
             "name": "Period",
             "intrinsic": true,
-            "iterable": false,
-            "unique": false,
             "elementType": null,
-            "map": false,
             "keyType": null,
             "valueType": null
           }
@@ -2478,10 +2049,7 @@
           "type": {
             "name": "UUID",
             "intrinsic": true,
-            "iterable": false,
-            "unique": false,
             "elementType": null,
-            "map": false,
             "keyType": null,
             "valueType": null
           }
@@ -2504,10 +2072,7 @@
           "type": {
             "name": "Integer",
             "intrinsic": true,
-            "iterable": false,
-            "unique": false,
             "elementType": null,
-            "map": false,
             "keyType": null,
             "valueType": null
           }
@@ -2521,10 +2086,7 @@
           "type": {
             "name": "TestEnum",
             "intrinsic": false,
-            "iterable": false,
-            "unique": false,
             "elementType": null,
-            "map": false,
             "keyType": null,
             "valueType": null
           }

@@ -14,19 +14,13 @@
           "produces": {
             "name": "Iterable",
             "intrinsic": true,
-            "iterable": true,
-            "unique": false,
             "elementType": {
               "name": "Employee",
               "intrinsic": false,
-              "iterable": false,
-              "unique": false,
               "elementType": null,
-              "map": false,
               "keyType": null,
               "valueType": null
             },
-            "map": false,
             "keyType": null,
             "valueType": null
           },
@@ -42,10 +36,7 @@
               "type": {
                 "name": "Boolean",
                 "intrinsic": true,
-                "iterable": false,
-                "unique": false,
                 "elementType": null,
-                "map": false,
                 "keyType": null,
                 "valueType": null
               }
@@ -60,16 +51,13 @@
       "operations": [
         {
           "method": "GET",
-          "identifier": "getEmployee",
+          "identifier": "getEmployeeDetails",
           "description": null,
           "deprecated": false,
           "produces": {
             "name": "EmployeeDetails",
             "intrinsic": false,
-            "iterable": false,
-            "unique": false,
             "elementType": null,
-            "map": false,
             "keyType": null,
             "valueType": null
           },
@@ -83,10 +71,7 @@
               "type": {
                 "name": "Integer",
                 "intrinsic": true,
-                "iterable": false,
-                "unique": false,
                 "elementType": null,
-                "map": false,
                 "keyType": null,
                 "valueType": null
               }
@@ -118,10 +103,7 @@
           "type": {
             "name": "Integer",
             "intrinsic": true,
-            "iterable": false,
-            "unique": false,
             "elementType": null,
-            "map": false,
             "keyType": null,
             "valueType": null
           }
@@ -135,10 +117,7 @@
           "type": {
             "name": "String",
             "intrinsic": true,
-            "iterable": false,
-            "unique": false,
             "elementType": null,
-            "map": false,
             "keyType": null,
             "valueType": null
           }
@@ -152,10 +131,7 @@
           "type": {
             "name": "String",
             "intrinsic": true,
-            "iterable": false,
-            "unique": false,
             "elementType": null,
-            "map": false,
             "keyType": null,
             "valueType": null
           }
@@ -169,10 +145,7 @@
           "type": {
             "name": "String",
             "intrinsic": true,
-            "iterable": false,
-            "unique": false,
             "elementType": null,
-            "map": false,
             "keyType": null,
             "valueType": null
           }
@@ -186,10 +159,7 @@
           "type": {
             "name": "LocalDate",
             "intrinsic": true,
-            "iterable": false,
-            "unique": false,
             "elementType": null,
-            "map": false,
             "keyType": null,
             "valueType": null
           }
@@ -203,10 +173,7 @@
           "type": {
             "name": "LocalDate",
             "intrinsic": true,
-            "iterable": false,
-            "unique": false,
             "elementType": null,
-            "map": false,
             "keyType": null,
             "valueType": null
           }
@@ -221,10 +188,7 @@
         {
           "name": "Employee",
           "intrinsic": false,
-          "iterable": false,
-          "unique": false,
           "elementType": null,
-          "map": false,
           "keyType": null,
           "valueType": null
         }
@@ -237,21 +201,15 @@
           "required": false,
           "deprecated": false,
           "type": {
-            "name": "Iterable",
+            "name": "List",
             "intrinsic": true,
-            "iterable": true,
-            "unique": false,
             "elementType": {
               "name": "Salary",
               "intrinsic": false,
-              "iterable": false,
-              "unique": false,
               "elementType": null,
-              "map": false,
               "keyType": null,
               "valueType": null
             },
-            "map": false,
             "keyType": null,
             "valueType": null
           }
@@ -274,10 +232,7 @@
           "type": {
             "name": "Integer",
             "intrinsic": true,
-            "iterable": false,
-            "unique": false,
             "elementType": null,
-            "map": false,
             "keyType": null,
             "valueType": null
           }
@@ -291,10 +246,7 @@
           "type": {
             "name": "Integer",
             "intrinsic": true,
-            "iterable": false,
-            "unique": false,
             "elementType": null,
-            "map": false,
             "keyType": null,
             "valueType": null
           }
@@ -308,10 +260,7 @@
           "type": {
             "name": "LocalDate",
             "intrinsic": true,
-            "iterable": false,
-            "unique": false,
             "elementType": null,
-            "map": false,
             "keyType": null,
             "valueType": null
           }
@@ -325,10 +274,7 @@
           "type": {
             "name": "LocalDate",
             "intrinsic": true,
-            "iterable": false,
-            "unique": false,
             "elementType": null,
-            "map": false,
             "keyType": null,
             "valueType": null
           }
