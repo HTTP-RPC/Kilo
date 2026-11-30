@@ -269,11 +269,10 @@ public abstract class WebService extends HttpServlet {
         }
 
         /**
-         * Returns the type of content produced by the operation.
+         * Returns the type of value produced by the operation.
          *
          * @return
-         * The type of content produced by the operation, or {@code null} if
-         * the operation does not return response content.
+         * The type of value produced by the operation.
          */
         public TypeDescriptor getProduces() {
             return produces;
@@ -669,6 +668,11 @@ public abstract class WebService extends HttpServlet {
         private Class<?> type;
         private boolean intrinsic;
 
+        private TypeDescriptor elementType = null;
+
+        private TypeDescriptor keyType = null;
+        private TypeDescriptor valueType = null;
+
         private TypeDescriptor(Class<?> type, boolean intrinsic) {
             if (type == Byte.TYPE) {
                 this.type = Byte.class;
@@ -694,7 +698,7 @@ public abstract class WebService extends HttpServlet {
         }
 
         /**
-         * Returns the name of the type represented by the descriptor.
+         * Returns the name of the type.
          *
          * @return
          * The type name.
@@ -714,44 +718,13 @@ public abstract class WebService extends HttpServlet {
         }
 
         /**
-         * Indicates that the type is an iterable.
-         *
-         * @return
-         * {@code true} if the type is an iterable; {@code false}, otherwise.
-         */
-        public boolean isIterable() {
-            return false;
-        }
-
-        /**
-         * Indicates that an iterable contains unique elements.
-         *
-         * @return
-         * {@code true} if the type is an iterable that contains unique
-         * elements; {@code false}, otherwise.
-         */
-        public boolean isUnique() {
-            return false;
-        }
-
-        /**
          * Returns the element type.
          *
          * @return
          * The element type, or {@code null} if the type is not an iterable.
          */
         public TypeDescriptor getElementType() {
-            return null;
-        }
-
-        /**
-         * Indicates that the type is a map.
-         *
-         * @return
-         * {@code true} if the type is a map; {@code false}, otherwise.
-         */
-        public boolean isMap() {
-            return false;
+            return elementType;
         }
 
         /**
@@ -761,7 +734,7 @@ public abstract class WebService extends HttpServlet {
          * The key type, or {@code null} if the type is not a map.
          */
         public TypeDescriptor getKeyType() {
-            return null;
+            return keyType;
         }
 
         /**
@@ -770,66 +743,6 @@ public abstract class WebService extends HttpServlet {
          * @return
          * The value type, or {@code null} if the type is not a map.
          */
-        public TypeDescriptor getValueType() {
-            return null;
-        }
-    }
-
-    /**
-     * Describes an iterable type.
-     */
-    public static class IterableTypeDescriptor extends TypeDescriptor {
-        private TypeDescriptor elementType;
-        private boolean unique;
-
-        private IterableTypeDescriptor(TypeDescriptor elementType, boolean unique) {
-            super(Iterable.class, true);
-
-            this.elementType = elementType;
-            this.unique = unique;
-        }
-
-        @Override
-        public boolean isIterable() {
-            return true;
-        }
-
-        @Override
-        public boolean isUnique() {
-            return unique;
-        }
-
-        @Override
-        public TypeDescriptor getElementType() {
-            return elementType;
-        }
-    }
-
-    /**
-     * Describes a map type.
-     */
-    public static class MapTypeDescriptor extends TypeDescriptor {
-        private TypeDescriptor keyType;
-        private TypeDescriptor valueType;
-
-        private MapTypeDescriptor(TypeDescriptor keyType, TypeDescriptor valueType) {
-            super(Map.class, true);
-
-            this.keyType = keyType;
-            this.valueType = valueType;
-        }
-
-        @Override
-        public boolean isMap() {
-            return true;
-        }
-
-        @Override
-        public TypeDescriptor getKeyType() {
-            return keyType;
-        }
-
-        @Override
         public TypeDescriptor getValueType() {
             return valueType;
         }
@@ -1576,27 +1489,20 @@ public abstract class WebService extends HttpServlet {
                 var rawType = (Class<?>)parameterizedType.getRawType();
                 var actualTypeArguments = parameterizedType.getActualTypeArguments();
 
-                if (Iterable.class.isAssignableFrom(rawType)) {
-                    var elementType = actualTypeArguments[0];
+                var genericType = new TypeDescriptor(rawType, true);
 
-                    boolean unique;
-                    if (rawType == Iterable.class || rawType == List.class) {
-                        unique = false;
-                    } else if (rawType == Set.class || rawType == SequencedSet.class || rawType == SortedSet.class) {
-                        unique = true;
-                    } else {
-                        throw new IllegalStateException("Unsupported iterable type.");
-                    }
-
-                    yield new IterableTypeDescriptor(describeGenericType(elementType), unique);
+                if (rawType == Iterable.class || rawType == List.class) {
+                    genericType.elementType = describeGenericType(actualTypeArguments[0]);
                 } else if (rawType == Map.class || rawType == SequencedMap.class || rawType == SortedMap.class) {
-                    var keyType = actualTypeArguments[0];
-                    var valueType = actualTypeArguments[1];
-
-                    yield new MapTypeDescriptor(describeGenericType(keyType), describeGenericType(valueType));
+                    genericType.keyType = describeGenericType(actualTypeArguments[0]);
+                    genericType.valueType = describeGenericType(actualTypeArguments[1]);
+                } else if (rawType == Set.class || rawType == SequencedSet.class || rawType == SortedSet.class) {
+                    genericType.elementType = describeGenericType(actualTypeArguments[0]);
                 } else {
                     throw new IllegalStateException("Unsupported parameterized type.");
                 }
+
+                yield genericType;
             }
             case null, default -> throw new IllegalArgumentException();
         };
@@ -1614,6 +1520,7 @@ public abstract class WebService extends HttpServlet {
             || type == Double.class
             || type == Boolean.class
             || type == Character.class
+            || type == Void.class
             || type == CharSequence.class
             || type == String.class
             || type == Instant.class
@@ -1624,11 +1531,14 @@ public abstract class WebService extends HttpServlet {
             || type == Period.class
             || type == UUID.class
             || type == Path.class
-            || type == Document.class
-            || type == Void.class) {
+            || type == Document.class) {
             return new TypeDescriptor(type, true);
         } else if (type.isArray()) {
-            return new IterableTypeDescriptor(describeRawType(type.getComponentType()), false);
+            var arrayType = new TypeDescriptor(List.class, true);
+
+            arrayType.elementType = describeRawType(type.getComponentType());
+
+            return arrayType;
         } else if (type.isEnum()) {
             return describeEnumeration(type);
         } else {
