@@ -36,7 +36,7 @@ import java.util.ResourceBundle;
 import static org.httprpc.kilo.util.Collections.*;
 import static org.httprpc.kilo.util.Iterables.*;
 
-@WebServlet("/pets/example")
+@WebServlet(urlPatterns = {"pets.html", "pets.csv"})
 public class PetServlet extends PageServlet {
     private interface Parameters {
         @Required
@@ -84,22 +84,24 @@ public class PetServlet extends PageServlet {
 
         var request = getRequest();
 
-        var accept = request.getHeader("Accept");
+        var name = request.getServletPath().substring(1);
 
-        if (accept != null && accept.equalsIgnoreCase(WebService.TEXT_CSV)) {
-            var response = getResponse();
+        if (name.equals("pets.html")) {
+            return pets;
+        } else {
+            if (name.equals("pets.csv")) {
+                var response = getResponse();
 
-            response.setContentType(WebService.TEXT_CSV);
+                response.setContentType(WebService.TEXT_CSV);
 
-            var csvEncoder = new CSVEncoder(listOf("name", "species", "sex", "birth", "death"));
+                var csvEncoder = new CSVEncoder(listOf("name", "species", "sex", "birth", "death"));
 
-            csvEncoder.setResourceBundle(ResourceBundle.getBundle(getClass().getName(), request.getLocale()));
+                csvEncoder.setResourceBundle(ResourceBundle.getBundle(getClass().getName(), request.getLocale()));
 
-            csvEncoder.write(pets, response.getWriter());
+                csvEncoder.write(pets, response.getWriter());
+            }
 
             return null;
         }
-
-        return pets;
     }
 }

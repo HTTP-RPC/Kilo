@@ -51,15 +51,15 @@ public class PetServiceTest {
 
     @Test
     public void testPetsHTML() throws IOException {
-        testPetServlet("pets.html", "text/html");
+        testPetServlet("pets.html");
     }
 
     @Test
     public void testPetsCSV() throws IOException {
-        testPetServlet("pets.csv", "text/csv");
+        testPetServlet("pets.csv");
     }
 
-    private void testPetServlet(String name, String mimeType) throws IOException {
+    private void testPetServlet(String name) throws IOException {
         String expected;
         try (var inputStream = getClass().getResourceAsStream(name)) {
             var textDecoder = new TextDecoder();
@@ -67,14 +67,10 @@ public class PetServiceTest {
             expected = textDecoder.read(inputStream);
         }
 
-        var webServiceProxy = new WebServiceProxy("GET", baseURI.resolve("pets/example"));
+        var webServiceProxy = new WebServiceProxy("GET", baseURI.resolve(name));
 
         webServiceProxy.setArguments(mapOf(
             entry("owner", "Gwen")
-        ));
-
-        webServiceProxy.setHeaders(mapOf(
-            entry("Accept", mimeType)
         ));
 
         webServiceProxy.setResponseHandler((inputStream, contentType) -> {
