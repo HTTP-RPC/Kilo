@@ -72,7 +72,7 @@ public class WebServiceProxy {
      */
     public interface RequestHandler {
         /**
-         * Returns the content type produced by the handler.
+         * Returns the type of content produced by the handler.
          *
          * @return
          * The handler's content type.
@@ -391,28 +391,6 @@ public class WebServiceProxy {
                                 }
                             });
                         }
-
-                        var configuration = method.getAnnotation(Configuration.class);
-
-                        if (configuration != null) {
-                            var connectTimeout = configuration.connectTimeout();
-
-                            if (connectTimeout >= 0) {
-                                webServiceProxy.setConnectTimeout(connectTimeout);
-                            }
-
-                            var readTimeout = configuration.readTimeout();
-
-                            if (readTimeout >= 0) {
-                                webServiceProxy.setReadTimeout(readTimeout);
-                            }
-
-                            var chunkSize = configuration.chunkSize();
-
-                            if (chunkSize >= 0) {
-                                webServiceProxy.setChunkSize(chunkSize);
-                            }
-                        }
                     }
                 }
 
@@ -437,6 +415,28 @@ public class WebServiceProxy {
                         }
                     }
                 });
+
+                var configuration = method.getAnnotation(Configuration.class);
+
+                if (configuration != null) {
+                    var connectTimeout = configuration.connectTimeout();
+
+                    if (connectTimeout >= 0) {
+                        webServiceProxy.setConnectTimeout(connectTimeout);
+                    }
+
+                    var readTimeout = configuration.readTimeout();
+
+                    if (readTimeout >= 0) {
+                        webServiceProxy.setReadTimeout(readTimeout);
+                    }
+
+                    var chunkSize = configuration.chunkSize();
+
+                    if (chunkSize >= 0) {
+                        webServiceProxy.setChunkSize(chunkSize);
+                    }
+                }
 
                 try {
                     return webServiceProxy.invoke();
