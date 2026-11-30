@@ -16,6 +16,8 @@ package org.httprpc.kilo.test;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import org.httprpc.kilo.Required;
 import org.httprpc.kilo.beans.BeanAdapter;
 import org.httprpc.kilo.io.CSVEncoder;
@@ -30,7 +32,6 @@ import javax.sql.DataSource;
 import java.io.IOException;
 import java.sql.Connection;
 import java.sql.SQLException;
-import java.util.List;
 import java.util.ResourceBundle;
 
 import static org.httprpc.kilo.util.Collections.*;
@@ -65,7 +66,7 @@ public class PetServlet extends PageServlet {
     }
 
     @Override
-    protected Object execute() throws IOException, SQLException {
+    protected Object execute() throws SQLException {
         var parameters = getParameters(Parameters.class);
 
         var owner = parameters.getOwner();
@@ -74,34 +75,30 @@ public class PetServlet extends PageServlet {
             .filterByForeignKey(Owner.class, "owner")
             .ordered(true);
 
-        List<Pet> pets;
         try (var statement = queryBuilder.prepare(getConnection());
             var results = queryBuilder.executeQuery(statement, mapOf(
                 entry("owner", owner)
             ))) {
-            pets = listOf(mapAll(results, BeanAdapter.toType(Pet.class)));
+            return listOf(mapAll(results, BeanAdapter.toType(Pet.class)));
         }
+    }
 
-        var request = getRequest();
-
+    @Override
+    protected void encodeResult(HttpServletRequest request, HttpServletResponse response, Object result) throws IOException {
         var name = request.getServletPath().substring(1);
 
         if (name.equals("pets.html")) {
-            return pets;
+            super.encodeResult(request, response, result);
+        } else if (name.equals("pets.csv")) {
+            response.setContentType(WebService.TEXT_CSV);
+
+            var csvEncoder = new CSVEncoder(listOf("name", "species", "sex", "birth", "death"));
+
+            csvEncoder.setResourceBundle(ResourceBundle.getBundle(getClass().getName(), request.getLocale()));
+
+            csvEncoder.write((Iterable<?>)result, response.getWriter());
         } else {
-            if (name.equals("pets.csv")) {
-                var response = getResponse();
-
-                response.setContentType(WebService.TEXT_CSV);
-
-                var csvEncoder = new CSVEncoder(listOf("name", "species", "sex", "birth", "death"));
-
-                csvEncoder.setResourceBundle(ResourceBundle.getBundle(getClass().getName(), request.getLocale()));
-
-                csvEncoder.write(pets, response.getWriter());
-            }
-
-            return null;
+            throw new UnsupportedOperationException();
         }
     }
 }
