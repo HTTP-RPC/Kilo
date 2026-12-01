@@ -45,10 +45,9 @@ public class EmployeeService extends AbstractDatabaseService {
         if (stream) {
             var pipe = new Pipe<Employee>(4096, 15000);
 
-            var connection = getConnection();
-
             executorService.submit(() -> {
-                try (var statement = queryBuilder.prepare(connection);
+                try (var connection = openConnection();
+                    var statement = queryBuilder.prepare(connection);
                     var results = queryBuilder.executeQuery(statement)) {
                     pipe.submit(mapAll(results, BeanAdapter.toType(Employee.class)));
                 }

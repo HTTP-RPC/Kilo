@@ -898,10 +898,9 @@ All of the rows are read and added to a list before anything is returned to the 
 ```java
 var pipe = new Pipe<Employee>(4096, 15000);
 
-var connection = getConnection();
-
 executorService.submit(() -> {
-    try (var statement = queryBuilder.prepare(connection);
+    try (var connection = openConnection();
+        var statement = queryBuilder.prepare(connection);
         var results = queryBuilder.executeQuery(statement)) {
         pipe.submit(mapAll(results, BeanAdapter.toType(Employee.class)));
     }
