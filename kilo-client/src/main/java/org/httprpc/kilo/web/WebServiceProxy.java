@@ -59,7 +59,6 @@ import java.util.Map;
 import java.util.UUID;
 
 import static org.httprpc.kilo.util.Collections.*;
-import static org.httprpc.kilo.util.Iterables.*;
 import static org.httprpc.kilo.util.Optionals.*;
 
 /**
@@ -436,8 +435,10 @@ public class WebServiceProxy {
                 try {
                     return webServiceProxy.invoke();
                 } catch (IOException exception) {
-                    for (var exceptionType : iterableOf(method.getExceptionTypes())) {
-                        if (exceptionType.isInstance(exception)) {
+                    var exceptionTypes = method.getExceptionTypes();
+
+                    for (var i = 0; i < exceptionTypes.length; i++) {
+                        if (exceptionTypes[i].isInstance(exception)) {
                             throw exception;
                         }
                     }

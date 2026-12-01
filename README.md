@@ -178,7 +178,7 @@ public void updateItem(
 ) throws SQLException { ... }
 ```
 
-Like path parameters, body parameters are implicitly required. By default, content is assumed to be JSON and is automatically converted to the appropriate type. However, a body parameter of type `org.w3c.dom.Document` indicates that the method expects XML content.
+Like path parameters, body parameters are implicitly required. By default, content is assumed to be JSON and is automatically converted to the appropriate type. However, a body parameter of type `org.w3c.dom.Document` can be used to indicate that the method expects XML content.
 
 Requests may also be submitted as [form data](https://www.w3.org/TR/html401/interact/forms.html#h-17.13.4). `WebService` collects parameter values into a single body argument that is passed to the handler method. For [multi-part](https://jakarta.ee/specifications/servlet/6.1/jakarta-servlet-spec-6.1#_MultipartConfig) requests, `jakarta.servlet.http.Part` values are translated to instances of `java.nio.file.Path`.
 
@@ -325,7 +325,7 @@ public record Coordinates(
 public enum Size {
     @Description("A small size.") SMALL,
     @Description("A medium size.") MEDIUM,
-    @Description("A large size.") LARGE;
+    @Description("A large size.") LARGE
 }
 ```  
 
