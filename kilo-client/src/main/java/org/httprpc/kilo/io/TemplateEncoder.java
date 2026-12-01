@@ -513,7 +513,7 @@ public class TemplateEncoder extends Encoder<Object> {
                                     }
                                 }
                             } else {
-                                encode(null, Writer.nullWriter(), reader);
+                                encode(null, new NullWriter(), reader);
                             }
 
                             sectionMarkers.pop();
@@ -526,7 +526,7 @@ public class TemplateEncoder extends Encoder<Object> {
                             if (exists(value)) {
                                 encode(value, writer, reader);
                             } else {
-                                encode(null, Writer.nullWriter(), reader);
+                                encode(null, new NullWriter(), reader);
                             }
 
                             sectionMarkers.pop();
@@ -539,7 +539,7 @@ public class TemplateEncoder extends Encoder<Object> {
                             if (!exists(value)) {
                                 encode(value, writer, reader);
                             } else {
-                                encode(null, Writer.nullWriter(), reader);
+                                encode(null, new NullWriter(), reader);
                             }
 
                             sectionMarkers.pop();
