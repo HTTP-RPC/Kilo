@@ -29,7 +29,7 @@ public class PetServiceTest {
     private static final URI baseURI = URI.create("http://localhost:8080/kilo-test/");
 
     @Test
-    public void testPetsJSON() throws IOException {
+    public void testPets() throws IOException {
         List<?> expected;
         try (var inputStream = getClass().getResourceAsStream("pets.json")) {
             var jsonDecoder = new JSONDecoder();
