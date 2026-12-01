@@ -60,14 +60,14 @@ public class EmployeeServiceTest {
     public void testEmployeeDetails() throws IOException {
         var webServiceProxy = new WebServiceProxy("GET", baseURI.resolve(String.format("employees/%d", 10001)));
 
-        var employee = BeanAdapter.coerce(webServiceProxy.invoke(), EmployeeDetails.class);
+        var employeeDetails = BeanAdapter.coerce(webServiceProxy.invoke(), EmployeeDetails.class);
 
-        assertEquals(10001, employee.getEmployeeNumber());
+        assertEquals(10001, employeeDetails.getEmployeeNumber());
 
-        assertEquals("Georgi", employee.getFirstName());
-        assertEquals("Facello", employee.getLastName());
+        assertEquals("Georgi", employeeDetails.getFirstName());
+        assertEquals("Facello", employeeDetails.getLastName());
 
-        var salaries = employee.getSalaries();
+        var salaries = employeeDetails.getSalaries();
 
         assertEquals(17, salaries.size());
 
