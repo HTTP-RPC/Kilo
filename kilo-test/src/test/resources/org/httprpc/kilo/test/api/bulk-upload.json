@@ -4,47 +4,11 @@
   "description": null,
   "endpoints": [
     {
-      "path": "/bulk-upload/csv",
+      "path": "/bulk-upload",
       "operations": [
         {
           "method": "POST",
-          "identifier": "uploadCSV",
-          "description": null,
-          "deprecated": false,
-          "produces": {
-            "name": "Integer",
-            "intrinsic": true,
-            "elementType": null,
-            "keyType": null,
-            "valueType": null
-          },
-          "parameterCount": 1,
-          "pathParameters": [
-          ],
-          "queryParameters": [
-          ],
-          "bodyParameter": {
-            "name": "body",
-            "identifier": "body",
-            "description": null,
-            "required": false,
-            "type": {
-              "name": "Void",
-              "intrinsic": true,
-              "elementType": null,
-              "keyType": null,
-              "valueType": null
-            }
-          }
-        }
-      ]
-    },
-    {
-      "path": "/bulk-upload/json",
-      "operations": [
-        {
-          "method": "POST",
-          "identifier": "uploadJSON",
+          "identifier": "upload",
           "description": null,
           "deprecated": false,
           "produces": {

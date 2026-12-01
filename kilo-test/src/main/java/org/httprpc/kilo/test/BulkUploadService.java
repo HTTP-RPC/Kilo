@@ -16,11 +16,9 @@ package org.httprpc.kilo.test;
 
 import jakarta.servlet.annotation.WebServlet;
 import org.httprpc.kilo.beans.BeanAdapter;
-import org.httprpc.kilo.io.CSVDecoder;
 import org.httprpc.kilo.io.JSONDecoder;
 import org.httprpc.kilo.sql.QueryBuilder;
 import org.httprpc.kilo.web.RequestMethod;
-import org.httprpc.kilo.web.ResourcePath;
 
 import java.io.IOException;
 import java.sql.SQLException;
@@ -35,8 +33,7 @@ public class BulkUploadService extends AbstractDatabaseService {
     }
 
     @RequestMethod("POST")
-    @ResourcePath("json")
-    public int uploadJSON(Void body) throws IOException, SQLException {
+    public int upload(Void body) throws IOException, SQLException {
         var queryBuilder = QueryBuilder.insert(Row.class);
 
         var i = 0;
@@ -45,32 +42,6 @@ public class BulkUploadService extends AbstractDatabaseService {
             var jsonDecoder = new JSONDecoder();
 
             for (var map : jsonDecoder.iterate(getRequest().getReader())) {
-                var row = BeanAdapter.coerce(map, Row.class);
-
-                queryBuilder.addBatch(statement, new BeanAdapter(row));
-
-                if (++i % BATCH_SIZE == 0) {
-                    statement.executeBatch();
-                }
-            }
-
-            statement.executeBatch();
-        }
-
-        return i;
-    }
-
-    @RequestMethod("POST")
-    @ResourcePath("csv")
-    public int uploadCSV(Void body) throws IOException, SQLException {
-        var queryBuilder = QueryBuilder.insert(Row.class);
-
-        var i = 0;
-
-        try (var statement = queryBuilder.prepare(getConnection())) {
-            var csvDecoder = new CSVDecoder();
-
-            for (var map : csvDecoder.iterate(getRequest().getReader())) {
                 var row = BeanAdapter.coerce(map, Row.class);
 
                 queryBuilder.addBatch(statement, new BeanAdapter(row));

@@ -15,13 +15,10 @@
 package org.httprpc.kilo.test;
 
 import org.httprpc.kilo.beans.BeanAdapter;
-import org.httprpc.kilo.io.CSVEncoder;
 import org.httprpc.kilo.web.WebServiceProxy;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
-import java.io.OutputStream;
-import java.io.OutputStreamWriter;
 import java.net.URI;
 import java.util.Iterator;
 
@@ -63,31 +60,10 @@ public class BulkUploadServiceTest {
     private static final URI baseURI = URI.create("http://localhost:8080/kilo-test/");
 
     @Test
-    public void testBulkUploadJSON() throws IOException {
-        var bulkUploadServiceProxy = WebServiceProxy.of(BulkUploadServiceProxy.class, baseURI);
-
-        assertEquals(ROW_COUNT, bulkUploadServiceProxy.uploadJSON(new Rows()));
-    }
-
-    @Test
-    public void testBulkUploadCSV() throws IOException {
-        var webServiceProxy = new WebServiceProxy("POST", baseURI.resolve("bulk-upload/csv"));
+    public void testUpload() throws IOException {
+        var webServiceProxy = new WebServiceProxy("POST", baseURI.resolve("bulk-upload"));
 
         webServiceProxy.setBody(new Rows());
-
-        webServiceProxy.setRequestHandler(new WebServiceProxy.RequestHandler() {
-            @Override
-            public String getContentType() {
-                return "text/csv";
-            }
-
-            @Override
-            public void encodeRequest(Object body, OutputStream outputStream) throws IOException {
-                var csvEncoder = new CSVEncoder(listOf("text1", "text2", "number1", "number2", "number3"));
-
-                csvEncoder.write((Rows)body, new OutputStreamWriter(outputStream));
-            }
-        });
 
         webServiceProxy.setChunkSize(4096);
 

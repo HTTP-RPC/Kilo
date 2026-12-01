@@ -15,7 +15,6 @@
 package org.httprpc.kilo.test;
 
 import org.httprpc.kilo.io.JSONDecoder;
-import org.httprpc.kilo.io.TextDecoder;
 import org.httprpc.kilo.web.WebServiceProxy;
 import org.junit.jupiter.api.Test;
 
@@ -43,41 +42,6 @@ public class PetServiceTest {
         webServiceProxy.setArguments(mapOf(
             entry("owner", "Gwen")
         ));
-
-        var actual = webServiceProxy.invoke();
-
-        assertEquals(expected, actual);
-    }
-
-    @Test
-    public void testPetsHTML() throws IOException {
-        testPetServlet("pets.html", "pets/example.html");
-    }
-
-    @Test
-    public void testPetsCSV() throws IOException {
-        testPetServlet("pets.csv", "pets/example.csv");
-    }
-
-    private void testPetServlet(String name, String path) throws IOException {
-        String expected;
-        try (var inputStream = getClass().getResourceAsStream(name)) {
-            var textDecoder = new TextDecoder();
-
-            expected = textDecoder.read(inputStream);
-        }
-
-        var webServiceProxy = new WebServiceProxy("GET", baseURI.resolve(path));
-
-        webServiceProxy.setArguments(mapOf(
-            entry("owner", "Gwen")
-        ));
-
-        webServiceProxy.setResponseHandler((inputStream, contentType) -> {
-            var textDecoder = new TextDecoder();
-
-            return textDecoder.read(inputStream);
-        });
 
         var actual = webServiceProxy.invoke();
 
