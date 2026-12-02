@@ -330,7 +330,7 @@ public class TemplateEncoder extends Encoder<Object> {
         }
 
         try (var inputStream = type.getResourceAsStream(name)) {
-            Reader reader = new PagedReader(new InputStreamReader(inputStream, getCharset()));
+            var reader = new PagedReader(new InputStreamReader(inputStream, getCharset()), 1024);
 
             var bufferedWriter = new BufferedWriter(writer);
 
@@ -572,7 +572,7 @@ public class TemplateEncoder extends Encoder<Object> {
                             }
 
                             try (var inputStream = type.getResourceAsStream(marker)) {
-                                encode(dictionary, writer, new PagedReader(new InputStreamReader(inputStream)));
+                                encode(dictionary, writer, new PagedReader(new InputStreamReader(inputStream), 256));
                             }
                         }
                         case COMMENT -> {

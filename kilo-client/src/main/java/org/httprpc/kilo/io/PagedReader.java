@@ -28,17 +28,10 @@ class PagedReader extends Reader {
     private int position = 0;
     private int count = 0;
 
-    private boolean endOfFile = false;
-
     private List<char[]> pages = new ArrayList<>();
     private Deque<Integer> marks = new LinkedList<>();
 
-    private static final int DEFAULT_PAGE_SIZE = 1024;
     private static final int EOF = -1;
-
-    PagedReader(Reader reader) {
-        this(reader, DEFAULT_PAGE_SIZE);
-    }
 
     PagedReader(Reader reader, int pageSize) {
         this.reader = reader;
@@ -52,7 +45,7 @@ class PagedReader extends Reader {
             c = pages.get(position / pageSize)[position % pageSize];
 
             position++;
-        } else if (!endOfFile) {
+        } else {
             c = reader.read();
 
             if (c != EOF) {
@@ -64,11 +57,7 @@ class PagedReader extends Reader {
 
                 position++;
                 count++;
-            } else {
-                endOfFile = true;
             }
-        } else {
-            c = EOF;
         }
 
         return c;
