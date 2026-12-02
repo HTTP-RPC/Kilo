@@ -23,6 +23,8 @@ import org.httprpc.kilo.web.RequestMethod;
 import java.io.IOException;
 import java.sql.SQLException;
 
+import static org.httprpc.kilo.util.Iterables.*;
+
 @WebServlet(urlPatterns = "/bulk-upload/*", loadOnStartup = 0)
 public class BulkUploadService extends AbstractDatabaseService {
     private static final int BATCH_SIZE = 5000;
@@ -41,9 +43,7 @@ public class BulkUploadService extends AbstractDatabaseService {
         try (var statement = queryBuilder.prepare(getConnection())) {
             var jsonDecoder = new JSONDecoder();
 
-            for (var map : jsonDecoder.iterate(getRequest().getReader())) {
-                var row = BeanAdapter.coerce(map, Row.class);
-
+            for (var row : mapAll(jsonDecoder.iterate(getRequest().getReader()), BeanAdapter.toType(Row.class))) {
                 queryBuilder.addBatch(statement, new BeanAdapter(row));
 
                 if (++i % BATCH_SIZE == 0) {

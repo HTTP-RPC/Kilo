@@ -61,13 +61,9 @@ public class BulkUploadServiceTest {
 
     @Test
     public void testUpload() throws IOException {
-        var webServiceProxy = new WebServiceProxy("POST", baseURI.resolve("bulk-upload"));
+        var bulkUploadServiceProxy = WebServiceProxy.of(BulkUploadServiceProxy.class, baseURI);
 
-        webServiceProxy.setBody(new Rows());
-
-        webServiceProxy.setChunkSize(4096);
-
-        assertEquals(ROW_COUNT, webServiceProxy.invoke());
+        assertEquals(ROW_COUNT, bulkUploadServiceProxy.upload(new Rows()));
     }
 
     private static String getRandomString(int length) {
