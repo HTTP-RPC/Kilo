@@ -799,7 +799,7 @@ public class BeanAdapter extends AbstractMap<String, Object> {
                     throw new IllegalArgumentException("Invalid parameterized type.");
                 }
             }
-            case null, default -> throw new IllegalArgumentException();
+            case null, default -> throw new IllegalArgumentException("Invalid type.");
         };
     }
 
