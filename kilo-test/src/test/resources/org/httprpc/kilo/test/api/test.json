@@ -544,7 +544,7 @@
           "description": null,
           "deprecated": false,
           "produces": {
-            "name": "Body",
+            "name": "Response",
             "intrinsic": false,
             "elementType": null,
             "keyType": null,
@@ -561,7 +561,7 @@
             "description": null,
             "required": true,
             "type": {
-              "name": "Body",
+              "name": "Request",
               "intrinsic": false,
               "elementType": null,
               "keyType": null,
@@ -677,30 +677,6 @@
           "deprecated": true,
           "produces": {
             "name": "TestRecord",
-            "intrinsic": false,
-            "elementType": null,
-            "keyType": null,
-            "valueType": null
-          },
-          "parameterCount": 0,
-          "pathParameters": [
-          ],
-          "queryParameters": [
-          ],
-          "bodyParameter": null
-        }
-      ]
-    },
-    {
-      "path": "/test/e",
-      "operations": [
-        {
-          "method": "GET",
-          "identifier": "testGetE",
-          "description": null,
-          "deprecated": false,
-          "produces": {
-            "name": "E",
             "intrinsic": false,
             "elementType": null,
             "keyType": null,
@@ -1433,7 +1409,7 @@
       ]
     },
     {
-      "name": "TestEnum",
+      "name": "TestRecord.TestEnum",
       "description": null,
       "values": [
         {
@@ -1496,97 +1472,6 @@
           "deprecated": false,
           "type": {
             "name": "Double",
-            "intrinsic": true,
-            "elementType": null,
-            "keyType": null,
-            "valueType": null
-          }
-        }
-      ]
-    },
-    {
-      "name": "Body",
-      "description": null,
-      "concrete": false,
-      "supertypes": [
-      ],
-      "properties": [
-        {
-          "name": "string",
-          "identifier": "string",
-          "description": null,
-          "required": true,
-          "deprecated": false,
-          "type": {
-            "name": "String",
-            "intrinsic": true,
-            "elementType": null,
-            "keyType": null,
-            "valueType": null
-          }
-        },
-        {
-          "name": "strings",
-          "identifier": "strings",
-          "description": null,
-          "required": false,
-          "deprecated": false,
-          "type": {
-            "name": "List",
-            "intrinsic": true,
-            "elementType": {
-              "name": "String",
-              "intrinsic": true,
-              "elementType": null,
-              "keyType": null,
-              "valueType": null
-            },
-            "keyType": null,
-            "valueType": null
-          }
-        },
-        {
-          "name": "number",
-          "identifier": "number",
-          "description": null,
-          "required": false,
-          "deprecated": false,
-          "type": {
-            "name": "Integer",
-            "intrinsic": true,
-            "elementType": null,
-            "keyType": null,
-            "valueType": null
-          }
-        },
-        {
-          "name": "numbers",
-          "identifier": "numbers",
-          "description": null,
-          "required": false,
-          "deprecated": false,
-          "type": {
-            "name": "Set",
-            "intrinsic": true,
-            "elementType": {
-              "name": "Integer",
-              "intrinsic": true,
-              "elementType": null,
-              "keyType": null,
-              "valueType": null
-            },
-            "keyType": null,
-            "valueType": null
-          }
-        },
-        {
-          "name": "flag",
-          "identifier": "flag",
-          "description": null,
-          "required": false,
-          "deprecated": false,
-          "type": {
-            "name": "Boolean",
             "intrinsic": true,
             "elementType": null,
             "keyType": null,
@@ -1667,59 +1552,6 @@
           "deprecated": false,
           "type": {
             "name": "Integer",
-            "intrinsic": true,
-            "elementType": null,
-            "keyType": null,
-            "valueType": null
-          }
-        }
-      ]
-    },
-    {
-      "name": "D",
-      "description": null,
-      "concrete": true,
-      "supertypes": [
-      ],
-      "properties": [
-        {
-          "name": "d",
-          "identifier": "d",
-          "description": null,
-          "required": false,
-          "deprecated": false,
-          "type": {
-            "name": "Integer",
-            "intrinsic": true,
-            "elementType": null,
-            "keyType": null,
-            "valueType": null
-          }
-        }
-      ]
-    },
-    {
-      "name": "E",
-      "description": null,
-      "concrete": true,
-      "supertypes": [
-        {
-          "name": "D",
-          "intrinsic": false,
-          "elementType": null,
-          "keyType": null,
-          "valueType": null
-        }
-      ],
-      "properties": [
-        {
-          "name": "e",
-          "identifier": "e",
-          "description": null,
-          "required": false,
-          "deprecated": false,
-          "type": {
-            "name": "Double",
             "intrinsic": true,
             "elementType": null,
             "keyType": null,
@@ -1834,7 +1666,7 @@
       ]
     },
     {
-      "name": "Response",
+      "name": "Request",
       "description": null,
       "concrete": false,
       "supertypes": [
@@ -1921,7 +1753,23 @@
             "keyType": null,
             "valueType": null
           }
-        },
+        }
+      ]
+    },
+    {
+      "name": "Response",
+      "description": null,
+      "concrete": false,
+      "supertypes": [
+        {
+          "name": "Request",
+          "intrinsic": false,
+          "elementType": null,
+          "keyType": null,
+          "valueType": null
+        }
+      ],
+      "properties": [
         {
           "name": "dayOfWeek",
           "identifier": "dayOfWeek",
@@ -2084,7 +1932,7 @@
           "required": false,
           "deprecated": true,
           "type": {
-            "name": "TestEnum",
+            "name": "TestRecord.TestEnum",
             "intrinsic": false,
             "elementType": null,
             "keyType": null,

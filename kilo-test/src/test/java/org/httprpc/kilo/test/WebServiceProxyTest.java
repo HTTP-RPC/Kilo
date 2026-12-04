@@ -241,7 +241,9 @@ public class WebServiceProxyTest {
 
         webServiceProxy.setBody(body);
 
-        assertThrows(WebServiceException.class, webServiceProxy::invoke);
+        var exception = assertThrows(WebServiceException.class, webServiceProxy::invoke);
+
+        assertEquals(403, exception.getStatusCode());
     }
 
     @Test
@@ -333,13 +335,13 @@ public class WebServiceProxyTest {
             entry("number", 123),
             entry("numbers", listOf(1, 2, 2, 3, 3, 3)),
             entry("flag", true)
-        ), TestService.Body.class);
+        ), TestService.Request.class);
 
         var webServiceProxy = new WebServiceProxy("POST", baseURI.resolve("test/body"));
 
         webServiceProxy.setBody(body);
 
-        var result = BeanAdapter.coerce(webServiceProxy.invoke(), TestService.Body.class);
+        var result = BeanAdapter.coerce(webServiceProxy.invoke(), TestService.Response.class);
 
         assertEquals(201, webServiceProxy.getStatusCode());
 

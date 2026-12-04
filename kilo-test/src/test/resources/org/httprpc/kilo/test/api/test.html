@@ -203,8 +203,6 @@
                 <!--  -->
                 <li><a href="#/test/deprecated">/test/deprecated</a></li>
                 <!--  -->
-                <li><a href="#/test/e">/test/e</a></li>
-                <!--  -->
                 <li><a href="#/test/error">/test/error</a></li>
                 <!--  -->
                 <li><a href="#/test/fibonacci">/test/fibonacci</a></li>
@@ -237,7 +235,7 @@
                 <!--  -->
                 <li><a href="#DayOfWeek">DayOfWeek</a></li>
                 <!--  -->
-                <li><a href="#TestEnum">TestEnum</a></li>
+                <li><a href="#TestRecord.TestEnum">TestRecord.TestEnum</a></li>
                 <!--  -->
             </ol>
         </li>
@@ -250,17 +248,13 @@
                 <!--  -->
                 <li><a href="#B">B</a></li>
                 <!--  -->
-                <li><a href="#Body">Body</a></li>
-                <!--  -->
                 <li><a href="#C">C</a></li>
                 <!--  -->
                 <li><a href="#Coordinates">Coordinates</a></li>
                 <!--  -->
-                <li><a href="#D">D</a></li>
-                <!--  -->
-                <li><a href="#E">E</a></li>
-                <!--  -->
                 <li><a href="#FormContents">FormContents</a></li>
+                <!--  -->
+                <li><a href="#Request">Request</a></li>
                 <!--  -->
                 <li><a href="#Response">Response</a></li>
                 <!--  -->
@@ -609,7 +603,7 @@
         <section id="/test/body">
             <h2><code>/test/body</code></h2>
             <!--  -->
-            <pre><span class="method POST">POST</span> : <a href="#Body">Body</a></pre>
+            <pre><span class="method POST">POST</span> : <a href="#Response">Response</a></pre>
             <!--  -->
             <!--  -->
             <table>
@@ -626,7 +620,7 @@
                 <tbody>
                 <tr>
                     <td><code>body</code></td>
-                    <td><code><a href="#Body">Body</a>&nbsp;•</code></td>
+                    <td><code><a href="#Request">Request</a>&nbsp;•</code></td>
                     <td></td>
                 </tr>
                 </tbody>
@@ -709,15 +703,6 @@
             <h2><code>/test/deprecated</code></h2>
             <!--  -->
             <pre><span class="method GET">GET</span> : <a href="#TestRecord">TestRecord</a> <strong class="deprecated">Deprecated</strong></pre>
-            <!--  -->
-            <!--  -->
-            <!--  -->
-        </section>
-        <!--  -->
-        <section id="/test/e">
-            <h2><code>/test/e</code></h2>
-            <!--  -->
-            <pre><span class="method GET">GET</span> : <a href="#E">E</a></pre>
             <!--  -->
             <!--  -->
             <!--  -->
@@ -1194,8 +1179,8 @@
             </table>
         </section>
         <!--  -->
-        <section id="TestEnum">
-            <h2><a id="TestEnum">TestEnum</a></h2>
+        <section id="TestRecord.TestEnum">
+            <h2><a id="TestRecord.TestEnum">TestRecord.TestEnum</a></h2>
             <!--  -->
             <table>
                 <thead>
@@ -1277,53 +1262,6 @@
             </table>
         </section>
         <!--  -->
-        <section id="Body">
-            <h2><a id="Body">Body</a></span></h2>
-            <!--  -->
-            <table>
-                <thead>
-                <tr>
-                    <th>Property</th>
-                    <th>Type</th>
-                    <th>Description</th>
-                </tr>
-                </thead>
-                <tbody>
-                <!--  -->
-                <tr>
-                    <td><code>string</code></td>
-                    <td><code>String&nbsp;•</code></td>
-                    <td></td>
-                </tr>
-                <!--  -->
-                <tr>
-                    <td><code>strings</code></td>
-                    <td><code>List&lt;String&gt;</code></td>
-                    <td></td>
-                </tr>
-                <!--  -->
-                <tr>
-                    <td><code>number</code></td>
-                    <td><code>Integer</code></td>
-                    <td></td>
-                </tr>
-                <!--  -->
-                <tr>
-                    <td><code>numbers</code></td>
-                    <td><code>Set&lt;Integer&gt;</code></td>
-                    <td></td>
-                </tr>
-                <!--  -->
-                <tr>
-                    <td><code>flag</code></td>
-                    <td><code>Boolean</code></td>
-                    <td></td>
-                </tr>
-                <!--  -->
-                </tbody>
-            </table>
-        </section>
-        <!--  -->
         <section id="C">
             <h2><a id="C">C</a> : <span class="supertypes"><a href="#A">A</a><a href="#B">B</a></span></h2>
             <!--  -->
@@ -1372,52 +1310,6 @@
                     <td><code>y</code></td>
                     <td><code>Integer&nbsp;•</code></td>
                     <td>The y-coordinate.</td>
-                </tr>
-                <!--  -->
-                </tbody>
-            </table>
-        </section>
-        <!--  -->
-        <section id="D">
-            <h2><a id="D">D</a></span></h2>
-            <!--  -->
-            <table>
-                <thead>
-                <tr>
-                    <th>Property</th>
-                    <th>Type</th>
-                    <th>Description</th>
-                </tr>
-                </thead>
-                <tbody>
-                <!--  -->
-                <tr>
-                    <td><code>d</code></td>
-                    <td><code>Integer</code></td>
-                    <td></td>
-                </tr>
-                <!--  -->
-                </tbody>
-            </table>
-        </section>
-        <!--  -->
-        <section id="E">
-            <h2><a id="E">E</a> : <span class="supertypes"><a href="#D">D</a></span></h2>
-            <!--  -->
-            <table>
-                <thead>
-                <tr>
-                    <th>Property</th>
-                    <th>Type</th>
-                    <th>Description</th>
-                </tr>
-                </thead>
-                <tbody>
-                <!--  -->
-                <tr>
-                    <td><code>e</code></td>
-                    <td><code>Double</code></td>
-                    <td></td>
                 </tr>
                 <!--  -->
                 </tbody>
@@ -1477,8 +1369,8 @@
             </table>
         </section>
         <!--  -->
-        <section id="Response">
-            <h2><a id="Response">Response</a></span></h2>
+        <section id="Request">
+            <h2><a id="Request">Request</a></span></h2>
             <!--  -->
             <table>
                 <thead>
@@ -1519,6 +1411,23 @@
                     <td><code>Boolean</code></td>
                     <td></td>
                 </tr>
+                <!--  -->
+                </tbody>
+            </table>
+        </section>
+        <!--  -->
+        <section id="Response">
+            <h2><a id="Response">Response</a> : <span class="supertypes"><a href="#Request">Request</a></span></h2>
+            <!--  -->
+            <table>
+                <thead>
+                <tr>
+                    <th>Property</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+                </thead>
+                <tbody>
                 <!--  -->
                 <tr>
                     <td><code>dayOfWeek</code></td>
@@ -1599,7 +1508,7 @@
                 <!--  -->
                 <tr>
                     <td><code><s>testEnum</s></code></td>
-                    <td><code><a href="#TestEnum">TestEnum</a></code></td>
+                    <td><code><a href="#TestRecord.TestEnum">TestRecord.TestEnum</a></code></td>
                     <td></td>
                 </tr>
                 <!--  -->

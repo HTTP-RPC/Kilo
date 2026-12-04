@@ -63,29 +63,22 @@ public class TestService extends AbstractDatabaseService {
 
     public interface C extends A, B {
         @Override
+        int getA();
+        @Override
         double getB();
         String[] getC();
     }
 
-    public static class D {
-        public int getD() {
-            return 0;
-        }
-    }
-
-    public static class E extends D {
-        public double getE() {
-            return 0;
-        }
-    }
-
-    public interface Response {
+    public interface Request {
         @Required
         String getString();
         List<String> getStrings();
         Integer getNumber();
         Set<Integer> getNumbers();
         boolean getFlag();
+    }
+
+    public interface Response extends Request {
         DayOfWeek getDayOfWeek();
         Instant getDate();
         List<Instant> getDates();
@@ -96,15 +89,6 @@ public class TestService extends AbstractDatabaseService {
         Period getPeriod();
         @Name("uuid")
         UUID getUUID();
-    }
-
-    public interface Body {
-        @Required
-        String getString();
-        List<String> getStrings();
-        Integer getNumber();
-        Set<Integer> getNumbers();
-        boolean getFlag();
     }
 
     public record FormContents(
@@ -254,12 +238,6 @@ public class TestService extends AbstractDatabaseService {
         return null;
     }
 
-    @RequestMethod("GET")
-    @ResourcePath("e")
-    public E testGetE() {
-        return null;
-    }
-
     @RequestMethod("POST")
     public void testPost(@Required Integer number, List<String> strings) {
         if (strings.size() != number) {
@@ -282,10 +260,10 @@ public class TestService extends AbstractDatabaseService {
     @RequestMethod("POST")
     @ResourcePath("body")
     @Creates
-    public Body testPostBody(Body body) {
+    public Response testPostBody(Request body) {
         body.getString();
 
-        return body;
+        return BeanAdapter.coerce(new BeanAdapter(body), Response.class);
     }
 
     @RequestMethod("POST")

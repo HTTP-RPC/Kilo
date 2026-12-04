@@ -67,11 +67,6 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 import java.util.NoSuchElementException;
-import java.util.SequencedMap;
-import java.util.SequencedSet;
-import java.util.Set;
-import java.util.SortedMap;
-import java.util.SortedSet;
 import java.util.TreeMap;
 import java.util.UUID;
 
@@ -94,8 +89,8 @@ public abstract class WebService extends HttpServlet {
 
         private List<EndpointDescriptor> endpoints = new LinkedList<>();
 
-        private Map<Class<?>, EnumerationDescriptor> enumerations = new TreeMap<>(Comparator.comparing(Class::getSimpleName));
-        private Map<Class<?>, StructureDescriptor> structures = new TreeMap<>(Comparator.comparing(Class::getSimpleName));
+        private Map<Class<?>, EnumerationDescriptor> enumerations = new TreeMap<>(Comparator.comparing(WebService::getTypeName));
+        private Map<Class<?>, StructureDescriptor> structures = new TreeMap<>(Comparator.comparing(WebService::getTypeName));
 
         private ServiceDescriptor(String path, Class<? extends WebService> type) {
             this.path = path;
@@ -403,7 +398,7 @@ public abstract class WebService extends HttpServlet {
         private List<ConstantDescriptor> values = new LinkedList<>();
 
         private EnumerationDescriptor(Class<?> type) {
-            name = type.getSimpleName();
+            name = getTypeName(type);
 
             description = map(type.getAnnotation(Description.class), Description::value);
         }
@@ -516,7 +511,7 @@ public abstract class WebService extends HttpServlet {
         private List<PropertyDescriptor> properties = new LinkedList<>();
 
         private StructureDescriptor(Class<?> type) {
-            name = type.getSimpleName();
+            name = getTypeName(type);
 
             description = map(type.getAnnotation(Description.class), Description::value);
 
@@ -704,7 +699,7 @@ public abstract class WebService extends HttpServlet {
          * The type name.
          */
         public String getName() {
-            return type.getSimpleName();
+            return type == Void.TYPE ? type.getName() : getTypeName(type);
         }
 
         /**
@@ -1487,15 +1482,9 @@ public abstract class WebService extends HttpServlet {
 
                 var genericType = new TypeDescriptor(rawType, true);
 
-                if (rawType == Iterable.class
-                    || rawType == List.class
-                    || rawType == Set.class
-                    || rawType == SequencedSet.class
-                    || rawType == SortedSet.class) {
+                if (Iterable.class.isAssignableFrom(rawType)) {
                     genericType.elementType = describeGenericType(actualTypeArguments[0]);
-                } else if (rawType == Map.class
-                    || rawType == SequencedMap.class
-                    || rawType == SortedMap.class) {
+                } else if (Map.class.isAssignableFrom(rawType)) {
                     genericType.keyType = describeGenericType(actualTypeArguments[0]);
                     genericType.valueType = describeGenericType(actualTypeArguments[1]);
                 } else {
@@ -1504,25 +1493,18 @@ public abstract class WebService extends HttpServlet {
 
                 yield genericType;
             }
-            case null, default -> throw new IllegalArgumentException();
+            case null, default -> throw new IllegalArgumentException("Unsupported type.");
         };
     }
 
     private TypeDescriptor describeRawType(Class<?> type) {
         if (type.isPrimitive()
             || type == Object.class
-            || type == Number.class
-            || type == Byte.class
-            || type == Short.class
-            || type == Integer.class
-            || type == Long.class
-            || type == Float.class
-            || type == Double.class
+            || Number.class.isAssignableFrom(type)
             || type == Boolean.class
             || type == Character.class
             || type == Void.class
-            || type == CharSequence.class
-            || type == String.class
+            || CharSequence.class.isAssignableFrom(type)
             || type == Instant.class
             || type == LocalDate.class
             || type == LocalTime.class
@@ -1531,7 +1513,9 @@ public abstract class WebService extends HttpServlet {
             || type == Period.class
             || type == UUID.class
             || type == Path.class
-            || type == Document.class) {
+            || type == Document.class
+            || Iterable.class.isAssignableFrom(type)
+            || Map.class.isAssignableFrom(type)) {
             return new TypeDescriptor(type, true);
         } else if (type.isArray()) {
             var arrayType = new TypeDescriptor(List.class, true);
@@ -1569,13 +1553,6 @@ public abstract class WebService extends HttpServlet {
     }
 
     private TypeDescriptor describeStructure(Class<?> type) {
-        if (Number.class.isAssignableFrom(type)
-            || CharSequence.class.isAssignableFrom(type)
-            || Iterable.class.isAssignableFrom(type)
-            || Map.class.isAssignableFrom(type)) {
-            throw new IllegalStateException("Unsupported type.");
-        }
-
         if (!serviceDescriptor.structures.containsKey(type)) {
             var structure = new StructureDescriptor(type);
 
@@ -1645,5 +1622,17 @@ public abstract class WebService extends HttpServlet {
         } else {
             return false;
         }
+    }
+
+    private static String getTypeName(Class<?> type) {
+        var components = new LinkedList<String>();
+
+        while (type != null && !WebService.class.isAssignableFrom(type)) {
+            components.push(type.getSimpleName());
+
+            type = type.getDeclaringClass();
+        }
+
+        return String.join(".", components);
     }
 }
