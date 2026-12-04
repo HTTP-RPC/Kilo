@@ -1627,12 +1627,12 @@ public abstract class WebService extends HttpServlet {
     private static String getTypeName(Class<?> type) {
         var components = new LinkedList<String>();
 
-        while (type != null && !WebService.class.isAssignableFrom(type)) {
+        while (type != null) {
             components.push(type.getSimpleName());
 
             type = type.getDeclaringClass();
         }
 
-        return String.join(".", components);
+        return String.join("$", components);
     }
 }
