@@ -67,6 +67,11 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 import java.util.NoSuchElementException;
+import java.util.SequencedMap;
+import java.util.SequencedSet;
+import java.util.Set;
+import java.util.SortedMap;
+import java.util.SortedSet;
 import java.util.TreeMap;
 import java.util.UUID;
 
@@ -1482,9 +1487,15 @@ public abstract class WebService extends HttpServlet {
 
                 var genericType = new TypeDescriptor(rawType, true);
 
-                if (Iterable.class.isAssignableFrom(rawType)) {
+                if (rawType == Iterable.class
+                    || rawType == List.class
+                    || rawType == Set.class
+                    || rawType == SequencedSet.class
+                    || rawType == SortedSet.class) {
                     genericType.elementType = describeGenericType(actualTypeArguments[0]);
-                } else if (Map.class.isAssignableFrom(rawType)) {
+                } else if (rawType == Map.class
+                    || rawType == SequencedMap.class
+                    || rawType == SortedMap.class) {
                     genericType.keyType = describeGenericType(actualTypeArguments[0]);
                     genericType.valueType = describeGenericType(actualTypeArguments[1]);
                 } else {
@@ -1493,18 +1504,25 @@ public abstract class WebService extends HttpServlet {
 
                 yield genericType;
             }
-            case null, default -> throw new IllegalArgumentException("Unsupported type.");
+            case null, default -> throw new IllegalArgumentException("Unsupported generic type.");
         };
     }
 
     private TypeDescriptor describeRawType(Class<?> type) {
         if (type.isPrimitive()
             || type == Object.class
-            || Number.class.isAssignableFrom(type)
+            || type == Number.class
+            || type == Byte.class
+            || type == Short.class
+            || type == Integer.class
+            || type == Long.class
+            || type == Float.class
+            || type == Double.class
             || type == Boolean.class
             || type == Character.class
             || type == Void.class
-            || CharSequence.class.isAssignableFrom(type)
+            || type == CharSequence.class
+            || type == String.class
             || type == Instant.class
             || type == LocalDate.class
             || type == LocalTime.class
@@ -1513,9 +1531,7 @@ public abstract class WebService extends HttpServlet {
             || type == Period.class
             || type == UUID.class
             || type == Path.class
-            || type == Document.class
-            || Iterable.class.isAssignableFrom(type)
-            || Map.class.isAssignableFrom(type)) {
+            || type == Document.class) {
             return new TypeDescriptor(type, true);
         } else if (type.isArray()) {
             var arrayType = new TypeDescriptor(List.class, true);
