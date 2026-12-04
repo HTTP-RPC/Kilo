@@ -165,9 +165,9 @@ public class ProxyGenerator {
         default AbstractJClass describe(JCodeModel codeModel) {
             var name = getName();
 
-            if (isIntrinsic()) {
-                var type = intrinsicTypes.get(name);
+            var type = intrinsicTypes.get(name);
 
+            if (type != null) {
                 if (type == Iterable.class
                     || type == List.class
                     || type == Set.class

@@ -22,6 +22,7 @@ import org.httprpc.kilo.web.service.WebService;
 import java.util.List;
 
 import static org.httprpc.kilo.util.Collections.*;
+import static org.httprpc.kilo.util.Optionals.*;
 
 @WebServlet(urlPatterns = "/members/*", loadOnStartup = 0)
 public class MemberService extends WebService {
@@ -32,8 +33,8 @@ public class MemberService extends WebService {
     ) {
         var member = new Person();
 
-        member.setFirstName(firstName);
-        member.setLastName(lastName);
+        member.setFirstName(coalesce(firstName, () -> ""));
+        member.setLastName(coalesce(lastName, () -> ""));
 
         return listOf(member);
     }
