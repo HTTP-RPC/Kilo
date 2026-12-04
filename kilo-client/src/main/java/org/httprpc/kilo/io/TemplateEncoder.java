@@ -138,7 +138,7 @@ public class TemplateEncoder extends Encoder<Object> {
                 case LocalDate localDate -> ZonedDateTime.of(LocalDateTime.of(localDate, LocalTime.MIDNIGHT), zoneId);
                 case LocalTime localTime -> ZonedDateTime.of(LocalDateTime.of(LocalDate.now(), localTime), zoneId);
                 case LocalDateTime localDateTime -> ZonedDateTime.of(localDateTime, zoneId);
-                case null, default -> throw new UnsupportedOperationException("Value is not a date/time.");
+                default -> throw new UnsupportedOperationException("Value is not a date/time.");
             };
 
             return switch (dateTimeType) {

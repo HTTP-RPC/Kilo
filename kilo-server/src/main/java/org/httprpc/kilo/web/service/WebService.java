@@ -1504,7 +1504,7 @@ public abstract class WebService extends HttpServlet {
 
                 yield genericType;
             }
-            case null, default -> throw new IllegalArgumentException("Unsupported generic type.");
+            default -> throw new IllegalArgumentException("Unsupported generic type.");
         };
     }
 

@@ -716,6 +716,10 @@ public class BeanAdapter extends AbstractMap<String, Object> {
      * The coerced value.
      */
     public static Object coerceGeneric(Object value, Type type) {
+        if (type == null) {
+            throw new IllegalArgumentException();
+        }
+
         return switch (type) {
             case Class<?> rawType -> toRawType(value, rawType);
             case ParameterizedType parameterizedType -> {
@@ -799,7 +803,7 @@ public class BeanAdapter extends AbstractMap<String, Object> {
                     throw new IllegalArgumentException("Invalid parameterized type.");
                 }
             }
-            case null, default -> throw new IllegalArgumentException("Invalid generic type.");
+            default -> throw new IllegalArgumentException("Invalid generic type.");
         };
     }
 
