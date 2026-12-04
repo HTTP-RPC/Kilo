@@ -894,14 +894,23 @@ public class BeanAdapter extends AbstractMap<String, Object> {
             }
         } else if (type.isEnum()) {
             return toEnum(value.toString(), type);
-        } else if (value instanceof Map<?, ?> map) {
-            if (type.isRecord()) {
-                return toRecord(map, type);
-            } else {
-                return toBean(map, type);
-            }
         } else {
-            throw new IllegalArgumentException("Value is not a map.");
+            if (Number.class.isAssignableFrom(type)
+                || CharSequence.class.isAssignableFrom(type)
+                || Iterable.class.isAssignableFrom(type)
+                || Map.class.isAssignableFrom(type)) {
+                throw new IllegalArgumentException("Invalid type.");
+            }
+
+            if (value instanceof Map<?, ?> map) {
+                if (type.isRecord()) {
+                    return toRecord(map, type);
+                } else {
+                    return toBean(map, type);
+                }
+            } else {
+                throw new IllegalArgumentException("Value is not a map.");
+            }
         }
     }
 
