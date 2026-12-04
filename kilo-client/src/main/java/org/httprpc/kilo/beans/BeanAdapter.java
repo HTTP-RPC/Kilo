@@ -799,7 +799,7 @@ public class BeanAdapter extends AbstractMap<String, Object> {
                     throw new IllegalArgumentException("Invalid parameterized type.");
                 }
             }
-            case null, default -> throw new IllegalArgumentException("Invalid type.");
+            case null, default -> throw new IllegalArgumentException("Invalid generic type.");
         };
     }
 
@@ -894,16 +894,14 @@ public class BeanAdapter extends AbstractMap<String, Object> {
             }
         } else if (type.isEnum()) {
             return toEnum(value.toString(), type);
-        } else {
-            if (!(value instanceof Map<?, ?> map)) {
-                throw new IllegalArgumentException("Value is not a map.");
-            }
-
+        } else if (value instanceof Map<?, ?> map) {
             if (type.isRecord()) {
                 return toRecord(map, type);
             } else {
                 return toBean(map, type);
             }
+        } else {
+            throw new IllegalArgumentException("Value is not a map.");
         }
     }
 
