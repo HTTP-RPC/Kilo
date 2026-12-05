@@ -143,9 +143,7 @@ public class WebServiceProxy {
                 writer.append(encodeQuery(map));
             } else {
                 for (var entry : map.entrySet()) {
-                    if (!(entry.getKey() instanceof String key) || key.isEmpty()) {
-                        throw new IllegalStateException();
-                    }
+                    var key = entry.getKey().toString();
 
                     for (var value : getParameterValues(entry.getValue())) {
                         if (value == null) {
@@ -819,9 +817,7 @@ public class WebServiceProxy {
         var i = 0;
 
         for (var entry : arguments.entrySet()) {
-            if (!(entry.getKey() instanceof String key) || key.isEmpty()) {
-                throw new IllegalStateException();
-            }
+            var key = entry.getKey().toString();
 
             for (var value : getParameterValues(entry.getValue())) {
                 if (value == null) {
