@@ -628,13 +628,11 @@ public class TemplateEncoderTest {
 
     @Test
     public void testEmbeddedXML() throws IOException {
-        var xml = "<abc>123</abc>";
-
         var documentBuilder = ElementAdapter.newDocumentBuilder();
 
         Document document;
         try {
-            document = documentBuilder.parse(new InputSource(new StringReader(xml)));
+            document = documentBuilder.parse(new InputSource(new StringReader("<def>123</def>")));
         } catch (SAXException | IOException exception) {
             throw new RuntimeException(exception);
         }
@@ -647,6 +645,6 @@ public class TemplateEncoderTest {
             entry("xml", document)
         ), writer);
 
-        assertEquals(xml, writer.toString());
+        assertEquals("<abc><def>123</def></abc>", writer.toString());
     }
 }

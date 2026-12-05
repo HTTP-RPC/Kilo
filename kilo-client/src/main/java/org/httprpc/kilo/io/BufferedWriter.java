@@ -39,8 +39,12 @@ class BufferedWriter extends Writer {
     }
 
     @Override
-    public void write(char[] cbuf, int off, int len) {
-        throw new UnsupportedOperationException();
+    public void write(char[] cbuf, int off, int len) throws IOException {
+        var n = off + len;
+
+        for (var i = off; i < n; i++) {
+            write(cbuf[i]);
+        }
     }
 
     @Override

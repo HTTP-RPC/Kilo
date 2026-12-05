@@ -24,7 +24,6 @@ import javax.xml.transform.stream.StreamResult;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.Reader;
-import java.io.StringWriter;
 import java.io.Writer;
 import java.text.NumberFormat;
 import java.time.Instant;
@@ -477,15 +476,11 @@ public class TemplateEncoder extends Encoder<Object> {
                             if (value instanceof Document document) {
                                 var transformer = ElementAdapter.newTransformer();
 
-                                var documentWriter = new StringWriter();
-
                                 try {
-                                    transformer.transform(new DOMSource(document), new StreamResult(documentWriter));
+                                    transformer.transform(new DOMSource(document), new StreamResult(writer));
                                 } catch (TransformerException exception) {
                                     throw new RuntimeException(exception);
                                 }
-
-                                writer.append(documentWriter.toString());
                             } else {
                                 if (markup) {
                                     value = escape(value);
