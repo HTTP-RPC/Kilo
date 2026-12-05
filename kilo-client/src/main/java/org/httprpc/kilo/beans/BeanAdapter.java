@@ -888,16 +888,8 @@ public class BeanAdapter extends AbstractMap<String, Object> {
             return Period.parse(value.toString());
         } else if (type == UUID.class) {
             return UUID.fromString(value.toString());
-        } else if (type.isArray()) {
-            if (value.getClass().isArray()) {
-                return toArray(new ArrayAdapter(value), type);
-            } else if (value instanceof Collection<?> collection) {
-                return toArray(collection, type);
-            } else {
-                throw new IllegalArgumentException("Value is not an array or collection.");
-            }
-        } else if (type.isEnum()) {
-            return toEnum(value.toString(), type);
+        } else if (type == Path.class || type == Document.class) {
+            throw new UnsupportedOperationException();
         } else {
             if (Number.class.isAssignableFrom(type)
                 || CharSequence.class.isAssignableFrom(type)
@@ -906,7 +898,17 @@ public class BeanAdapter extends AbstractMap<String, Object> {
                 throw new IllegalArgumentException("Invalid type.");
             }
 
-            if (value instanceof Map<?, ?> map) {
+            if (type.isArray()) {
+                if (value.getClass().isArray()) {
+                    return toArray(new ArrayAdapter(value), type);
+                } else if (value instanceof Collection<?> collection) {
+                    return toArray(collection, type);
+                } else {
+                    throw new IllegalArgumentException("Value is not an array or collection.");
+                }
+            } else if (type.isEnum()) {
+                return toEnum(value.toString(), type);
+            } else if (value instanceof Map<?, ?> map) {
                 if (type.isRecord()) {
                     return toRecord(map, type);
                 } else {
