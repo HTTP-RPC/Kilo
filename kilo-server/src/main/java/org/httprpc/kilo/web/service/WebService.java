@@ -1542,6 +1542,13 @@ public abstract class WebService extends HttpServlet {
         } else if (type.isEnum()) {
             return describeEnumeration(type);
         } else {
+            if (Number.class.isAssignableFrom(type)
+                || CharSequence.class.isAssignableFrom(type)
+                || Iterable.class.isAssignableFrom(type)
+                || Map.class.isAssignableFrom(type)) {
+                throw new IllegalStateException("Unsupported type.");
+            }
+
             return describeStructure(type);
         }
     }
@@ -1569,13 +1576,6 @@ public abstract class WebService extends HttpServlet {
     }
 
     private TypeDescriptor describeStructure(Class<?> type) {
-        if (Number.class.isAssignableFrom(type)
-            || CharSequence.class.isAssignableFrom(type)
-            || Iterable.class.isAssignableFrom(type)
-            || Map.class.isAssignableFrom(type)) {
-            throw new IllegalStateException("Unsupported type.");
-        }
-
         if (!serviceDescriptor.structures.containsKey(type)) {
             var structure = new StructureDescriptor(type);
 
