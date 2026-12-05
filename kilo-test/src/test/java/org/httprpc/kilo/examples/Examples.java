@@ -300,7 +300,7 @@ public class Examples {
 
         var templateEncoder = new TemplateEncoder(Examples.class, "account.html");
 
-        templateEncoder.write(account, System.out);
+        templateEncoder.write(document, System.out);
     }
 
     private static void collections() {

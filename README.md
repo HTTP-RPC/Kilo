@@ -819,12 +819,12 @@ for (var credit : credits) {
 }
 ```
 
-Alternatively, the adapter could be used as the data dictionary for a template document:
+`TemplateEncoder` uses `ElementAdapter` internally to facilitate simple and efficient transformation of content:
 
 ```java
 var templateEncoder = new TemplateEncoder(Examples.class, "account.html");
 
-templateEncoder.write(account, System.out);
+templateEncoder.write(document, System.out);
 ```
 
 ```html
@@ -847,8 +847,6 @@ templateEncoder.write(account, System.out);
 </body>
 </html>
 ```
-
-`ElementAdapter` also supports `put()` and `remove()` for modifying an element's contents.
 
 # Pipe
 The `Pipe` class provides a vehicle by which a producer thread can submit a sequence of values for retrieval by a consumer thread. It implements the `Iterable` interface and returns elements as they become available, blocking if necessary.
