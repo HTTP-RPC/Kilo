@@ -819,7 +819,7 @@ for (var credit : credits) {
 }
 ```
 
-`TemplateEncoder` uses `ElementAdapter` internally to facilitate simple and efficient transformation of content:
+`TemplateEncoder` uses `ElementAdapter` internally to facilitate simple and efficient transformation of document content:
 
 ```java
 var templateEncoder = new TemplateEncoder(Examples.class, "account.html");
