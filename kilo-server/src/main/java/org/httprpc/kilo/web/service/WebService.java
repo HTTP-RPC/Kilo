@@ -1533,25 +1533,16 @@ public abstract class WebService extends HttpServlet {
             || type == Path.class
             || type == Document.class) {
             return new TypeDescriptor(type, true);
+        } else if (type.isArray()) {
+            var arrayType = new TypeDescriptor(List.class, true);
+
+            arrayType.elementType = describeRawType(type.getComponentType());
+
+            return arrayType;
+        } else if (type.isEnum()) {
+            return describeEnumeration(type);
         } else {
-            if (Number.class.isAssignableFrom(type)
-                || CharSequence.class.isAssignableFrom(type)
-                || Iterable.class.isAssignableFrom(type)
-                || Map.class.isAssignableFrom(type)) {
-                throw new IllegalStateException("Unsupported type.");
-            }
-
-            if (type.isArray()) {
-                var arrayType = new TypeDescriptor(List.class, true);
-
-                arrayType.elementType = describeRawType(type.getComponentType());
-
-                return arrayType;
-            } else if (type.isEnum()) {
-                return describeEnumeration(type);
-            } else {
-                return describeStructure(type);
-            }
+            return describeStructure(type);
         }
     }
 
