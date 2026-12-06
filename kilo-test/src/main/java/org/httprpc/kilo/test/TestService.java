@@ -35,7 +35,6 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.Period;
-import java.util.Arrays;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
@@ -65,7 +64,7 @@ public class TestService extends AbstractDatabaseService {
         int getA();
         @Override
         double getB();
-        String[] getC();
+        List<String> getC();
     }
 
     public interface Request {
@@ -202,15 +201,6 @@ public class TestService extends AbstractDatabaseService {
             entry("a", a),
             entry("b", b),
             entry("values", values)
-        );
-    }
-
-    @RequestMethod("POST")
-    @ResourcePath("varargs")
-    public Map<String, Object> testVarargs(int[] numbers, String... strings) {
-        return mapOf(
-            entry("numbers", Arrays.stream(numbers).boxed().toList()),
-            entry("strings", listOf(strings))
         );
     }
 

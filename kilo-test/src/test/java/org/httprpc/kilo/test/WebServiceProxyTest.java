@@ -189,24 +189,6 @@ public class WebServiceProxyTest {
     }
 
     @Test
-    public void testVarargs() throws IOException {
-        var webServiceProxy = new WebServiceProxy("POST", baseURI.resolve("test/varargs"));
-
-        webServiceProxy.setArguments(mapOf(
-            entry("numbers", listOf(1, 2, 3))
-        ));
-
-        webServiceProxy.setBody(listOf("abc", "def", "ghi"));
-
-        var result = webServiceProxy.invoke();
-
-        assertEquals(mapOf(
-            entry("numbers", listOf(1, 2, 3)),
-            entry("strings", listOf("abc", "def", "ghi"))
-        ), result);
-    }
-
-    @Test
     public void testGetFibonacci() throws IOException {
         var webServiceProxy = new WebServiceProxy("GET", baseURI.resolve("test/fibonacci"));
 

@@ -104,7 +104,6 @@ Additionally, these types are supported for multi-value parameters:
 * `Iterable`
 * `java.util.List`
 * `java.util.Set`/`SequencedSet`/`SortedSet`
-* array/varargs
 
 For [body content](#body-content), the following types are also supported:
 
@@ -188,7 +187,7 @@ Return values are converted to JSON as follows:
 * `Boolean`/`boolean`: boolean
 * `Number`/numeric primitive: number
 * `CharSequence`: string
-* `Iterable` or array: array
+* `Iterable`: array
 * `java.util.Map`, bean, or record type: object
 
 `Character` or `char` values are converted to a number. Instances of `java.time.Instant` are converted to a number representing epoch time in milliseconds. Instances of other types are converted to their string representations.

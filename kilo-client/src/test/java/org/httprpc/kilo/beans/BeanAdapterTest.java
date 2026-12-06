@@ -138,11 +138,6 @@ public class BeanAdapterTest {
     }
 
     @Test
-    public void testArrayAdapter() {
-        assertEquals(listOf(1, 2, 3), BeanAdapter.adapt(new int[] {1, 2, 3}));
-    }
-
-    @Test
     public void testInvalidGet() {
         var beanAdapter = new BeanAdapter(new TestBean());
 
@@ -241,12 +236,6 @@ public class BeanAdapterTest {
         var uuid = UUID.randomUUID();
 
         assertEquals(uuid, BeanAdapter.coerce(uuid.toString(), UUID.class));
-    }
-
-    @Test
-    public void testArrayCoercion() {
-        assertArrayEquals(new int[] {1, 2, 3}, (int[])BeanAdapter.coerce(new String[] {"1", "2", "3"}, Integer.TYPE.arrayType()));
-        assertArrayEquals(new int[] {1, 2, 3}, (int[])BeanAdapter.coerce(listOf("1", "2", "3"), Integer.TYPE.arrayType()));
     }
 
     @Test

@@ -20,7 +20,6 @@ import org.w3c.dom.Document;
 
 import java.io.IOException;
 import java.lang.classfile.ClassFile;
-import java.lang.reflect.Array;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.InvocationHandler;
 import java.lang.reflect.InvocationTargetException;
@@ -111,44 +110,6 @@ public class BeanAdapter extends AbstractMap<String, Object> {
          */
         public Method getMutator() {
             return mutator;
-        }
-    }
-
-    private static class ArrayAdapter extends AbstractList<Object> {
-        Object array;
-        int length;
-
-        ArrayAdapter(Object array) {
-            this.array = array;
-
-            length = Array.getLength(array);
-        }
-
-        @Override
-        public Object get(int index) {
-            return adapt(Array.get(array, index));
-        }
-
-        @Override
-        public int size() {
-            return length;
-        }
-
-        @Override
-        public Iterator<Object> iterator() {
-            return new Iterator<>() {
-                int i = 0;
-
-                @Override
-                public boolean hasNext() {
-                    return i < length;
-                }
-
-                @Override
-                public Object next() {
-                    return adapt(get(i++));
-                }
-            };
         }
     }
 
@@ -557,13 +518,11 @@ public class BeanAdapter extends AbstractMap<String, Object> {
      * <li>{@link Period}</li>
      * <li>{@link UUID}</li>
      * <li>{@link Document}</li>
+     * <li>array</li>
      * </ul>
      * <p>
      * If the value is an {@link Enum} constant, it is converted to a
      * {@link String} representing the constant's name.
-     * <p>
-     * If the value is an array, it is wrapped in a {@link List} that will
-     * recursively adapt the array's elements.
      * <p>
      * If the value is an {@link Iterable}, it is wrapped in a {@link List}
      * that will recursively adapt the iterable's elements. If the iterable
@@ -597,7 +556,8 @@ public class BeanAdapter extends AbstractMap<String, Object> {
             || value instanceof Duration
             || value instanceof Period
             || value instanceof UUID
-            || value instanceof Document) {
+            || value instanceof Document
+            || value.getClass().isArray()) {
             return value;
         } else if (value instanceof Enum<?> constant) {
             try {
@@ -607,8 +567,6 @@ public class BeanAdapter extends AbstractMap<String, Object> {
             } catch (NoSuchFieldException exception) {
                 throw new RuntimeException(exception);
             }
-        } else if (value.getClass().isArray()) {
-            return new ArrayAdapter(value);
         } else if (value instanceof Iterable<?> iterable) {
             return new IterableAdapter(iterable);
         } else if (value instanceof Map<?, ?> map) {
@@ -642,10 +600,6 @@ public class BeanAdapter extends AbstractMap<String, Object> {
      * <li>{@link Period}</li>
      * <li>{@link UUID}</li>
      * </ul>
-     * <p>
-     * If the target type is an array, the return value is an array of the same
-     * length as the provided value whose elements have been coerced to the
-     * array's component type.
      * <p>
      * If the target type is an {@link Enum}, the resulting value is the
      * constant whose name matches the value's string representation.
@@ -885,39 +839,29 @@ public class BeanAdapter extends AbstractMap<String, Object> {
             return Period.parse(value.toString());
         } else if (type == UUID.class) {
             return UUID.fromString(value.toString());
-        } else if (type.isArray()) {
-            if (value.getClass().isArray()) {
-                return toArray(new ArrayAdapter(value), type);
-            } else if (value instanceof Collection<?> collection) {
-                return toArray(collection, type);
-            } else {
-                throw new IllegalArgumentException("Value is not an array or collection.");
-            }
+        } else if (type == Document.class) {
+            throw new UnsupportedOperationException();
         } else if (type.isEnum()) {
             return toEnum(value.toString(), type);
-        } else if (value instanceof Map<?, ?> map) {
-            if (type.isRecord()) {
-                return toRecord(map, type);
-            } else {
-                return toBean(map, type);
-            }
         } else {
-            throw new IllegalArgumentException("Value is not a map.");
+            if (Number.class.isAssignableFrom(type)
+                || CharSequence.class.isAssignableFrom(type)
+                || Iterable.class.isAssignableFrom(type)
+                || Map.class.isAssignableFrom(type)
+                || type.isArray()) {
+                throw new IllegalArgumentException(String.format("Invalid type (%s).", type.getName()));
+            }
+
+            if (value instanceof Map<?, ?> map) {
+                if (type.isRecord()) {
+                    return toRecord(map, type);
+                } else {
+                    return toBean(map, type);
+                }
+            } else {
+                throw new IllegalArgumentException("Value is not a map.");
+            }
         }
-    }
-
-    private static Object toArray(Collection<?> collection, Class<?> type) {
-        var componentType = type.getComponentType();
-
-        var array = Array.newInstance(componentType, collection.size());
-
-        var i = 0;
-
-        for (var element : collection) {
-            Array.set(array, i++, toRawType(element, componentType));
-        }
-
-        return array;
     }
 
     private static Object toEnum(String value, Class<?> type) {

@@ -48,7 +48,6 @@ import java.lang.reflect.Parameter;
 import java.lang.reflect.ParameterizedType;
 import java.lang.reflect.Type;
 import java.nio.charset.StandardCharsets;
-import java.nio.file.Path;
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.time.Duration;
@@ -1128,9 +1127,7 @@ public abstract class WebService extends HttpServlet {
                     var values = coalesce(map(parameterMap.get(name), Arrays::asList), () -> emptyListOf(String.class));
 
                     Object argument;
-                    if (type.isArray()) {
-                        argument = BeanAdapter.coerce(values, type);
-                    } else if (Collection.class.isAssignableFrom(type)) {
+                    if (Collection.class.isAssignableFrom(type)) {
                         argument = BeanAdapter.coerceGeneric(values, parameter.getParameterizedType());
                     } else {
                         var value = firstOf(values);
@@ -1503,18 +1500,19 @@ public abstract class WebService extends HttpServlet {
             || type == Duration.class
             || type == Period.class
             || type == UUID.class
-            || type == Path.class
             || type == Document.class) {
             return new TypeDescriptor(type, true);
-        } else if (type.isArray()) {
-            var arrayType = new TypeDescriptor(List.class, true);
-
-            arrayType.elementType = describeRawType(type.getComponentType());
-
-            return arrayType;
         } else if (type.isEnum()) {
             return describeEnumeration(type);
         } else {
+            if (Number.class.isAssignableFrom(type)
+                || CharSequence.class.isAssignableFrom(type)
+                || Iterable.class.isAssignableFrom(type)
+                || Map.class.isAssignableFrom(type)
+                || type.isArray()) {
+                throw new IllegalStateException(String.format("Unsupported type (%s).", type.getName()));
+            }
+
             return describeStructure(type);
         }
     }
