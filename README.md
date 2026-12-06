@@ -180,8 +180,6 @@ public void updateItem(
 
 Like path parameters, body parameters are implicitly required. By default, content is assumed to be JSON and is automatically converted to the appropriate type. However, a body parameter of type `org.w3c.dom.Document` can be used to indicate that the method expects XML content.
 
-Requests may also be submitted as [form data](https://www.w3.org/TR/html401/interact/forms.html#h-17.13.4). `WebService` collects parameter values into a single body argument that is passed to the handler method. For [multi-part](https://jakarta.ee/specifications/servlet/6.1/jakarta-servlet-spec-6.1#_MultipartConfig) requests, `jakarta.servlet.http.Part` values are translated to instances of `java.nio.file.Path`.
-
 A body parameter of type `Void` indicates that a handler either does not accept a body or will process the input stream [directly](#request-and-repsonse-properties).
 
 ## Return Values
@@ -338,7 +336,7 @@ The `WebServiceProxy` class is used to submit API requests to a server. It provi
 public WebServiceProxy(String method, URI uri) { ... }
 ```
 
-Query arguments are specified via a map passed to the `setArguments()` method. Any value may be used as an argument and will generally be encoded using its string representation. However, `Collection` or array instances represent multi-value parameters and behave similarly to `<select multiple>` tags in HTML forms.
+Query arguments are specified via a map passed to the `setArguments()` method. `Collection` instances represent multi-value parameters and behave similarly to `<select multiple>` tags in HTML forms.
 
 Body content is specified via the `setBody()` method. By default, it will be serialized as JSON, but the `setRequestHandler()` method can be used to facilitate alternate encodings:
 

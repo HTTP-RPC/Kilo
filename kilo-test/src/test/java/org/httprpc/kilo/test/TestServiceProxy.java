@@ -43,10 +43,6 @@ public interface TestServiceProxy {
     Map<String, Object> testParameters(int x, int y, int a, int b, List<Double> values) throws IOException;
 
     @RequestMethod("POST")
-    @ResourcePath("varargs")
-    Map<String, Object> testVarargs(int[] numbers, String... strings) throws IOException;
-
-    @RequestMethod("POST")
     @ResourcePath("xml")
     Document testXMLPost(int a, int b, Document document) throws IOException;
 

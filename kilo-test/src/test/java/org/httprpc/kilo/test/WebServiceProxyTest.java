@@ -28,7 +28,9 @@ import java.io.IOException;
 import java.io.OutputStream;
 import java.net.SocketTimeoutException;
 import java.net.URI;
+import java.net.URISyntaxException;
 import java.net.URL;
+import java.nio.file.Paths;
 import java.time.DayOfWeek;
 import java.time.Duration;
 import java.time.Instant;
@@ -205,18 +207,6 @@ public class WebServiceProxyTest {
     }
 
     @Test
-    public void testVarargsProxy() throws IOException {
-        var testServiceProxy = WebServiceProxy.of(TestServiceProxy.class, baseURI);
-
-        var result = testServiceProxy.testVarargs(new int[] {1, 2, 3}, "abc", "def", "ghi");
-
-        assertEquals(mapOf(
-            entry("numbers", listOf(1, 2, 3)),
-            entry("strings", listOf("abc", "def", "ghi"))
-        ), result);
-    }
-
-    @Test
     public void testGetFibonacci() throws IOException {
         var webServiceProxy = new WebServiceProxy("GET", baseURI.resolve("test/fibonacci"));
 
@@ -367,7 +357,16 @@ public class WebServiceProxyTest {
     }
 
     @Test
-    public void testFormDataPost() throws IOException {
+    public void testFormDataPost1() throws URISyntaxException, IOException {
+        testFormDataPost(false);
+    }
+
+    @Test
+    public void testFormDataPost2() throws URISyntaxException, IOException {
+        testFormDataPost(true);
+    }
+
+    private void testFormDataPost(boolean multipart) throws URISyntaxException, IOException {
         var now = Instant.now();
 
         var body = mapOf(
@@ -377,11 +376,18 @@ public class WebServiceProxyTest {
             entry("date", now)
         );
 
+        if (multipart) {
+            var textPath = Paths.get(getClass().getResource("test.txt").toURI());
+            var imagePath = Paths.get(getClass().getResource("test.jpg").toURI());
+
+            body.put("file", textPath);
+            body.put("files", listOf(textPath, imagePath));
+        }
+
         var webServiceProxy = new WebServiceProxy("POST", baseURI.resolve("test/form-data"));
 
         webServiceProxy.setBody(body);
-
-        webServiceProxy.setRequestHandler(new WebServiceProxy.FormDataRequestHandler(false));
+        webServiceProxy.setRequestHandler(new WebServiceProxy.FormDataRequestHandler(true));
 
         var result = (Map<?, ?>)webServiceProxy.invoke();
 
@@ -390,8 +396,13 @@ public class WebServiceProxyTest {
         assertEquals(123, result.get("number"));
         assertEquals(now.toEpochMilli(), result.get("date"));
 
-        assertEquals(0, result.get("fileSize"));
-        assertEquals(0, result.get("totalFileSize"));
+        if (multipart) {
+            assertEquals(26, result.get("fileSize"));
+            assertEquals(10444, result.get("totalFileSize"));
+        } else {
+            assertEquals(0, result.get("fileSize"));
+            assertEquals(0, result.get("totalFileSize"));
+        }
     }
 
     @Test

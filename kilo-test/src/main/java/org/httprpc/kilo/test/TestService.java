@@ -16,11 +16,11 @@ package org.httprpc.kilo.test;
 
 import jakarta.servlet.annotation.MultipartConfig;
 import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.Part;
 import org.httprpc.kilo.Name;
 import org.httprpc.kilo.Required;
 import org.httprpc.kilo.beans.BeanAdapter;
 import org.httprpc.kilo.io.TextEncoder;
-import org.httprpc.kilo.util.Collections;
 import org.httprpc.kilo.web.RequestMethod;
 import org.httprpc.kilo.web.ResourcePath;
 import org.httprpc.kilo.web.service.Description;
@@ -28,7 +28,6 @@ import org.w3c.dom.Document;
 
 import java.io.IOException;
 import java.math.BigInteger;
-import java.nio.file.Path;
 import java.time.DayOfWeek;
 import java.time.Duration;
 import java.time.Instant;
@@ -89,17 +88,6 @@ public class TestService extends AbstractDatabaseService {
         Period getPeriod();
         @Name("uuid")
         UUID getUUID();
-    }
-
-    public record FormContents(
-        @Required
-        String string,
-        List<String> strings,
-        Integer number,
-        Instant date,
-        Path file,
-        List<Path> files
-    ) {
     }
 
     public record TestRecord(
@@ -274,22 +262,30 @@ public class TestService extends AbstractDatabaseService {
 
     @RequestMethod("POST")
     @ResourcePath("form-data")
-    public Map<String, Object> testPostFormData(FormContents formContents) {
-        var fileSize = coalesce(map(formContents.file(), TestService::lengthOf), () -> 0L);
-        var totalFileSize = sumOf(coalesce(mapAll(formContents.files(), TestService::lengthOf), Collections::listOf), Long::longValue) + fileSize;
+    public Map<String, Object> testPostFormData(Map<String, List<Object>> body) {
+        var string = firstOf(body.get("string"));
+
+        var strings = body.get("strings");
+
+        var number = map((String)firstOf(body.get("number")), Integer::valueOf);
+        var date = map((String)firstOf(body.get("date")), Instant::parse);
+
+        var fileSize = coalesce(map((Part)firstOf(coalesce(body.get("file"), () -> emptyListOf(Part.class))), Part::getSize), () -> 0L);
+
+        var totalFileSize = fileSize;
+
+        for (var file : coalesce(body.get("files"), () -> emptyListOf(Part.class))) {
+            totalFileSize += ((Part)file).getSize();
+        }
 
         return mapOf(
-            entry("string", formContents.string()),
-            entry("strings", formContents.strings()),
-            entry("number", formContents.number()),
-            entry("date", formContents.date()),
+            entry("string", string),
+            entry("strings", strings),
+            entry("number", number),
+            entry("date", date),
             entry("fileSize", fileSize),
             entry("totalFileSize", totalFileSize)
         );
-    }
-
-    private static long lengthOf(Path path) {
-        return path.toFile().length();
     }
 
     @RequestMethod("POST")

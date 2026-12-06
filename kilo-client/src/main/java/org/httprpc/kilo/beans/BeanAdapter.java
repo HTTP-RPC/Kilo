@@ -29,7 +29,6 @@ import java.lang.reflect.ParameterizedType;
 import java.lang.reflect.Proxy;
 import java.lang.reflect.Type;
 import java.math.BigDecimal;
-import java.nio.file.Path;
 import java.time.Duration;
 import java.time.Instant;
 import java.time.LocalDate;
@@ -557,7 +556,6 @@ public class BeanAdapter extends AbstractMap<String, Object> {
      * <li>{@link Duration}</li>
      * <li>{@link Period}</li>
      * <li>{@link UUID}</li>
-     * <li>{@link Path}</li>
      * <li>{@link Document}</li>
      * </ul>
      * <p>
@@ -599,7 +597,6 @@ public class BeanAdapter extends AbstractMap<String, Object> {
             || value instanceof Duration
             || value instanceof Period
             || value instanceof UUID
-            || value instanceof Path
             || value instanceof Document) {
             return value;
         } else if (value instanceof Enum<?> constant) {

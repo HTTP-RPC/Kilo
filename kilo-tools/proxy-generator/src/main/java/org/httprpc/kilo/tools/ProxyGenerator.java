@@ -35,7 +35,6 @@ import org.w3c.dom.Document;
 import java.io.File;
 import java.io.IOException;
 import java.net.URI;
-import java.nio.file.Path;
 import java.time.Duration;
 import java.time.Instant;
 import java.time.LocalDate;
@@ -208,7 +207,6 @@ public class ProxyGenerator {
         Duration.class,
         Period.class,
         UUID.class,
-        Path.class,
         Document.class,
         Iterable.class,
         List.class,

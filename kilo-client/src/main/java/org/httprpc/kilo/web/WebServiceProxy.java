@@ -37,7 +37,6 @@ import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
-import java.lang.reflect.Array;
 import java.lang.reflect.InvocationHandler;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
@@ -49,11 +48,9 @@ import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.LinkedHashMap;
-import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.UUID;
@@ -133,7 +130,7 @@ public class WebServiceProxy {
 
         @Override
         public void encodeRequest(Object body, OutputStream outputStream) throws IOException {
-            if (!(BeanAdapter.adapt(body) instanceof Map<?, ?> map)) {
+            if (!(body instanceof Map<?, ?> map)) {
                 throw new IllegalArgumentException("Invalid body type.");
             }
 
@@ -145,7 +142,9 @@ public class WebServiceProxy {
                 for (var entry : map.entrySet()) {
                     var key = entry.getKey().toString();
 
-                    for (var value : getParameterValues(entry.getValue())) {
+                    var argument = entry.getValue();
+
+                    for (var value : coalesce(cast(argument, Collection.class), () -> listOf(argument))) {
                         if (value == null) {
                             continue;
                         }
@@ -745,7 +744,7 @@ public class WebServiceProxy {
             try {
                 uri = new URI(String.format("%s?%s", uri, encodeQuery(arguments)));
             } catch (URISyntaxException exception) {
-                throw new IllegalStateException(exception.getMessage());
+                throw new RuntimeException(exception.getMessage());
             }
         }
 
@@ -819,7 +818,9 @@ public class WebServiceProxy {
         for (var entry : arguments.entrySet()) {
             var key = entry.getKey().toString();
 
-            for (var value : getParameterValues(entry.getValue())) {
+            var argument = entry.getValue();
+
+            for (var value : coalesce(cast(argument, Collection.class), () -> listOf(argument))) {
                 if (value == null) {
                     continue;
                 }
@@ -837,24 +838,6 @@ public class WebServiceProxy {
         }
 
         return queryBuilder.toString();
-    }
-
-    private static List<Object> getParameterValues(Object argument) {
-        if (argument != null && argument.getClass().isArray()) {
-            var length = Array.getLength(argument);
-
-            var list = new ArrayList<>(length);
-
-            for (var i = 0; i < length; i++) {
-                list.add(Array.get(argument, i));
-            }
-
-            return list;
-        } else if (argument instanceof Collection<?> collection) {
-            return listOf(collection);
-        } else {
-            return listOf(argument);
-        }
     }
 
     /**

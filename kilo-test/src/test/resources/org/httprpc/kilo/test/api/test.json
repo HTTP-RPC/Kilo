@@ -910,16 +910,34 @@
           "queryParameters": [
           ],
           "bodyParameter": {
-            "name": "formContents",
-            "identifier": "formContents",
+            "name": "body",
+            "identifier": "body",
             "description": null,
             "required": true,
             "type": {
-              "name": "TestService$FormContents",
-              "intrinsic": false,
+              "name": "Map",
+              "intrinsic": true,
               "elementType": null,
-              "keyType": null,
-              "valueType": null
+              "keyType": {
+                "name": "String",
+                "intrinsic": true,
+                "elementType": null,
+                "keyType": null,
+                "valueType": null
+              },
+              "valueType": {
+                "name": "List",
+                "intrinsic": true,
+                "elementType": {
+                  "name": "Object",
+                  "intrinsic": true,
+                  "elementType": null,
+                  "keyType": null,
+                  "valueType": null
+                },
+                "keyType": null,
+                "valueType": null
+              }
             }
           }
         }
@@ -1549,111 +1567,6 @@
             "intrinsic": true,
             "elementType": {
               "name": "String",
-              "intrinsic": true,
-              "elementType": null,
-              "keyType": null,
-              "valueType": null
-            },
-            "keyType": null,
-            "valueType": null
-          }
-        }
-      ]
-    },
-    {
-      "name": "TestService$FormContents",
-      "description": null,
-      "concrete": true,
-      "supertypes": [
-      ],
-      "properties": [
-        {
-          "name": "string",
-          "identifier": "string",
-          "description": null,
-          "required": true,
-          "deprecated": false,
-          "type": {
-            "name": "String",
-            "intrinsic": true,
-            "elementType": null,
-            "keyType": null,
-            "valueType": null
-          }
-        },
-        {
-          "name": "strings",
-          "identifier": "strings",
-          "description": null,
-          "required": false,
-          "deprecated": false,
-          "type": {
-            "name": "List",
-            "intrinsic": true,
-            "elementType": {
-              "name": "String",
-              "intrinsic": true,
-              "elementType": null,
-              "keyType": null,
-              "valueType": null
-            },
-            "keyType": null,
-            "valueType": null
-          }
-        },
-        {
-          "name": "number",
-          "identifier": "number",
-          "description": null,
-          "required": false,
-          "deprecated": false,
-          "type": {
-            "name": "Integer",
-            "intrinsic": true,
-            "elementType": null,
-            "keyType": null,
-            "valueType": null
-          }
-        },
-        {
-          "name": "date",
-          "identifier": "date",
-          "description": null,
-          "required": false,
-          "deprecated": false,
-          "type": {
-            "name": "Instant",
-            "intrinsic": true,
-            "elementType": null,
-            "keyType": null,
-            "valueType": null
-          }
-        },
-        {
-          "name": "file",
-          "identifier": "file",
-          "description": null,
-          "required": false,
-          "deprecated": false,
-          "type": {
-            "name": "Path",
-            "intrinsic": true,
-            "elementType": null,
-            "keyType": null,
-            "valueType": null
-          }
-        },
-        {
-          "name": "files",
-          "identifier": "files",
-          "description": null,
-          "required": false,
-          "deprecated": false,
-          "type": {
-            "name": "List",
-            "intrinsic": true,
-            "elementType": {
-              "name": "Path",
               "intrinsic": true,
               "elementType": null,
               "keyType": null,

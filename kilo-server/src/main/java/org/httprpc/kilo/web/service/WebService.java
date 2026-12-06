@@ -48,7 +48,6 @@ import java.lang.reflect.Parameter;
 import java.lang.reflect.ParameterizedType;
 import java.lang.reflect.Type;
 import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
 import java.nio.file.Path;
 import java.sql.Connection;
 import java.sql.SQLException;
@@ -1071,7 +1070,7 @@ public abstract class WebService extends HttpServlet {
             }
 
             if (formData) {
-                return parameters[n].getType() != Void.class;
+                return parameters[n].getType() == Map.class;
             } else {
                 var parameterNames = setOf(limit(mapAll(skip(iterableOf(parameters), keyCount),
                     parameter -> coalesce(map(parameter.getAnnotation(Name.class), Name::value), parameter::getName)),
@@ -1097,166 +1096,140 @@ public abstract class WebService extends HttpServlet {
             n--;
         }
 
-        var parts = new HashMap<String, List<Path>>();
+        try {
+            for (var i = 0; i < keyCount; i++) {
+                arguments[i] = BeanAdapter.coerce(keys.get(i), parameters[i].getType());
+            }
 
+            var parameterMap = request.getParameterMap();
+
+            if (formData) {
+                var body = mapOf(mapAll(parameterMap.entrySet(), entry -> {
+                    var name = entry.getKey();
+                    var values = listOf(iterableOf((Object[])entry.getValue()));
+
+                    return entry(name, values);
+                }));
+
+                if (contentType.equals(MULTIPART_FORM_DATA)) {
+                    for (var part : filter(request.getParts(), whereNotNull(Part::getSubmittedFileName))) {
+                        body.computeIfAbsent(part.getName(), key -> new ArrayList<>()).add(part);
+                    }
+                }
+
+                arguments[n] = body;
+            } else {
+                for (var i = keyCount; i < n; i++) {
+                    var parameter = parameters[i];
+
+                    var name = coalesce(map(parameter.getAnnotation(Name.class), Name::value), parameter::getName);
+                    var type = parameter.getType();
+
+                    var values = coalesce(map(parameterMap.get(name), Arrays::asList), () -> emptyListOf(String.class));
+
+                    Object argument;
+                    if (type.isArray()) {
+                        argument = BeanAdapter.coerce(values, type);
+                    } else if (Collection.class.isAssignableFrom(type)) {
+                        argument = BeanAdapter.coerceGeneric(values, parameter.getParameterizedType());
+                    } else {
+                        var value = firstOf(values);
+
+                        if (parameter.getAnnotation(Required.class) != null && value == null) {
+                            throw new IllegalArgumentException(String.format("Parameter \"%s\" is required.", parameter.getName()));
+                        }
+
+                        argument = BeanAdapter.coerce(value, type);
+                    }
+
+                    arguments[i] = argument;
+                }
+
+                if (n < parameters.length) {
+                    var type = parameters[n].getParameterizedType();
+
+                    if (type != Void.class) {
+                        try {
+                            arguments[n] = decodeBody(request, type);
+                        } catch (IOException exception) {
+                            throw new UnsupportedOperationException(exception);
+                        }
+                    }
+                }
+            }
+        } catch (Exception exception) {
+            response.setStatus(HttpServletResponse.SC_FORBIDDEN);
+
+            reportError(response, exception);
+
+            return;
+        }
+
+        WebService.request.set(request);
+        WebService.response.set(response);
+
+        Object result;
         try {
             try {
-                for (var i = 0; i < keyCount; i++) {
-                    arguments[i] = BeanAdapter.coerce(keys.get(i), parameters[i].getType());
-                }
-
-                var parameterMap = request.getParameterMap();
-
-                if (formData) {
-                    if (contentType.equals(MULTIPART_FORM_DATA)) {
-                        for (var part : filter(request.getParts(), whereNotNull(Part::getSubmittedFileName))) {
-                            var name = part.getName();
-
-                            var path = Files.createTempFile(null, null);
-
-                            part.write(path.toString());
-
-                            parts.computeIfAbsent(name, key -> new LinkedList<>()).add(path);
-                        }
-                    }
-
-                    var bodyType = parameters[n].getType();
-
-                    var map = new HashMap<String, Object>();
-
-                    for (var entry : BeanAdapter.getProperties(bodyType).entrySet()) {
-                        var name = entry.getKey();
-                        var accessor = entry.getValue().getAccessor();
-
-                        var values = coalesce(map(parameterMap.get(name), Arrays::asList), () -> coalesce(parts.get(name), () -> emptyListOf(Object.class)));
-
-                        if (Collection.class.isAssignableFrom(accessor.getReturnType())) {
-                            map.put(name, values);
-                        } else {
-                            map.put(name, firstOf(values));
-                        }
-                    }
-
-                    arguments[n] = BeanAdapter.coerce(map, bodyType);
-                } else {
-                    for (var i = keyCount; i < n; i++) {
-                        var parameter = parameters[i];
-
-                        var name = coalesce(map(parameter.getAnnotation(Name.class), Name::value), parameter::getName);
-                        var type = parameter.getType();
-
-                        var values = coalesce(map(parameterMap.get(name), Arrays::asList), () -> emptyListOf(String.class));
-
-                        Object argument;
-                        if (type.isArray()) {
-                            argument = BeanAdapter.coerce(values, type);
-                        } else if (Collection.class.isAssignableFrom(type)) {
-                            argument = BeanAdapter.coerceGeneric(values, parameter.getParameterizedType());
-                        } else {
-                            var value = firstOf(values);
-
-                            if (parameter.getAnnotation(Required.class) != null && value == null) {
-                                throw new IllegalArgumentException(String.format("Parameter \"%s\" is required.", parameter.getName()));
-                            }
-
-                            argument = BeanAdapter.coerce(value, type);
-                        }
-
-                        arguments[i] = argument;
-                    }
-
-                    if (n < parameters.length) {
-                        var type = parameters[n].getParameterizedType();
-
-                        if (type != Void.class) {
-                            try {
-                                arguments[n] = decodeBody(request, type);
-                            } catch (IOException exception) {
-                                throw new UnsupportedOperationException(exception);
-                            }
-                        }
-                    }
-                }
-            } catch (Exception exception) {
-                response.setStatus(HttpServletResponse.SC_FORBIDDEN);
-
-                reportError(response, exception);
-
-                return;
+                result = handler.invoke(this, arguments);
+            } finally {
+                WebService.request.remove();
+                WebService.response.remove();
             }
-
-            WebService.request.set(request);
-            WebService.response.set(response);
-
-            Object result;
-            try {
-                try {
-                    result = handler.invoke(this, arguments);
-                } finally {
-                    WebService.request.remove();
-                    WebService.response.remove();
-                }
-            } catch (IllegalAccessException | InvocationTargetException exception) {
-                var cause = exception.getCause();
-
-                if (response.isCommitted()) {
-                    if (cause != null) {
-                        log(cause.getMessage(), cause);
-                    }
-
-                    return;
-                }
-
-                int status;
-                if (cause instanceof IllegalArgumentException || cause instanceof UnsupportedOperationException) {
-                    status = HttpServletResponse.SC_FORBIDDEN;
-                } else if (cause instanceof NoSuchElementException) {
-                    status = HttpServletResponse.SC_NOT_FOUND;
-                } else if (cause instanceof IllegalStateException) {
-                    status = HttpServletResponse.SC_CONFLICT;
-                } else {
-                    status = HttpServletResponse.SC_INTERNAL_SERVER_ERROR;
-                }
-
-                response.setStatus(status);
-
-                reportError(response, cause);
-
-                return;
-            }
+        } catch (IllegalAccessException | InvocationTargetException exception) {
+            var cause = exception.getCause();
 
             if (response.isCommitted()) {
+                if (cause != null) {
+                    log(cause.getMessage(), cause);
+                }
+
                 return;
             }
 
-            if (result != null) {
-                if (handler.getAnnotation(Accepts.class) != null) {
-                    response.setStatus(HttpServletResponse.SC_ACCEPTED);
-                } else if (handler.getAnnotation(Creates.class) != null) {
-                    response.setStatus(HttpServletResponse.SC_CREATED);
-                } else {
-                    response.setStatus(HttpServletResponse.SC_OK);
-                }
-
-                try {
-                    encodeResult(request, response, result);
-                } catch (Exception exception) {
-                    log(exception.getMessage(), exception);
-                }
+            int status;
+            if (cause instanceof IllegalArgumentException || cause instanceof UnsupportedOperationException) {
+                status = HttpServletResponse.SC_FORBIDDEN;
+            } else if (cause instanceof NoSuchElementException) {
+                status = HttpServletResponse.SC_NOT_FOUND;
+            } else if (cause instanceof IllegalStateException) {
+                status = HttpServletResponse.SC_CONFLICT;
             } else {
-                var returnType = handler.getReturnType();
-
-                if (returnType == Void.TYPE) {
-                    response.setStatus(HttpServletResponse.SC_NO_CONTENT);
-                } else {
-                    response.setStatus(HttpServletResponse.SC_NOT_FOUND);
-                }
+                status = HttpServletResponse.SC_INTERNAL_SERVER_ERROR;
             }
-        } finally {
-            for (var paths : parts.values()) {
-                for (var path : paths) {
-                    Files.deleteIfExists(path);
-                }
+
+            response.setStatus(status);
+
+            reportError(response, cause);
+
+            return;
+        }
+
+        if (response.isCommitted()) {
+            return;
+        }
+
+        if (result != null) {
+            if (handler.getAnnotation(Accepts.class) != null) {
+                response.setStatus(HttpServletResponse.SC_ACCEPTED);
+            } else if (handler.getAnnotation(Creates.class) != null) {
+                response.setStatus(HttpServletResponse.SC_CREATED);
+            } else {
+                response.setStatus(HttpServletResponse.SC_OK);
+            }
+
+            try {
+                encodeResult(request, response, result);
+            } catch (Exception exception) {
+                log(exception.getMessage(), exception);
+            }
+        } else {
+            var returnType = handler.getReturnType();
+
+            if (returnType == Void.TYPE) {
+                response.setStatus(HttpServletResponse.SC_NO_CONTENT);
+            } else {
+                response.setStatus(HttpServletResponse.SC_NOT_FOUND);
             }
         }
     }
