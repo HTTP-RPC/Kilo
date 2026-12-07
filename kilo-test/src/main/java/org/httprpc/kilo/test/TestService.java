@@ -252,6 +252,7 @@ public class TestService extends AbstractDatabaseService {
 
     @RequestMethod("POST")
     @ResourcePath("form-data")
+    @FormData
     public Map<String, Object> testPostFormData(Map<String, List<Object>> body) {
         var string = firstOf(body.get("string"));
 

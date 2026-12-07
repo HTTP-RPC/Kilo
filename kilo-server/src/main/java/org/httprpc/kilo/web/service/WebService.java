@@ -771,6 +771,18 @@ public abstract class WebService extends HttpServlet {
     public @interface Creates {
     }
 
+    /**
+     * Indicates that a service method expects form data.
+     */
+    @Retention(RetentionPolicy.RUNTIME)
+    @Target(ElementType.METHOD)
+    public @interface FormData {
+        /**
+         * Indicates that the method expects multi-part form data.
+         */
+        boolean multipart() default true;
+    }
+
     private enum Verb {
         GET,
         POST,
@@ -830,9 +842,6 @@ public abstract class WebService extends HttpServlet {
     public static final String TEXT_PLAIN = "text/plain";
 
     private static final String KEY_PLACEHOLDER = "?";
-
-    private static final String APPLICATION_X_WWW_FORM_URLENCODED = "application/x-www-form-urlencoded";
-    private static final String MULTIPART_FORM_DATA = "multipart/form-data";
 
     private static final ThreadLocal<Connection> connection = new ThreadLocal<>();
 
@@ -1057,19 +1066,17 @@ public abstract class WebService extends HttpServlet {
 
         var keyCount = keys.size();
 
-        var contentType = map(request.getContentType(), value -> value.split(";")[0].trim().toLowerCase());
+        var handler = firstOf(filter(handlerList, method -> {
+            var parameters = method.getParameters();
 
-        var formData = contentType != null && (contentType.equals(APPLICATION_X_WWW_FORM_URLENCODED) || contentType.equals(MULTIPART_FORM_DATA));
-
-        var handler = firstOf(filter(handlerList, where(Method::getParameters, parameters -> {
             var n = parameters.length;
 
             if (verb.hasBody()) {
                 n--;
             }
 
-            if (formData) {
-                return parameters[n].getType() == Map.class;
+            if (method.getAnnotation(FormData.class) != null) {
+                return true;
             } else {
                 var parameterNames = setOf(limit(mapAll(skip(iterableOf(parameters), keyCount),
                     parameter -> coalesce(map(parameter.getAnnotation(Name.class), Name::value), parameter::getName)),
@@ -1078,7 +1085,7 @@ public abstract class WebService extends HttpServlet {
 
                 return parameterNames.containsAll(request.getParameterMap().keySet());
             }
-        })));
+        }));
 
         if (handler == null) {
             response.setStatus(HttpServletResponse.SC_METHOD_NOT_ALLOWED);
@@ -1102,7 +1109,9 @@ public abstract class WebService extends HttpServlet {
 
             var parameterMap = request.getParameterMap();
 
-            if (formData) {
+            var formData = handler.getAnnotation(FormData.class);
+
+            if (formData != null) {
                 var body = mapOf(mapAll(parameterMap.entrySet(), entry -> {
                     var name = entry.getKey();
                     var values = listOf(iterableOf((Object[])entry.getValue()));
@@ -1110,7 +1119,7 @@ public abstract class WebService extends HttpServlet {
                     return entry(name, values);
                 }));
 
-                if (contentType.equals(MULTIPART_FORM_DATA)) {
+                if (formData.multipart()) {
                     for (var part : filter(request.getParts(), whereNotNull(Part::getSubmittedFileName))) {
                         body.computeIfAbsent(part.getName(), key -> new ArrayList<>()).add(part);
                     }
@@ -1399,9 +1408,9 @@ public abstract class WebService extends HttpServlet {
             }
 
             for (var entry : resource.handlerLists.entrySet()) {
-                for (var handler : entry.getValue()) {
-                    var verb = entry.getKey();
+                var verb = entry.getKey();
 
+                for (var handler : entry.getValue()) {
                     var operation = new OperationDescriptor(verb.toString(), handler);
 
                     operation.produces = describeGenericType(handler.getGenericReturnType());
