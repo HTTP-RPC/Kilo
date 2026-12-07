@@ -633,8 +633,8 @@ public class TemplateEncoderTest {
         Document document;
         try {
             document = documentBuilder.parse(new InputSource(new StringReader("<def>123</def>")));
-        } catch (SAXException | IOException exception) {
-            throw new RuntimeException(exception);
+        } catch (SAXException exception) {
+            throw new IOException(exception);
         }
 
         var templateEncoder = new TemplateEncoder(getClass(), "embedded-xml.txt");

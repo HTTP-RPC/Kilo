@@ -15,9 +15,7 @@
 package org.httprpc.kilo.sql;
 
 import org.httprpc.kilo.beans.BeanAdapter;
-import org.httprpc.kilo.xml.ElementAdapter;
 import org.junit.jupiter.api.Test;
-import org.w3c.dom.Document;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
@@ -35,8 +33,6 @@ import static org.httprpc.kilo.util.Optionals.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class ResultSetAdapterTest {
-    private static final String INTEGRITY_CONSTRAINT_VIOLATION_CODE = "23000";
-
     @Test
     public void testTemporalAccessors() throws SQLException {
         var localDate = LocalDate.now();
@@ -154,65 +150,6 @@ public class ResultSetAdapterTest {
                 entry("id", id)
             ))) {
             return map(firstOf(results), BeanAdapter.toType(JSONTest.class));
-        }
-    }
-
-    @Test
-    public void testXML() throws Exception {
-        var documentBuilder = ElementAdapter.newDocumentBuilder();
-
-        Document document1;
-        try (var inputStream = getClass().getResourceAsStream("test1.xml")) {
-            document1 = documentBuilder.parse(inputStream);
-        }
-
-        var id = insertXMLTest(document1);
-
-        assertTrue(document1.isEqualNode(selectXMLTest(id).document()));
-
-        Document document2;
-        try (var inputStream = getClass().getResourceAsStream("test2.xml")) {
-            document2 = documentBuilder.parse(inputStream);
-        }
-
-        updateXMLTest(id, document2);
-
-        assertTrue(document2.isEqualNode(selectXMLTest(id).document()));
-    }
-
-    @Test
-    public void testXMLNull() {
-        var exception = assertThrows(SQLException.class, () -> insertXMLTest(null));
-
-        assertEquals(INTEGRITY_CONSTRAINT_VIOLATION_CODE, exception.getSQLState());
-    }
-
-    private int insertXMLTest(Document document) throws SQLException {
-        var queryBuilder = QueryBuilder.insert(XMLTest.class);
-
-        try (var statement = queryBuilder.prepare(getConnection())) {
-            queryBuilder.executeUpdate(statement, new BeanAdapter(new XMLTest(null, document)));
-        }
-
-        return queryBuilder.getGeneratedKey(0, Integer.class);
-    }
-
-    private void updateXMLTest(int id, Document document) throws SQLException {
-        var queryBuilder = QueryBuilder.update(XMLTest.class);
-
-        try (var statement = queryBuilder.prepare(getConnection())) {
-            queryBuilder.executeUpdate(statement, new BeanAdapter(new XMLTest(id, document)));
-        }
-    }
-
-    private XMLTest selectXMLTest(int id) throws SQLException {
-        var queryBuilder = QueryBuilder.select(XMLTest.class).filterByPrimaryKey("id");
-
-        try (var statement = queryBuilder.prepare(getConnection());
-            var results = queryBuilder.executeQuery(statement, mapOf(
-                entry("id", id)
-            ))) {
-            return map(firstOf(results), BeanAdapter.toType(XMLTest.class));
         }
     }
 

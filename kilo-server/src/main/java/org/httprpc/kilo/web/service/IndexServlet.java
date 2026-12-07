@@ -18,6 +18,7 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import org.httprpc.kilo.beans.BeanAdapter;
 import org.httprpc.kilo.io.JSONEncoder;
 import org.httprpc.kilo.io.TemplateEncoder;
 
@@ -80,7 +81,7 @@ public class IndexServlet extends HttpServlet {
             templateEncoder.write(mapOf(
                 entry("language", locale.getLanguage()),
                 entry("contextPath", getServletContext().getContextPath()),
-                entry("services", serviceDescriptors.values())
+                entry("services", BeanAdapter.adapt(serviceDescriptors.values()))
             ), response.getOutputStream());
         } else {
             var serviceDescriptor = serviceDescriptors.get(servletPath.substring(0, servletPath.lastIndexOf(".")));
@@ -103,7 +104,7 @@ public class IndexServlet extends HttpServlet {
                 templateEncoder.write(mapOf(
                     entry("language", locale.getLanguage()),
                     entry("contextPath", getServletContext().getContextPath()),
-                    entry("service", serviceDescriptor)
+                    entry("service", BeanAdapter.adapt(serviceDescriptor))
                 ), response.getOutputStream());
             } else if (servletPath.endsWith(".json")) {
                 response.setContentType(WebService.APPLICATION_JSON);

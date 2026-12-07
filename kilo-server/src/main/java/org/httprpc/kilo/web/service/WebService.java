@@ -1481,7 +1481,7 @@ public abstract class WebService extends HttpServlet {
                 || Iterable.class.isAssignableFrom(type)
                 || Map.class.isAssignableFrom(type)
                 || type.isArray()) {
-                throw new IllegalStateException(String.format("Unsupported type (%s).", type.getName()));
+                throw new IllegalStateException("Unsupported type.");
             }
 
             return describeStructure(type);

@@ -16,7 +16,6 @@ package org.httprpc.kilo.beans;
 
 import org.httprpc.kilo.Name;
 import org.httprpc.kilo.Required;
-import org.w3c.dom.Document;
 
 import java.io.IOException;
 import java.lang.classfile.ClassFile;
@@ -517,8 +516,6 @@ public class BeanAdapter extends AbstractMap<String, Object> {
      * <li>{@link Duration}</li>
      * <li>{@link Period}</li>
      * <li>{@link UUID}</li>
-     * <li>{@link Document}</li>
-     * <li>array</li>
      * </ul>
      * <p>
      * If the value is an {@link Enum} constant, it is converted to a
@@ -555,9 +552,7 @@ public class BeanAdapter extends AbstractMap<String, Object> {
             || value instanceof LocalDateTime
             || value instanceof Duration
             || value instanceof Period
-            || value instanceof UUID
-            || value instanceof Document
-            || value.getClass().isArray()) {
+            || value instanceof UUID) {
             return value;
         } else if (value instanceof Enum<?> constant) {
             try {
@@ -572,6 +567,10 @@ public class BeanAdapter extends AbstractMap<String, Object> {
         } else if (value instanceof Map<?, ?> map) {
             return new MapAdapter(map);
         } else {
+            if (value.getClass().isArray()) {
+                throw new IllegalArgumentException("Invalid value.");
+            }
+
             return new BeanAdapter(value);
         }
     }
@@ -839,8 +838,6 @@ public class BeanAdapter extends AbstractMap<String, Object> {
             return Period.parse(value.toString());
         } else if (type == UUID.class) {
             return UUID.fromString(value.toString());
-        } else if (type == Document.class) {
-            throw new UnsupportedOperationException();
         } else if (type.isEnum()) {
             return toEnum(value.toString(), type);
         } else {
@@ -849,7 +846,7 @@ public class BeanAdapter extends AbstractMap<String, Object> {
                 || Iterable.class.isAssignableFrom(type)
                 || Map.class.isAssignableFrom(type)
                 || type.isArray()) {
-                throw new IllegalArgumentException(String.format("Invalid type (%s).", type.getName()));
+                throw new IllegalArgumentException("Invalid type.");
             }
 
             if (value instanceof Map<?, ?> map) {

@@ -333,12 +333,11 @@ public class TemplateEncoder extends Encoder<Object> {
 
             var bufferedWriter = new BufferedWriter(writer);
 
-            Object dictionary;
-            if (value instanceof Document document) {
-                dictionary = new ElementAdapter(document.getDocumentElement());
-            } else {
-                dictionary = BeanAdapter.adapt(value);
-            }
+            var dictionary = switch (value) {
+                case Map<?, ?> map -> map;
+                case Document document -> new ElementAdapter(document.getDocumentElement());
+                case null, default -> BeanAdapter.adapt(value);
+            };
 
             try {
                 encode(dictionary, bufferedWriter, reader);
@@ -479,7 +478,7 @@ public class TemplateEncoder extends Encoder<Object> {
                                 try {
                                     transformer.transform(new DOMSource(document), new StreamResult(writer));
                                 } catch (TransformerException exception) {
-                                    throw new RuntimeException(exception);
+                                    throw new IOException(exception);
                                 }
                             } else {
                                 if (markup) {

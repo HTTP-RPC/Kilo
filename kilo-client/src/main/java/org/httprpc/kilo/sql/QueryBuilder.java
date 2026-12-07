@@ -17,18 +17,10 @@ package org.httprpc.kilo.sql;
 import org.httprpc.kilo.beans.BeanAdapter;
 import org.httprpc.kilo.io.JSONDecoder;
 import org.httprpc.kilo.io.JSONEncoder;
-import org.httprpc.kilo.xml.ElementAdapter;
-import org.w3c.dom.Document;
-import org.xml.sax.InputSource;
-import org.xml.sax.SAXException;
 
-import javax.xml.transform.TransformerException;
-import javax.xml.transform.dom.DOMSource;
-import javax.xml.transform.stream.StreamResult;
 import java.io.IOException;
 import java.io.StringReader;
 import java.io.StringWriter;
-import java.lang.reflect.Method;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
@@ -93,30 +85,6 @@ public class QueryBuilder {
         return writer.toString();
     };
 
-    private static final Function<Object, Object> fromXML = value -> {
-        var documentBuilder = ElementAdapter.newDocumentBuilder();
-
-        try {
-            return documentBuilder.parse(new InputSource(new StringReader((String)value)));
-        } catch (SAXException | IOException exception) {
-            throw new RuntimeException(exception);
-        }
-    };
-
-    private static final Function<Object, Object> toXML = value -> {
-        var transformer = ElementAdapter.newTransformer();
-
-        var writer = new StringWriter();
-
-        try {
-            transformer.transform(new DOMSource((Document)value), new StreamResult(writer));
-        } catch (TransformerException exception) {
-            throw new RuntimeException(exception);
-        }
-
-        return writer.toString();
-    };
-
     /**
      * Constructs a new query builder.
      */
@@ -168,8 +136,7 @@ public class QueryBuilder {
      * Creates a "select" query.
      * <p>
      * Properties annotated with {@link JSON} will be automatically
-     * deserialized from a JSON string. Properties of type {@link Document}
-     * will be automatically deserialized from an XML string.
+     * deserialized from a JSON string.
      *
      * @param types
      * The types representing the tables to select from.
@@ -228,10 +195,8 @@ public class QueryBuilder {
                     sqlBuilder.append(propertyName);
                 }
 
-                var transform = getReadTransform(accessor);
-
-                if (transform != null) {
-                    transforms.put(propertyName, transform);
+                if (accessor.getAnnotation(JSON.class) != null) {
+                    transforms.put(propertyName, fromJSON);
                 }
 
                 i++;
@@ -302,18 +267,6 @@ public class QueryBuilder {
             }
         } else {
             return type.getSuperclass();
-        }
-    }
-
-    private static Function<Object, Object> getReadTransform(Method accessor) {
-        var returnType = accessor.getReturnType();
-
-        if (accessor.getAnnotation(JSON.class) != null) {
-            return fromJSON;
-        } else if (returnType == Document.class) {
-            return fromXML;
-        } else {
-            return null;
         }
     }
 
@@ -438,8 +391,6 @@ public class QueryBuilder {
      * @param type
      * The type representing the table to insert into. Properties annotated
      * with {@link JSON} will be automatically serialized to a JSON string.
-     * Properties of type {@link Document} will be automatically serialized to
-     * an XML string.
      *
      * @return
      * A new {@link QueryBuilder} instance.
@@ -480,10 +431,8 @@ public class QueryBuilder {
 
             parameters.add(propertyName);
 
-            var transform = getWriteTransform(accessor);
-
-            if (transform != null) {
-                transforms.put(propertyName, transform);
+            if (accessor.getAnnotation(JSON.class) != null) {
+                transforms.put(propertyName, toJSON);
             }
         }
 
@@ -658,8 +607,6 @@ public class QueryBuilder {
      * @param type
      * The type representing the table to update. Properties annotated with
      * {@link JSON} will be automatically serialized to a JSON string.
-     * Properties of type {@link Document} will be automatically serialized to
-     * an XML string.
      *
      * @return
      * A new {@link QueryBuilder} instance.
@@ -703,10 +650,8 @@ public class QueryBuilder {
 
             parameters.add(propertyName);
 
-            var transform = getWriteTransform(accessor);
-
-            if (transform != null) {
-                transforms.put(propertyName, transform);
+            if (accessor.getAnnotation(JSON.class) != null) {
+                transforms.put(propertyName, toJSON);
             }
 
             i++;
@@ -751,16 +696,6 @@ public class QueryBuilder {
         parameters.add(key);
 
         return new QueryBuilder(sqlBuilder, parameters, new HashMap<>(), type);
-    }
-
-    private static Function<Object, Object> getWriteTransform(Method accessor) {
-        if (accessor.getAnnotation(JSON.class) != null) {
-            return toJSON;
-        } else if (accessor.getReturnType() == Document.class) {
-            return toXML;
-        } else {
-            return null;
-        }
     }
 
     /**
