@@ -14,9 +14,9 @@
 
 package org.httprpc.kilo.test;
 
+import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.MultipartConfig;
 import jakarta.servlet.annotation.WebServlet;
-import jakarta.servlet.http.Part;
 import org.httprpc.kilo.Name;
 import org.httprpc.kilo.Required;
 import org.httprpc.kilo.beans.BeanAdapter;
@@ -45,8 +45,6 @@ import java.util.Set;
 import java.util.UUID;
 
 import static org.httprpc.kilo.util.Collections.*;
-import static org.httprpc.kilo.util.Iterables.*;
-import static org.httprpc.kilo.util.Optionals.*;
 
 @WebServlet(urlPatterns = "/test/*", loadOnStartup = 0)
 @MultipartConfig
@@ -252,31 +250,24 @@ public class TestService extends AbstractDatabaseService {
 
     @RequestMethod("POST")
     @ResourcePath("form-data")
-    @FormData
-    public Map<String, Object> testPostFormData(Map<String, List<Object>> body) {
-        var string = firstOf(body.get("string"));
-
-        var strings = body.get("strings");
-
-        var number = map((String)firstOf(body.get("number")), Integer::valueOf);
-        var date = map((String)firstOf(body.get("date")), Instant::parse);
-
-        var fileSize = coalesce(map((Part)firstOf(coalesce(body.get("file"), () -> emptyListOf(Part.class))), Part::getSize), () -> 0L);
-
-        var totalFileSize = fileSize;
-
-        for (var file : coalesce(body.get("files"), () -> emptyListOf(Part.class))) {
-            totalFileSize += ((Part)file).getSize();
-        }
-
-        return mapOf(
+    public Map<String, Object> testPostFormData(String string, List<String> strings,
+        Integer number,
+        Instant date,
+        Void body) throws IOException {
+        var result = mapOf(
             entry("string", string),
             entry("strings", strings),
             entry("number", number),
-            entry("date", date),
-            entry("fileSize", fileSize),
-            entry("totalFileSize", totalFileSize)
+            entry("date", date)
         );
+
+        try {
+            result.put("fileSize", getRequest().getPart("file").getSize());
+        } catch (ServletException exception) {
+            // No-op
+        }
+
+        return result;
     }
 
     @RequestMethod("POST")

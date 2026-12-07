@@ -904,32 +904,33 @@
               "valueType": null
             }
           },
-          "parameterCount": 1,
+          "parameterCount": 5,
           "pathParameters": [
           ],
           "queryParameters": [
-          ],
-          "bodyParameter": {
-            "name": "body",
-            "identifier": "body",
-            "description": null,
-            "required": true,
-            "type": {
-              "name": "Map",
-              "intrinsic": true,
-              "elementType": null,
-              "keyType": {
+            {
+              "name": "string",
+              "identifier": "string",
+              "description": null,
+              "required": false,
+              "type": {
                 "name": "String",
                 "intrinsic": true,
                 "elementType": null,
                 "keyType": null,
                 "valueType": null
-              },
-              "valueType": {
+              }
+            },
+            {
+              "name": "strings",
+              "identifier": "strings",
+              "description": null,
+              "required": false,
+              "type": {
                 "name": "List",
                 "intrinsic": true,
                 "elementType": {
-                  "name": "Object",
+                  "name": "String",
                   "intrinsic": true,
                   "elementType": null,
                   "keyType": null,
@@ -938,6 +939,45 @@
                 "keyType": null,
                 "valueType": null
               }
+            },
+            {
+              "name": "number",
+              "identifier": "number",
+              "description": null,
+              "required": false,
+              "type": {
+                "name": "Integer",
+                "intrinsic": true,
+                "elementType": null,
+                "keyType": null,
+                "valueType": null
+              }
+            },
+            {
+              "name": "date",
+              "identifier": "date",
+              "description": null,
+              "required": false,
+              "type": {
+                "name": "Instant",
+                "intrinsic": true,
+                "elementType": null,
+                "keyType": null,
+                "valueType": null
+              }
+            }
+          ],
+          "bodyParameter": {
+            "name": "body",
+            "identifier": "body",
+            "description": null,
+            "required": false,
+            "type": {
+              "name": "Void",
+              "intrinsic": true,
+              "elementType": null,
+              "keyType": null,
+              "valueType": null
             }
           }
         }

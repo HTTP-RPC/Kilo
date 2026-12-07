@@ -142,17 +142,17 @@ public class WebServiceProxy {
                 for (var entry : map.entrySet()) {
                     var key = entry.getKey().toString();
 
-                    var argument = entry.getValue();
+                    var value = entry.getValue();
 
-                    for (var value : coalesce(cast(argument, Collection.class), () -> listOf(argument))) {
-                        if (value == null) {
+                    for (var argument : coalesce(cast(value, Collection.class), () -> listOf(value))) {
+                        if (argument == null) {
                             continue;
                         }
 
                         writer.append(String.format("--%s\r\n", multipartBoundary));
                         writer.append(String.format("Content-Disposition: form-data; name=\"%s\"", key));
 
-                        if (value instanceof Path path) {
+                        if (argument instanceof Path path) {
                             var filename = path.getName(path.getNameCount() - 1);
 
                             writer.append(String.format("; filename=\"%s\"\r\n", filename));
@@ -168,7 +168,7 @@ public class WebServiceProxy {
                             }
                         } else {
                             writer.append("\r\n\r\n");
-                            writer.append(value.toString());
+                            writer.append(argument.toString());
                         }
 
                         writer.append("\r\n");
@@ -340,15 +340,15 @@ public class WebServiceProxy {
                 for (var i = keyCount; i < n; i++) {
                     var parameter = parameters[i];
 
-                    var value = argumentList.get(i);
+                    var name = coalesce(map(parameter.getAnnotation(Name.class), Name::value), parameter::getName);
 
-                    if (parameter.getAnnotation(Required.class) != null && value == null) {
+                    var argument = argumentList.get(i);
+
+                    if (parameter.getAnnotation(Required.class) != null && argument == null) {
                         throw new IllegalArgumentException(String.format("Parameter \"%s\" is required.", parameter.getName()));
                     }
 
-                    var name = coalesce(map(parameter.getAnnotation(Name.class), Name::value), parameter::getName);
-
-                    argumentMap.put(name, value);
+                    argumentMap.put(name, argument);
                 }
 
                 webServiceProxy.setArguments(argumentMap);
@@ -818,10 +818,10 @@ public class WebServiceProxy {
         for (var entry : arguments.entrySet()) {
             var key = entry.getKey().toString();
 
-            var argument = entry.getValue();
+            var value = entry.getValue();
 
-            for (var value : coalesce(cast(argument, Collection.class), () -> listOf(argument))) {
-                if (value == null) {
+            for (var argument : coalesce(cast(value, Collection.class), () -> listOf(value))) {
+                if (argument == null) {
                     continue;
                 }
 
@@ -831,7 +831,7 @@ public class WebServiceProxy {
 
                 queryBuilder.append(URLEncoder.encode(key, StandardCharsets.UTF_8));
                 queryBuilder.append("=");
-                queryBuilder.append(URLEncoder.encode(value.toString(), StandardCharsets.UTF_8));
+                queryBuilder.append(URLEncoder.encode(argument.toString(), StandardCharsets.UTF_8));
 
                 i++;
             }

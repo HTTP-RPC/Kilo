@@ -19,7 +19,6 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import jakarta.servlet.http.Part;
 import org.httprpc.kilo.Name;
 import org.httprpc.kilo.Required;
 import org.httprpc.kilo.beans.BeanAdapter;
@@ -771,18 +770,6 @@ public abstract class WebService extends HttpServlet {
     public @interface Creates {
     }
 
-    /**
-     * Indicates that a service method expects form data.
-     */
-    @Retention(RetentionPolicy.RUNTIME)
-    @Target(ElementType.METHOD)
-    public @interface FormData {
-        /**
-         * Indicates that the method expects multi-part form data.
-         */
-        boolean multipart() default true;
-    }
-
     private enum Verb {
         GET,
         POST,
@@ -1075,16 +1062,12 @@ public abstract class WebService extends HttpServlet {
                 n--;
             }
 
-            if (method.getAnnotation(FormData.class) != null) {
-                return true;
-            } else {
-                var parameterNames = setOf(limit(mapAll(skip(iterableOf(parameters), keyCount),
-                    parameter -> coalesce(map(parameter.getAnnotation(Name.class), Name::value), parameter::getName)),
-                    n - keyCount
-                ));
+            var parameterNames = setOf(limit(mapAll(skip(iterableOf(parameters), keyCount),
+                parameter -> coalesce(map(parameter.getAnnotation(Name.class), Name::value), parameter::getName)),
+                n - keyCount
+            ));
 
-                return parameterNames.containsAll(request.getParameterMap().keySet());
-            }
+            return parameterNames.containsAll(request.getParameterMap().keySet());
         }));
 
         if (handler == null) {
@@ -1102,64 +1085,43 @@ public abstract class WebService extends HttpServlet {
             n--;
         }
 
+        var parameterMap = request.getParameterMap();
+
         try {
             for (var i = 0; i < keyCount; i++) {
                 arguments[i] = BeanAdapter.coerce(keys.get(i), parameters[i].getType());
             }
 
-            var parameterMap = request.getParameterMap();
+            for (var i = keyCount; i < n; i++) {
+                var parameter = parameters[i];
 
-            var formData = handler.getAnnotation(FormData.class);
+                var name = coalesce(map(parameter.getAnnotation(Name.class), Name::value), parameter::getName);
+                var type = parameter.getType();
 
-            if (formData != null) {
-                var body = mapOf(mapAll(parameterMap.entrySet(), entry -> {
-                    var name = entry.getKey();
-                    var values = listOf(iterableOf((Object[])entry.getValue()));
+                var values = coalesce(map(parameterMap.get(name), Arrays::asList), () -> emptyListOf(String.class));
 
-                    return entry(name, values);
-                }));
+                Object argument;
+                if (Collection.class.isAssignableFrom(type)) {
+                    argument = BeanAdapter.coerceGeneric(values, parameter.getParameterizedType());
+                } else {
+                    argument = BeanAdapter.coerce(firstOf(values), type);
 
-                if (formData.multipart()) {
-                    for (var part : filter(request.getParts(), whereNotNull(Part::getSubmittedFileName))) {
-                        body.computeIfAbsent(part.getName(), key -> new ArrayList<>()).add(part);
+                    if (parameter.getAnnotation(Required.class) != null && argument == null) {
+                        throw new IllegalArgumentException(String.format("Parameter \"%s\" is required.", parameter.getName()));
                     }
                 }
 
-                arguments[n] = body;
-            } else {
-                for (var i = keyCount; i < n; i++) {
-                    var parameter = parameters[i];
+                arguments[i] = argument;
+            }
 
-                    var name = coalesce(map(parameter.getAnnotation(Name.class), Name::value), parameter::getName);
-                    var type = parameter.getType();
+            if (n < parameters.length) {
+                var type = parameters[n].getParameterizedType();
 
-                    var values = coalesce(map(parameterMap.get(name), Arrays::asList), () -> emptyListOf(String.class));
-
-                    Object argument;
-                    if (Collection.class.isAssignableFrom(type)) {
-                        argument = BeanAdapter.coerceGeneric(values, parameter.getParameterizedType());
-                    } else {
-                        var value = firstOf(values);
-
-                        if (parameter.getAnnotation(Required.class) != null && value == null) {
-                            throw new IllegalArgumentException(String.format("Parameter \"%s\" is required.", parameter.getName()));
-                        }
-
-                        argument = BeanAdapter.coerce(value, type);
-                    }
-
-                    arguments[i] = argument;
-                }
-
-                if (n < parameters.length) {
-                    var type = parameters[n].getParameterizedType();
-
-                    if (type != Void.class) {
-                        try {
-                            arguments[n] = decodeBody(request, type);
-                        } catch (IOException exception) {
-                            throw new UnsupportedOperationException(exception);
-                        }
+                if (type != Void.class) {
+                    try {
+                        arguments[n] = decodeBody(request, type);
+                    } catch (IOException exception) {
+                        throw new UnsupportedOperationException(exception);
                     }
                 }
             }

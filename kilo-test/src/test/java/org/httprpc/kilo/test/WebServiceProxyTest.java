@@ -359,17 +359,13 @@ public class WebServiceProxyTest {
         );
 
         if (multipart) {
-            var textPath = Paths.get(getClass().getResource("test.txt").toURI());
-            var imagePath = Paths.get(getClass().getResource("test.jpg").toURI());
-
-            body.put("file", textPath);
-            body.put("files", listOf(textPath, imagePath));
+            body.put("file", Paths.get(getClass().getResource("test.jpg").toURI()));
         }
 
         var webServiceProxy = new WebServiceProxy("POST", baseURI.resolve("test/form-data"));
 
         webServiceProxy.setBody(body);
-        webServiceProxy.setRequestHandler(new WebServiceProxy.FormDataRequestHandler(true));
+        webServiceProxy.setRequestHandler(new WebServiceProxy.FormDataRequestHandler(multipart));
 
         var result = (Map<?, ?>)webServiceProxy.invoke();
 
@@ -379,11 +375,7 @@ public class WebServiceProxyTest {
         assertEquals(now.toEpochMilli(), result.get("date"));
 
         if (multipart) {
-            assertEquals(26, result.get("fileSize"));
-            assertEquals(10444, result.get("totalFileSize"));
-        } else {
-            assertEquals(0, result.get("fileSize"));
-            assertEquals(0, result.get("totalFileSize"));
+            assertEquals(10392, result.get("fileSize"));
         }
     }
 

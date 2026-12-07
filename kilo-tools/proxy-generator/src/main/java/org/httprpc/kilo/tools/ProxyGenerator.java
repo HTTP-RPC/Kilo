@@ -321,6 +321,10 @@ public class ProxyGenerator {
                     method.annotate(ResourcePath.class).param(endpointPath);
                 }
 
+                if (operation.isDeprecated()) {
+                    method.annotate(Deprecated.class);
+                }
+
                 for (var parameter : operation.getPathParameters()) {
                     addParameter(method, parameter, codeModel);
                 }
@@ -392,6 +396,10 @@ public class ProxyGenerator {
 
             if (!name.equals(identifier)) {
                 enumConstant.annotate(Name.class).param(name);
+            }
+
+            if (constant.isDeprecated()) {
+                enumConstant.annotate(Deprecated.class);
             }
         }
 
@@ -469,6 +477,10 @@ public class ProxyGenerator {
             if (property.isRequired()) {
                 accessorMethod.annotate(Required.class);
             }
+
+            if (property.isDeprecated()) {
+                accessorMethod.annotate(Deprecated.class);
+            }
         }
 
         build(packageName, typeName, codeModel);
@@ -522,6 +534,10 @@ public class ProxyGenerator {
 
             if (property.isRequired()) {
                 accessorMethod.annotate(Required.class);
+            }
+
+            if (property.isDeprecated()) {
+                accessorMethod.annotate(Deprecated.class);
             }
         }
 
