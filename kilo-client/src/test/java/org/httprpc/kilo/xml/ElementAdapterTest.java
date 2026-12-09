@@ -14,13 +14,11 @@
 
 package org.httprpc.kilo.xml;
 
-import org.httprpc.kilo.io.TemplateEncoder;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.w3c.dom.Document;
 
 import javax.xml.parsers.DocumentBuilder;
-import java.io.StringWriter;
 import java.util.List;
 import java.util.Map;
 
@@ -90,21 +88,5 @@ public class ElementAdapterTest {
         assertTrue(((List<Object>)elementAdapter.get("xyz*")).isEmpty());
 
         assertEquals(6, ((List<Object>)elementAdapter.get("*")).size());
-    }
-
-    @Test
-    public void testTemplate() throws Exception {
-        Document document;
-        try (var inputStream = getClass().getResourceAsStream("test.xml")) {
-            document = documentBuilder.parse(inputStream);
-        }
-
-        var templateEncoder = new TemplateEncoder(ElementAdapterTest.class, "test.txt");
-
-        var writer = new StringWriter();
-
-        templateEncoder.write(new ElementAdapter(document.getDocumentElement()), writer);
-
-        assertEquals("1 abc\n2 déf\n3 ghi\n", writer.toString());
     }
 }

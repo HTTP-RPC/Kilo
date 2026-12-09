@@ -275,26 +275,28 @@ public class Examples {
             document = documentBuilder.parse(inputStream);
         }
 
-        var account = new ElementAdapter(document.getDocumentElement());
+        var map = new ElementAdapter(document.getDocumentElement());
 
-        var id = account.get("@id");
+        System.out.println(map.get("@id")); // 101
 
-        System.out.println(id); // 101
+        var holder = (Map<String, Object>)map.get("holder");
 
-        var holder = (Map<String, Object>)account.get("holder");
+        System.out.println(holder.get("firstName")); // John
 
-        var firstName = holder.get("firstName");
-        var lastName = holder.get("lastName");
-
-        System.out.println(String.format("%s, %s", lastName, firstName)); // Smith, John
-
-        var transactions = (Map<String, Object>)account.get("transactions");
+        var transactions = (Map<String, Object>)map.get("transactions");
         var credits = (List<Map<String, Object>>)transactions.get("credit*");
 
         for (var credit : credits) {
             System.out.println(credit.get("amount"));
             System.out.println(credit.get("date"));
         }
+
+        System.out.println();
+
+        var account = BeanAdapter.coerce(map, Account.class);
+
+        System.out.println(account.getID()); // 101
+        System.out.println(account.getHolder().getFirstName()); // John
 
         System.out.println();
 

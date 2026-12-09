@@ -780,32 +780,27 @@ try (var inputStream = Examples.class.getResourceAsStream("account.xml")) {
     document = documentBuilder.parse(inputStream);
 }
 
-var account = new ElementAdapter(document.getDocumentElement());
+var map = new ElementAdapter(document.getDocumentElement());
 ```
 
 Attribute values can be obtained by prepending an "@" symbol to the attribute name:
 
 ```java
-var id = account.get("@id");
-
-System.out.println(id); // 101
+System.out.println(map.get("@id")); // 101
 ```
 
 Individual sub-elements can be accessed by name. The text content of an element can be obtained by calling `toString()` on the returned value; for example:
 
 ```java
-var holder = (Map<String, Object>)account.get("holder");
+var holder = (Map<String, Object>)map.get("holder");
 
-var firstName = holder.get("firstName");
-var lastName = holder.get("lastName");
-
-System.out.println(String.format("%s, %s", lastName, firstName)); // Smith, John
+System.out.println(holder.get("firstName")); // John
 ```
 
 Multiple sub-elements can be obtained by appending an asterisk to the element name:
 
 ```java
-var transactions = (Map<String, Object>)account.get("transactions");
+var transactions = (Map<String, Object>)map.get("transactions");
 var credits = (List<Map<String, Object>>)transactions.get("credit*");
 
 for (var credit : credits) {
@@ -814,7 +809,30 @@ for (var credit : credits) {
 }
 ```
 
-`TemplateEncoder` uses `ElementAdapter` internally to facilitate simple and efficient transformation of document content. For example:
+`BeanAdapter` can be used to provide strongly typed access to the underlying data:
+
+```java
+public interface Account {
+    interface Holder {
+        String getFirstName();
+        String getLastName();
+    }
+
+    @Name("@id")
+    Integer getID();
+
+    Holder getHolder();
+}
+```
+
+```java
+var account = BeanAdapter.coerce(map, Account.class);
+
+System.out.println(account.getID()); // 101
+System.out.println(account.getHolder().getFirstName()); // John
+```
+
+`TemplateEncoder` can be used to facilitate simple and efficient transformation of document content:
 
 ```java
 var templateEncoder = new TemplateEncoder(Examples.class, "account.html");
@@ -826,7 +844,7 @@ templateEncoder.write(document, System.out);
 <html>
 <body>
 <p>Account ID: {{@id}}</p>
-<p>Account Holder: {{lastName}}, {{firstName}}</p>
+<p>Account Holder: {{holder/lastName}}, {{holder/firstName}}</p>
 <p>Credits:</p>
 <ul>
     {{#transactions/credit*}}
