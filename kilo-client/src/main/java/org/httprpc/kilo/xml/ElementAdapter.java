@@ -32,8 +32,8 @@ import java.util.Set;
 /**
  * Provides read-only access to the contents of an XML DOM element via the
  * {@link Map} interface. Keys begining with "@" represent attributes. Keys
- * ending with "*" represent sub-elements. All other keys represent individual
- * elements.
+ * ending with "*" represent multiple sub-elements. All other keys represent
+ * individual sub-elements.
  */
 public class ElementAdapter extends AbstractMap<String, Object> {
     private static class NodeListAdapter extends AbstractList<ElementAdapter> {
