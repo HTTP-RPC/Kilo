@@ -407,6 +407,13 @@ public class BeanAdapterTest {
     }
 
     @Test
+    public void testObjectMethod() {
+        var bean = BeanAdapter.coerce(mapOf(), TestInterface.NestedInterface.class);
+
+        assertDoesNotThrow(bean::toString);
+    }
+
+    @Test
     public void testDefaultMethod() {
         var defaultMethod = BeanAdapter.coerce(mapOf(
             entry("x", 1)
@@ -417,36 +424,6 @@ public class BeanAdapterTest {
         var beanAdapter = new BeanAdapter(defaultMethod);
 
         assertEquals(2, beanAdapter.get("z"));
-    }
-
-    @Test
-    public void testObjectMethods() {
-        var map1 = new HashMap<String, Object>();
-
-        map1.put("flag", true);
-        map1.put("character", 'a');
-        map1.put("foo", 1);
-
-        var nestedBean1 = BeanAdapter.coerce(map1, TestInterface.NestedInterface.class);
-
-        assertEquals(0, nestedBean1.hashCode());
-
-        var map2 = new HashMap<String, Object>() {
-            @Override
-            public String toString() {
-                return "xyz";
-            }
-        };
-
-        map2.put("flag", 1);
-        map2.put("character", 0x61);
-        map2.put("foo", 2);
-
-        var nestedBean2 = BeanAdapter.coerce(map2, TestInterface.NestedInterface.class);
-
-        assertEquals(nestedBean1, nestedBean2);
-
-        assertEquals(map2.toString(), nestedBean2.toString());
     }
 
     @Test

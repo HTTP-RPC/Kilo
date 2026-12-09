@@ -46,7 +46,6 @@ import java.util.LinkedHashSet;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 import java.util.SequencedMap;
 import java.util.SequencedSet;
 import java.util.Set;
@@ -302,43 +301,6 @@ public class BeanAdapter extends AbstractMap<String, Object> {
                 }
             }
         }
-
-        @Override
-        public int hashCode() {
-            return 0;
-        }
-
-        @Override
-        public boolean equals(Object object) {
-            if (object instanceof Proxy
-                && Proxy.getInvocationHandler(object) instanceof TypedInvocationHandler typedInvocationHandler
-                && type == typedInvocationHandler.type) {
-                for (var entry : accessors.entrySet()) {
-                    var propertyName = entry.getKey();
-                    var accessor = entry.getValue();
-
-                    var key = getKey(accessor, propertyName);
-
-                    var type = accessor.getGenericReturnType();
-
-                    var value1 = coerceGeneric(map.get(key), type);
-                    var value2 = coerceGeneric(typedInvocationHandler.map.get(key), type);
-
-                    if (!Objects.equals(value1, value2)) {
-                        return false;
-                    }
-                }
-
-                return true;
-            } else {
-                return false;
-            }
-        }
-
-        @Override
-        public String toString() {
-            return map.toString();
-        }
     }
 
     private static class UndefinedValueException extends UnsupportedOperationException {
@@ -531,8 +493,8 @@ public class BeanAdapter extends AbstractMap<String, Object> {
      * If the value is a {@link Map}, it is wrapped in a {@link Map} that will
      * recursively adapt the map's values.
      * <p>
-     * If none of the previous conditions apply, the value is assumed to be a
-     * bean and is wrapped in a {@link BeanAdapter}.
+     * Otherwise, the value is assumed to be a bean or {@link Record} and is
+     * wrapped in a {@link BeanAdapter}.
      *
      * @param value
      * The value to adapt.
@@ -577,9 +539,9 @@ public class BeanAdapter extends AbstractMap<String, Object> {
 
     /**
      * Coerces a value to a given type. If the value is already an instance of
-     * the target type, it is returned as is. Otherwise, if the target type is
-     * one of the following, the return value is obtained via an appropriate
-     * conversion method:
+     * the target type, it is returned as is. If the target type is one of the
+     * following, the return value is obtained via an appropriate conversion
+     * method:
      * <p>
      * <ul>
      * <li>{@link Byte} or {@code byte}</li>
@@ -603,19 +565,11 @@ public class BeanAdapter extends AbstractMap<String, Object> {
      * If the target type is an {@link Enum}, the resulting value is the
      * constant whose name matches the value's string representation.
      * <p>
-     * If none of the previous conditions apply, the provided value is assumed
-     * to be a map. If the if the target type is a {@link Record}, the
-     * resulting value is instantiated via the type's canonical constructor
-     * using the entries in the map. Otherwise:
-     * <p>
-     * <ul>
-     * <li>If the type is an interface, the return value is a proxy that maps
-     * accessor and mutator methods to entries in the map. The proxy implements
-     * {@link Object#equals(Object)} and delegates {@link Object#toString()} to
-     * the map.</li>
-     * <li>If the type is a concrete class, an instance of the type is
-     * dynamically created and populated using the entries in the map.</li>
-     * </ul>
+     * Otherwise, the provided value is assumed to be a map, and the target
+     * type is assumed to be a bean or {@link Record} type. If the type is an
+     * interface, the return value is a proxy that maps accessor and mutator
+     * methods to entries in the map. Otherwise, the type is dynamically
+     * instantiated and populated using the entries in the map.
      * <p>
      * For reference types, {@code null} values are returned as is. For
      * numeric, boolean, or character primitives, they are converted to 0,
