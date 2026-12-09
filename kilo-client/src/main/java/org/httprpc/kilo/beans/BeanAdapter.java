@@ -562,8 +562,8 @@ public class BeanAdapter extends AbstractMap<String, Object> {
      * <li>{@link UUID}</li>
      * </ul>
      * <p>
-     * If the target type is an {@link Enum}, the resulting value is the
-     * constant whose name matches the value's string representation.
+     * If the target type is an {@link Enum}, the return value is the constant
+     * whose name matches the value's string representation.
      * <p>
      * Otherwise, the provided value is assumed to be a map, and the target
      * type is assumed to be a bean or {@link Record} type. If the type is an
