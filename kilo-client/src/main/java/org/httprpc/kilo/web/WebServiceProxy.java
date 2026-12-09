@@ -228,6 +228,18 @@ public class WebServiceProxy {
     }
 
     /**
+     * Indicates that a request should be submitted as form data.
+     */
+    @Retention(RetentionPolicy.RUNTIME)
+    @Target(ElementType.METHOD)
+    public @interface FormData {
+        /**
+         * Indicates that the multi-part encoding should be used.
+         */
+        boolean multipart() default true;
+    }
+
+    /**
      * Specifies proxy configuration.
      */
     @Retention(RetentionPolicy.RUNTIME)
@@ -385,6 +397,12 @@ public class WebServiceProxy {
                                     }
                                 }
                             });
+                        } else {
+                            var formData = method.getAnnotation(FormData.class);
+
+                            if (formData != null) {
+                                webServiceProxy.setRequestHandler(new FormDataRequestHandler(formData.multipart()));
+                            }
                         }
                     }
                 }

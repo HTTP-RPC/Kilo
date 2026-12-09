@@ -18,6 +18,7 @@ import org.httprpc.kilo.Required;
 import org.httprpc.kilo.web.RequestMethod;
 import org.httprpc.kilo.web.ResourcePath;
 import org.httprpc.kilo.web.ServicePath;
+import org.httprpc.kilo.web.WebServiceProxy;
 import org.w3c.dom.Document;
 
 import java.io.IOException;
@@ -41,6 +42,16 @@ public interface TestServiceProxy {
     @RequestMethod("POST")
     @ResourcePath("foo/?/bar/?")
     Map<String, Object> testParameters(int x, int y, int a, int b, List<Double> values) throws IOException;
+
+    @RequestMethod("POST")
+    @ResourcePath("form-data")
+    @WebServiceProxy.FormData(multipart = false)
+    Map<String, Object> testFormDataPost(Map<String, Object> body) throws IOException;
+
+    @RequestMethod("POST")
+    @ResourcePath("form-data")
+    @WebServiceProxy.FormData
+    Map<String, Object> testFormDataPostMultipart(Map<String, Object> body) throws IOException;
 
     @RequestMethod("POST")
     @ResourcePath("xml")

@@ -339,16 +339,26 @@ public class WebServiceProxyTest {
     }
 
     @Test
-    public void testFormDataPost1() throws URISyntaxException, IOException {
-        testFormDataPost(false);
+    public void testFormDataPost() throws URISyntaxException, IOException {
+        testFormDataPost(false, false);
     }
 
     @Test
-    public void testFormDataPost2() throws URISyntaxException, IOException {
-        testFormDataPost(true);
+    public void testFormDataPostMultipart() throws URISyntaxException, IOException {
+        testFormDataPost(true, false);
     }
 
-    private void testFormDataPost(boolean multipart) throws URISyntaxException, IOException {
+    @Test
+    public void testFormDataPostProxy() throws URISyntaxException, IOException {
+        testFormDataPost(false, true);
+    }
+
+    @Test
+    public void testFormDataPostMultipartProxy() throws URISyntaxException, IOException {
+        testFormDataPost(true, true);
+    }
+
+    private void testFormDataPost(boolean multipart, boolean proxy) throws URISyntaxException, IOException {
         var now = Instant.now();
 
         var body = mapOf(
@@ -362,12 +372,23 @@ public class WebServiceProxyTest {
             body.put("file", Paths.get(getClass().getResource("test.jpg").toURI()));
         }
 
-        var webServiceProxy = new WebServiceProxy("POST", baseURI.resolve("test/form-data"));
+        Map<?, ?> result;
+        if (proxy) {
+            var testServiceProxy = WebServiceProxy.of(TestServiceProxy.class, baseURI);
 
-        webServiceProxy.setBody(body);
-        webServiceProxy.setRequestHandler(new WebServiceProxy.FormDataRequestHandler(multipart));
+            if (multipart) {
+                result = testServiceProxy.testFormDataPostMultipart(body);
+            } else {
+                result = testServiceProxy.testFormDataPost(body);
+            }
+        } else {
+            var webServiceProxy = new WebServiceProxy("POST", baseURI.resolve("test/form-data"));
 
-        var result = (Map<?, ?>)webServiceProxy.invoke();
+            webServiceProxy.setBody(body);
+            webServiceProxy.setRequestHandler(new WebServiceProxy.FormDataRequestHandler(multipart));
+
+            result = (Map<?, ?>)webServiceProxy.invoke();
+        }
 
         assertEquals("héllo&gøod+bye?", result.get("string"));
         assertEquals(listOf("a", "b", "c"), result.get("strings"));
