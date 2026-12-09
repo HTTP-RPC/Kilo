@@ -568,7 +568,7 @@ public class BeanAdapter extends AbstractMap<String, Object> {
      * Otherwise, the provided value is assumed to be a map, and the target
      * type is assumed to be a bean or {@link Record} type. If the type is an
      * interface, the return value is a proxy that maps accessor and mutator
-     * methods to entries in the map. Otherwise, the type is dynamically
+     * methods to entries in the map. If not, the type is dynamically
      * instantiated and populated using the entries in the map.
      * <p>
      * For reference types, {@code null} values are returned as is. For
