@@ -24,8 +24,6 @@ import java.io.StringWriter;
 import java.util.List;
 import java.util.Map;
 
-import static org.httprpc.kilo.util.Collections.*;
-import static org.httprpc.kilo.util.Iterables.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class ElementAdapterTest {
@@ -37,49 +35,15 @@ public class ElementAdapterTest {
     }
 
     @Test
-    public void testElementAdapter1() throws Exception {
+    @SuppressWarnings("unchecked")
+    public void testElementAdapter() throws Exception {
         Document document;
         try (var inputStream = getClass().getResourceAsStream("test.xml")) {
             document = documentBuilder.parse(inputStream);
         }
 
-        testElementAdapter(new ElementAdapter(document.getDocumentElement()));
-    }
+        var elementAdapter = new ElementAdapter(document.getDocumentElement());
 
-    @Test
-    public void testElementAdapter2() {
-        var elementAdapter = new ElementAdapter(documentBuilder.newDocument().createElement("root"));
-
-        elementAdapter.putAll(mapOf(
-            entry("@a", "A"),
-            entry("map", mapOf(
-                entry("@b", "B"),
-                entry("b", "two"),
-                entry("list", mapOf(
-                    entry("@c", "C"),
-                    entry("item*", listOf(
-                        mapOf(
-                            entry("@d", 1),
-                            entry(".", "abc")
-                        ),
-                        mapOf(
-                            entry("@d", 2),
-                            entry(".", "déf")
-                        ),
-                        mapOf(
-                            entry("@d", 3),
-                            entry(".", "ghi")
-                        )
-                    ))
-                ))
-            ))
-        ));
-
-        testElementAdapter(elementAdapter);
-    }
-
-    @SuppressWarnings("unchecked")
-    private void testElementAdapter(ElementAdapter elementAdapter) {
         assertTrue(elementAdapter.containsKey("@a"));
         assertFalse(elementAdapter.containsKey("@b"));
 
@@ -110,87 +74,22 @@ public class ElementAdapterTest {
         var item1 = (Map<String, Object>)items.getFirst();
 
         assertEquals("1", item1.get("@d"));
-        assertEquals("abc", item1.get("."));
+        assertEquals("abc", item1.toString());
 
         var item2 = (Map<String, Object>)items.get(1);
 
         assertEquals("2", item2.get("@d"));
-        assertEquals("déf", item2.get("."));
+        assertEquals("déf", item2.toString());
 
         var item3 = (Map<String, Object>)items.get(2);
 
         assertEquals("3", item3.get("@d"));
-        assertEquals("ghi", item3.get("."));
+        assertEquals("ghi", item3.toString());
 
-        assertTrue(list.containsKey("xyz*"));
+        assertTrue(elementAdapter.containsKey("xyz*"));
+        assertTrue(((List<Object>)elementAdapter.get("xyz*")).isEmpty());
 
-        var xyz = (List<Object>)list.get("xyz*");
-
-        assertTrue(xyz.isEmpty());
-    }
-
-    @Test
-    public void testSelfReference() {
-        var elementAdapter = new ElementAdapter(documentBuilder.newDocument().createElement("root"));
-
-        assertTrue(elementAdapter.containsKey("."));
-
-        elementAdapter.put(".", "abc");
-
-        assertEquals("abc", elementAdapter.toString());
-
-        assertThrows(UnsupportedOperationException.class, () -> elementAdapter.remove("."));
-    }
-
-    @Test
-    public void testAttribute() {
-        var elementAdapter = new ElementAdapter(documentBuilder.newDocument().createElement("root"));
-
-        elementAdapter.put("@e", "123");
-        elementAdapter.put("@e", "456");
-
-        assertEquals("456", elementAdapter.get("@e"));
-
-        elementAdapter.remove("@e");
-
-        assertFalse(elementAdapter.containsKey("@e"));
-    }
-
-    @Test
-    @SuppressWarnings("unchecked")
-    public void testMultipleElements() {
-        var elementAdapter = new ElementAdapter(documentBuilder.newDocument().createElement("root"));
-
-        elementAdapter.put("item*", listOf(1, 2, 3));
-        elementAdapter.put("item*", listOf(4, 5, 6));
-
-        var items = (List<Object>)elementAdapter.get("item*");
-
-        assertEquals(listOf("4", "5", "6"), listOf(mapAll(items, Object::toString)));
-
-        elementAdapter.put("item*", listOf());
-
-        assertFalse(elementAdapter.containsKey("item"));
-
-        assertThrows(UnsupportedOperationException.class, () -> elementAdapter.remove("item*"));
-    }
-
-    @Test
-    public void testSingleElement() {
-        var elementAdapter = new ElementAdapter(documentBuilder.newDocument().createElement("root"));
-
-        elementAdapter.put("item", 1);
-        elementAdapter.put("item", 2);
-
-        assertEquals("2", elementAdapter.get("item").toString());
-
-        elementAdapter.remove("item");
-
-        assertFalse(elementAdapter.containsKey("item"));
-
-        elementAdapter.put("item*", listOf(1, 2, 3));
-
-        assertEquals("1", elementAdapter.get("item").toString());
+        assertEquals(6, ((List<Object>)elementAdapter.get("*")).size());
     }
 
     @Test

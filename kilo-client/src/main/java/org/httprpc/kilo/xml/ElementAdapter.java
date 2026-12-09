@@ -26,16 +26,14 @@ import javax.xml.transform.TransformerConfigurationException;
 import javax.xml.transform.TransformerFactory;
 import java.util.AbstractList;
 import java.util.AbstractMap;
-import java.util.Collection;
-import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
 /**
- * Provides access to the contents of an XML DOM element via the {@link Map}
- * interface. The reserved "." key refers to the element itself. Keys begining
- * with "@" represent attributes. Keys ending with "*" represent multiple
- * elements. All other keys represent individual elements.
+ * Provides read-only access to the contents of an XML DOM element via the
+ * {@link Map} interface. Keys begining with "@" represent attributes. Keys
+ * ending with "*" represent sub-elements. All other keys represent individual
+ * elements.
  */
 public class ElementAdapter extends AbstractMap<String, Object> {
     private static class NodeListAdapter extends AbstractList<ElementAdapter> {
@@ -57,8 +55,6 @@ public class ElementAdapter extends AbstractMap<String, Object> {
     }
 
     private Element element;
-
-    private static final String SELF_REFERENCE = ".";
 
     private static final String ATTRIBUTE_PREFIX = "@";
     private static final String LIST_SUFFIX = "*";
@@ -89,21 +85,6 @@ public class ElementAdapter extends AbstractMap<String, Object> {
         return element;
     }
 
-    /**
-     * Retrieves a value associated with the source element.
-     * <p>
-     * <ul>
-     * <li>If the key is equal to ".", the element's text content will be
-     * returned.</li>
-     * <li>If the key refers to an attribute, the attribute's value (if any)
-     * will be returned.</li>
-     * <li>If the key refers to multiple elements, a {@link List}
-     * implementation that recursively adapts all matching sub-elements will be
-     * returned.</li>
-     * <li>Otherwise, an adapter for the first matching sub-element (if any)
-     * will be returned.</li>
-     * </ul>
-     */
     @Override
     public Object get(Object key) {
         if (key == null) {
@@ -114,141 +95,18 @@ public class ElementAdapter extends AbstractMap<String, Object> {
     }
 
     private Object get(String key) {
-        if (key.equals(SELF_REFERENCE)) {
-            return element.getTextContent();
-        } else if (isAttribute(key)) {
-            key = getAttributeName(key);
+        if (key.startsWith(ATTRIBUTE_PREFIX)) {
+            var name = key.substring(ATTRIBUTE_PREFIX.length());
 
-            if (element.hasAttribute(key)) {
-                return element.getAttribute(key);
-            } else {
-                return null;
-            }
-        } else if (isList(key)) {
-            return new NodeListAdapter(element.getElementsByTagName(getListTagName(key)));
+            return (element.hasAttribute(name)) ? element.getAttribute(name) : null;
+        } else if (key.endsWith(LIST_SUFFIX)) {
+            var name = (key.length() > 1) ? key.substring(0, key.length() - LIST_SUFFIX.length()) : key;
+
+            return new NodeListAdapter(element.getElementsByTagName(name));
         } else {
             var nodeList = element.getElementsByTagName(key);
 
-            var n = nodeList.getLength();
-
-            if (n > 0) {
-                return new ElementAdapter((Element)nodeList.item(0));
-            } else {
-                return null;
-            }
-        }
-    }
-
-    /**
-     * Updates a value associated with the source element.
-     * <p>
-     * <ul>
-     * <li>If the key is equal to ".", the element's text content will be
-     * replaced with the string representation of the provided value.</li>
-     * <li>If the key refers to an attribute, the attribute's value (if any)
-     * will be replaced with the string representation of the provided
-     * value.</li>
-     * <li>If the key refers to multiple elements, the provided value must be a
-     * {@link Collection}. Any matching sub-elements will be replaced with new
-     * elements corresponding to the contents of the collection.</li>
-     * <li>Otherwise, any matching sub-elements will be replaced by a single
-     * new element corresponding to the provided value.</li>
-     * </ul>
-     * <p>
-     * For {@link Map} values, new elements will be recursively populated based
-     * on the map's contents. For all other types, the element's text content
-     * will be set to the string representation of the provided value.
-     */
-    @Override
-    public Object put(String key, Object value) {
-        if (key == null || value == null) {
-            throw new IllegalArgumentException();
-        }
-
-        if (key.equals(SELF_REFERENCE)) {
-            element.setTextContent(value.toString());
-        } else if (isAttribute(key)) {
-            element.setAttribute(getAttributeName(key), value.toString());
-        } else if (isList(key)) {
-            if (value instanceof Collection<?> collection) {
-                var tagName = getListTagName(key);
-
-                remove(tagName);
-
-                appendElements(tagName, collection);
-            } else {
-                throw new IllegalArgumentException();
-            }
-        } else {
-            remove(key);
-
-            appendElement(key, value);
-        }
-
-        return null;
-    }
-
-    private void appendElements(String tagName, Iterable<?> collection) {
-        for (var element : collection) {
-            appendElement(tagName, element);
-        }
-    }
-
-    private void appendElement(String tagName, Object value) {
-        var document = element.getOwnerDocument();
-
-        var element = document.createElement(tagName);
-
-        if (value instanceof Map<?, ?> map) {
-            var elementAdapter = new ElementAdapter(element);
-
-            for (var entry : map.entrySet()) {
-                elementAdapter.put(entry.getKey().toString(), entry.getValue());
-            }
-        } else {
-            element.setTextContent(value.toString());
-        }
-
-        this.element.appendChild(element);
-    }
-
-    /**
-     * Removes a value associated with the source element.
-     * <p>
-     * <ul>
-     * <li>If the key refers to an attribute, the attribute (if any) will be
-     * removed.</li>
-     * <li>Otherwise, any matching sub-elements will be removed.</li>
-     * </ul>
-     * <p>
-     * Self reference and multi-element keys are not supported.
-     */
-    @Override
-    public Object remove(Object key) {
-        if (key == null) {
-            throw new IllegalArgumentException();
-        }
-
-        remove(key.toString());
-
-        return null;
-    }
-
-    private void remove(String key) {
-        if (key.equals(SELF_REFERENCE) || isList(key)) {
-            throw new UnsupportedOperationException("Cannot delete self or list reference.");
-        }
-
-        if (isAttribute(key)) {
-            element.removeAttribute(getAttributeName(key));
-        } else {
-            var nodeList = element.getElementsByTagName(key);
-
-            var n = nodeList.getLength();
-
-            for (var i = n - 1; i >= 0; i--) {
-                element.removeChild(nodeList.item(i));
-            }
+            return (nodeList.getLength() > 0) ? new ElementAdapter((Element)nodeList.item(0)) : null;
         }
     }
 
@@ -262,12 +120,10 @@ public class ElementAdapter extends AbstractMap<String, Object> {
     }
 
     private boolean containsKey(String key) {
-        if (key.equals(SELF_REFERENCE) || isList(key)) {
-            return true;
-        } else if (isAttribute(key)) {
-            return element.hasAttribute(getAttributeName(key));
+        if (key.startsWith(ATTRIBUTE_PREFIX)) {
+            return element.hasAttribute(key.substring(ATTRIBUTE_PREFIX.length()));
         } else {
-            return element.getElementsByTagName(key).getLength() > 0;
+            return key.endsWith(LIST_SUFFIX) || element.getElementsByTagName(key).getLength() > 0;
         }
     }
 
@@ -279,22 +135,6 @@ public class ElementAdapter extends AbstractMap<String, Object> {
     @Override
     public String toString() {
         return element.getTextContent();
-    }
-
-    private static boolean isAttribute(String key) {
-        return key.startsWith(ATTRIBUTE_PREFIX);
-    }
-
-    private static String getAttributeName(String key) {
-        return key.substring(ATTRIBUTE_PREFIX.length());
-    }
-
-    private static boolean isList(String key) {
-        return key.endsWith(LIST_SUFFIX);
-    }
-
-    private static String getListTagName(String key) {
-        return key.substring(0, key.length() - LIST_SUFFIX.length());
     }
 
     /**

@@ -741,7 +741,7 @@ order by last_name asc, first_name asc
 Insert, update, and delete operations are also supported. See the [pet](kilo-test/src/main/java/org/httprpc/kilo/test/PetService.java), [film](kilo-test/src/main/java/org/httprpc/kilo/test/FilmService.java), and [catalog](kilo-test/src/main/java/org/httprpc/kilo/test/CatalogService.java) service examples for more information.
 
 # ElementAdapter
-The `ElementAdapter` class provides access to the contents of an XML DOM `Element` via the `Map` interface. For example, the following markup might be used to represent the status of a bank account:
+The `ElementAdapter` class provides read-only access to the contents of an XML DOM `Element` via the `Map` interface. For example, the following markup might be used to represent the status of a bank account:
 
 ```xml
 <account id="101">
@@ -802,8 +802,6 @@ var lastName = holder.get("lastName");
 System.out.println(String.format("%s, %s", lastName, firstName)); // Smith, John
 ```
 
-An element's text content can also be accessed via the reserved "." key.
-
 Multiple sub-elements can be obtained by appending an asterisk to the element name:
 
 ```java
@@ -816,7 +814,7 @@ for (var credit : credits) {
 }
 ```
 
-`TemplateEncoder` uses `ElementAdapter` internally to facilitate simple and efficient transformation of document content:
+`TemplateEncoder` uses `ElementAdapter` internally to facilitate simple and efficient transformation of document content. For example:
 
 ```java
 var templateEncoder = new TemplateEncoder(Examples.class, "account.html");
