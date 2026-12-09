@@ -42,8 +42,8 @@ class BufferedWriter extends Writer {
     public void write(char[] cbuf, int off, int len) throws IOException {
         var n = off + len;
 
-        for (var i = off; i < n; i++) {
-            write(cbuf[i]);
+        for (var j = off; j < n; j++) {
+            write(cbuf[j]);
         }
     }
 
@@ -55,21 +55,9 @@ class BufferedWriter extends Writer {
     @Override
     public void write(String str, int off, int len) throws IOException {
         var n = off + len;
-        var j = off;
 
-        while (j < n) {
-            var c = Math.min(n - j, buffer.length - i);
-            var k = j + c;
-
-            str.getChars(j, k, buffer, i);
-
-            j = k;
-
-            i += c;
-
-            if (i == buffer.length) {
-                flush();
-            }
+        for (var j = off; j < n; j++) {
+            write(str.charAt(j));
         }
     }
 
