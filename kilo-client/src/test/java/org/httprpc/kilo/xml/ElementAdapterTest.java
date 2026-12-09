@@ -14,27 +14,20 @@
 
 package org.httprpc.kilo.xml;
 
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.w3c.dom.Document;
 
-import javax.xml.parsers.DocumentBuilder;
 import java.util.List;
 import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 public class ElementAdapterTest {
-    private DocumentBuilder documentBuilder;
-
-    @BeforeEach
-    public void setUp() {
-        documentBuilder = ElementAdapter.newDocumentBuilder();
-    }
-
     @Test
     @SuppressWarnings("unchecked")
     public void testElementAdapter() throws Exception {
+        var documentBuilder = ElementAdapter.newDocumentBuilder();
+
         Document document;
         try (var inputStream = getClass().getResourceAsStream("test.xml")) {
             document = documentBuilder.parse(inputStream);
