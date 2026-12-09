@@ -49,8 +49,13 @@ class BufferedWriter extends Writer {
 
     @Override
     public void write(String str) throws IOException {
-        var n = str.length();
-        var j = 0;
+        write(str, 0, str.length());
+    }
+
+    @Override
+    public void write(String str, int off, int len) throws IOException {
+        var n = off + len;
+        var j = off;
 
         while (j < n) {
             var c = Math.min(n - j, buffer.length - i);
@@ -66,11 +71,6 @@ class BufferedWriter extends Writer {
                 flush();
             }
         }
-    }
-
-    @Override
-    public void write(String str, int off, int len) {
-        throw new UnsupportedOperationException();
     }
 
     @Override
