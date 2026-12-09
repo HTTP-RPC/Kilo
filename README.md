@@ -425,9 +425,9 @@ var sum1 = mathServiceProxy.getSum(4.0, 2.0); // 6.0
 var sum2 = mathServiceProxy.getSum(listOf(1.0, 2.0, 3.0)); // 6.0
 ```
 
-The [`Required`](#required-parameters) and [`Name`](#custom-parameter-names) annotations may also be applied to proxy method parameters. The `WebServiceProxy.Configuration` annotation can be used to further customize request processing.
+The [`Required`](#required-parameters) and [`Name`](#custom-parameter-names) annotations may also be applied to proxy method parameters. Path variables and body content are handled as described for [`WebService`](#webservice).
 
-Path variables and body content are handled as described for [`WebService`](#webservice). Body parameters are required for `POST` and `PUT` methods. A body parameter of type `Void` may be used to indicate that a method does not accept a body.
+The `WebServiceProxy.FormData` annotation can be used to indicate that a request should be submitted as form data. The `WebServiceProxy.Configuration` annotation can be used to further customize request processing.
 
 The [proxy generator](kilo-tools/proxy-generator/README.md) tool can be used to automatically create proxy types for one or more services. For example:
 
