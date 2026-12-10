@@ -329,13 +329,34 @@ public enum Size {
 Deprecated elements will be identified as such in the output.
 
 # WebServiceProxy
-The `WebServiceProxy` class is used to submit API requests to a server. It provides the following constructor, which accepts a string representing the HTTP method to execute and the URI of the requested resource:
+The `WebServiceProxy` class submits API requests to a server. It provides the following constructor, which accepts a string representing the HTTP method to execute and the URI of the requested resource:
 
 ```java
 public WebServiceProxy(String method, URI uri) { ... }
 ```
 
-Query arguments are specified via a map passed to the `setArguments()` method. `Collection` instances represent multi-value parameters and behave similarly to `<select multiple>` tags in HTML forms.
+For example:
+
+```java
+var webServiceProxy = new WebServiceProxy("GET", baseURI.resolve("math/sum"));
+```
+
+Query arguments are specified via a map passed to the `setArguments()` method:
+
+```java
+webServiceProxy.setArguments(mapOf(
+    entry("a", 4),
+    entry("b", 2)
+));
+```
+
+`Collection` instances represent multi-value parameters and behave similarly to `<select multiple>` tags in HTML forms:
+
+```java
+webServiceProxy.setArguments(mapOf(
+    entry("values", listOf(1, 2, 3))
+));
+```
 
 Body content is specified via the `setBody()` method. By default, it will be serialized as JSON, but the `setRequestHandler()` method can be used to facilitate alternate encodings:
 
@@ -366,31 +387,6 @@ If an operation does not complete successfully, the default error handler will t
 public interface ErrorHandler {
     void handleResponse(InputStream errorStream, String contentType, int statusCode) throws IOException;
 }
-```
-
-The following code demonstrates how `WebServiceProxy` might be used to access the operations of the simple math service discussed [earlier](#webservice):
-
-```java
-// GET /math/sum?a=2&b=4
-var webServiceProxy = new WebServiceProxy("GET", baseURI.resolve("math/sum"));
-
-webServiceProxy.setArguments(mapOf(
-    entry("a", 4),
-    entry("b", 2)
-));
-
-System.out.println(webServiceProxy.invoke()); // 6.0
-```
-
-```java
-// GET /math/sum?values=1&values=2&values=3
-var webServiceProxy = new WebServiceProxy("GET", baseURI.resolve("math/sum"));
-
-webServiceProxy.setArguments(mapOf(
-    entry("values", listOf(1, 2, 3))
-));
-
-System.out.println(webServiceProxy.invoke()); // 6.0
 ```
 
 ## Typed Invocation
