@@ -425,13 +425,16 @@ The [`Required`](#required-parameters) and [`Name`](#custom-parameter-names) ann
 
 The `WebServiceProxy.FormData` annotation can be used to indicate that a request should be submitted as form data. The `WebServiceProxy.Configuration` annotation can be used to further customize request processing.
 
+Note that proxy types must be compiled with the `-parameters` flag so their method parameter names are available at runtime.
+
+### Proxy Generator
 The [proxy generator](kilo-tools/proxy-generator/README.md) tool can be used to automatically create proxy types for one or more services. For example:
 
 ```
 proxy-generator org.httprpc.kilo.tools http://localhost:8080/kilo-test/ catalog films members
 ```
 
-Note that proxy types must be compiled with the `-parameters` flag so their method parameter names are available at runtime.
+The latest version can be found [here](https://github.com/HTTP-RPC/Kilo/releases).
 
 # JSONEncoder and JSONDecoder
 The `JSONEncoder` and `JSONDecoder` classes are used internally by `WebService` and `WebServiceProxy` to process request and response data. However, they can also be used directly by application logic. For example:
