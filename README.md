@@ -808,7 +808,7 @@ for (var credit : credits) {
 }
 ```
 
-`BeanAdapter` can be used to provide strongly typed access to the underlying data:
+`BeanAdapter` can be used to provide strongly typed access to the underlying model:
 
 ```java
 public interface Account {
@@ -831,7 +831,7 @@ System.out.println(account.getID()); // 101
 System.out.println(account.getHolder().getFirstName()); // John
 ```
 
-`TemplateEncoder` can be used to facilitate simple and efficient transformation of document content:
+`TemplateEncoder` can be used to facilitate simple and efficient transformation of model content:
 
 ```java
 var templateEncoder = new TemplateEncoder(Examples.class, "account.html");
