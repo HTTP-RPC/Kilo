@@ -421,7 +421,7 @@ var sum1 = mathServiceProxy.getSum(4.0, 2.0); // 6.0
 var sum2 = mathServiceProxy.getSum(listOf(1.0, 2.0, 3.0)); // 6.0
 ```
 
-The [`Required`](#required-parameters) and [`Name`](#custom-parameter-names) annotations may also be applied to proxy method parameters. Path variables and body content are handled as described for [`WebService`](#webservice).
+The [`Required`](#required-parameters) and [`Name`](#custom-parameter-names) annotations may also be applied to proxy method parameters. [Path variables](#path-variables) and [body content](#body-content) are handled as described for `WebService`.
 
 The `WebServiceProxy.FormData` annotation can be used to indicate that a request should be submitted as form data. The `WebServiceProxy.Configuration` annotation can be used to further customize request processing.
 
