@@ -358,7 +358,7 @@ webServiceProxy.setArguments(mapOf(
 ));
 ```
 
-Body content is specified via the `setBody()` method. By default, it will be serialized as JSON, but the `setRequestHandler()` method can be used to facilitate alternate encodings:
+Body content is specified via the `setBody()` method. By default, it will be serialized as JSON, but the `setRequestHandler()` method can be used to support alternate encodings:
 
 ```java
 public interface RequestHandler {
@@ -373,7 +373,7 @@ Service operations are invoked via the following method:
 public Object invoke() throws IOException { ... }
 ```
 
-By default, response content is assumed to be JSON. The `setResponseHandler()` method can be used to decode alternate representations:
+By default, response content is assumed to be JSON, but the `setResponseHandler()` method can be used to decode alternate representations:
 
 ```java
 public interface ResponseHandler {
@@ -397,7 +397,7 @@ public static <T> T of(Class<T> type, URI baseURI) { ... }
 public static <T> T of(Class<T> type, URI baseURI, Map<String, Object> headers) { ... }
 ```
 
-Both versions return an implementation of a given interface that submits requests to the provided URI. A map accepted by the second version can be used to supply custom request headers.
+Both versions return an implementation of a given interface that submits requests to the provided URI. The second accepts a map of header values that will be sent with each request.
 
 The optional `ServicePath` annotation can be used to associate a base path with a proxy type. The `RequestMethod` and `ResourcePath` annotations are used as described [earlier](#webservice) for `WebService`. For example:
 
