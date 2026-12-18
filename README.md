@@ -607,7 +607,7 @@ System.out.println(weather.getHigh()); // 52.1
 System.out.println(weather.getLow()); // 43.5
 ```
 
-Note that concrete types are coerced "eagerly" (before the `coerce()` method returns), while interfaces are coerced "lazily" (when a property is accessed).
+Note that concrete types are coerced "eagerly" (before the `coerce()` method returns), while interfaces are coerced "lazily" (when a property is accessed). Additionally, the `Key` annotation can be used with interface types to identify a property that will be used to implement the `hashCode()`, `equals()`, and `toString()` methods.
 
 The `Required` annotation introduced previously can also be used with bean properties and record components. The `Name` annotation can be applied to bean properties, record components, and enum constants.
 

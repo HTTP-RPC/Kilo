@@ -62,6 +62,7 @@ public interface TestInterface {
     Duration getDuration();
     Period getPeriod();
 
+    @Key
     UUID getUUID();
 
     NestedInterface getNestedBean();

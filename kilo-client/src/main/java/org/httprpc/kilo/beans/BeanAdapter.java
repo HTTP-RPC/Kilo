@@ -46,6 +46,7 @@ import java.util.LinkedHashSet;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.SequencedMap;
 import java.util.SequencedSet;
 import java.util.Set;
@@ -227,6 +228,10 @@ public class BeanAdapter extends AbstractMap<String, Object> {
 
         Map<String, Method> accessors = new HashMap<>();
 
+        Method identifier = null;
+
+        Object proxy = null;
+
         TypedInvocationHandler(Map<?, ?> map, Class<?> type) {
             this.map = map;
             this.type = type;
@@ -248,6 +253,10 @@ public class BeanAdapter extends AbstractMap<String, Object> {
 
                 if (method.getParameterCount() == 0) {
                     accessors.put(propertyName, method);
+
+                    if (method.getAnnotation(Key.class) != null) {
+                        identifier = method;
+                    }
                 }
             }
         }
@@ -256,10 +265,14 @@ public class BeanAdapter extends AbstractMap<String, Object> {
         @SuppressWarnings("unchecked")
         public Object invoke(Object proxy, Method method, Object[] arguments) throws Throwable {
             if (method.getDeclaringClass() == Object.class) {
+                this.proxy = proxy;
+
                 try {
                     return method.invoke(this, arguments);
                 } catch (IllegalAccessException | InvocationTargetException exception) {
                     throw new RuntimeException(exception);
+                } finally {
+                    this.proxy = null;
                 }
             } else if (method.isDefault()) {
                 return InvocationHandler.invokeDefault(proxy, method, arguments);
@@ -299,6 +312,51 @@ public class BeanAdapter extends AbstractMap<String, Object> {
 
                     return null;
                 }
+            }
+        }
+
+        @Override
+        public int hashCode() {
+            if (identifier != null) {
+                try {
+                    return identifier.invoke(proxy).hashCode();
+                } catch (IllegalAccessException | InvocationTargetException exception) {
+                    throw new RuntimeException(exception);
+                }
+            } else {
+                return super.hashCode();
+            }
+        }
+
+        @Override
+        public boolean equals(Object object) {
+            if (identifier != null) {
+                if (object instanceof Proxy
+                    && Proxy.getInvocationHandler(object) instanceof TypedInvocationHandler typedInvocationHandler
+                    && type == typedInvocationHandler.type) {
+                    try {
+                        return Objects.equals(identifier.invoke(proxy), identifier.invoke(object));
+                    } catch (IllegalAccessException | InvocationTargetException exception) {
+                        throw new RuntimeException(exception);
+                    }
+                } else {
+                    return false;
+                }
+            } else {
+                return super.equals(object);
+            }
+        }
+
+        @Override
+        public String toString() {
+            if (identifier != null) {
+                try {
+                    return identifier.invoke(proxy).toString();
+                } catch (IllegalAccessException | InvocationTargetException exception) {
+                    throw new RuntimeException(exception);
+                }
+            } else {
+                return super.toString();
             }
         }
     }

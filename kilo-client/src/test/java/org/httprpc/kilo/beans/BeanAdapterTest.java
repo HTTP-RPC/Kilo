@@ -328,6 +328,25 @@ public class BeanAdapterTest {
     }
 
     @Test
+    public void testKey() {
+        var uuid = UUID.randomUUID();
+
+        var bean1 = BeanAdapter.coerce(mapOf(
+            entry("UUID", uuid)
+        ), TestInterface.class);
+
+        assertEquals(uuid.hashCode(), bean1.hashCode());
+
+        var bean2 = BeanAdapter.coerce(mapOf(
+            entry("UUID", uuid)
+        ), TestInterface.class);
+
+        assertEquals(bean1, bean2);
+
+        assertEquals(bean1.toString(), bean1.toString());
+    }
+
+    @Test
     @SuppressWarnings("unchecked")
     public void testRequired() {
         var testBean = new TestBean();
