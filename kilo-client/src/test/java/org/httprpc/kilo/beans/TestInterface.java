@@ -64,6 +64,7 @@ public interface TestInterface {
 
     @Key
     UUID getUUID();
+    void setUUID(UUID uuid);
 
     NestedInterface getNestedBean();
     void setNestedBean(NestedInterface nestedBean);

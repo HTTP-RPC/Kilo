@@ -343,7 +343,11 @@ public class BeanAdapterTest {
 
         assertEquals(bean1, bean2);
 
-        assertEquals(bean1.toString(), bean1.toString());
+        bean2.setUUID(UUID.randomUUID());
+
+        assertNotEquals(bean1, bean2);
+
+        assertEquals(bean1.toString(), uuid.toString());
     }
 
     @Test
