@@ -16,6 +16,8 @@ package org.httprpc.kilo.beans;
 
 import org.httprpc.kilo.Name;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 
 import java.lang.reflect.ParameterizedType;
 import java.math.BigInteger;
@@ -67,8 +69,15 @@ public class BeanAdapterTest {
         }
     }
 
-    @Test
-    public void testBeanAdapter() {
+    private static String JAVA_VERSION = System.getProperty("java.version");
+
+    @ParameterizedTest
+    @ValueSource(booleans = {true, false})
+    public void testBeanAdapter(boolean android) {
+        if (android) {
+            System.setProperty("java.version", "0");
+        }
+
         var now = LocalDate.now();
 
         var map = mapOf(
@@ -128,6 +137,10 @@ public class BeanAdapterTest {
 
         assertEquals(map, new BeanAdapter(BeanAdapter.coerce(map, TestInterface.class)));
         assertEquals(map, new BeanAdapter(BeanAdapter.coerce(map, TestBean.class)));
+
+        if (android) {
+            System.setProperty("java.version", JAVA_VERSION);
+        }
     }
 
     @Test

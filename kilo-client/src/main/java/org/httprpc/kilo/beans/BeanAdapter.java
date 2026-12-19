@@ -1107,24 +1107,32 @@ public class BeanAdapter extends AbstractMap<String, Object> {
             return;
         }
 
-        addMethodNames(type.getSuperclass(), methodNames);
+        if (System.getProperty("java.version").equals("0")) {
+            var methods = type.getMethods();
 
-        var interfaces = type.getInterfaces();
-
-        for (var i = 0; i < interfaces.length; i++) {
-            addMethodNames(interfaces[i], methodNames);
-        }
-
-        var typeName = type.getName().substring(type.getPackageName().length() + 1);
-
-        try (var inputStream = type.getResourceAsStream(String.format("%s.class", typeName))) {
-            var methods = ClassFile.of().parse(inputStream.readAllBytes()).methods();
-
-            for (var methodName : mapAll(methods, method -> method.methodName().stringValue())) {
-                methodNames.add(methodName);
+            for (var i = 0; i < methods.length; i++) {
+                methodNames.add(methods[i].getName());
             }
-        } catch (IOException exception) {
-            throw new RuntimeException(exception);
+        } else {
+            addMethodNames(type.getSuperclass(), methodNames);
+
+            var interfaces = type.getInterfaces();
+
+            for (var i = 0; i < interfaces.length; i++) {
+                addMethodNames(interfaces[i], methodNames);
+            }
+
+            var typeName = type.getName().substring(type.getPackageName().length() + 1);
+
+            try (var inputStream = type.getResourceAsStream(String.format("%s.class", typeName))) {
+                var methods = ClassFile.of().parse(inputStream.readAllBytes()).methods();
+
+                for (var methodName : mapAll(methods, method -> method.methodName().stringValue())) {
+                    methodNames.add(methodName);
+                }
+            } catch (IOException exception) {
+                throw new RuntimeException(exception);
+            }
         }
     }
 
